@@ -1,0 +1,15 @@
+# Razpisani termini. Vsak termin je en blok. Termine, ki so minili, izbriši.
+# tecaj: voditelj_colna ali vhf
+# povezava: prijava na Fienti za ta termin
+
+termini:
+  - tecaj: voditelj_colna
+    datum: "PRIMER 13. in 14. januar 2027"
+    ura: "16.00 do 20.00"
+    lokacija: "Fakulteta za strojništvo, Ljubljana"
+    povezava: "https://fienta.com/"
+  - tecaj: vhf
+    datum: "PRIMER 15. januar 2027"
+    ura: "16.00 do 20.00"
+    lokacija: "Fakulteta za strojništvo, Ljubljana"
+    povezava: "https://fienta.com/"

@@ -1,0 +1,260 @@
+# Nastavitve urejevalnika Pages CMS (app.pagescms.org).
+media:
+  input: vsebina/slike
+  output: /slike
+
+content:
+  - name: clanki
+    label: Članki
+    type: collection
+    path: vsebina/clanki
+    filename: "{primary}.md"
+    view:
+      fields: [naslov, datum, kategorija, osnutek]
+      default: { sort: datum, order: desc }
+    fields:
+      - { name: naslov, label: Naslov, type: string, required: true }
+      - { name: povzetek, label: "Povzetek (1 do 2 stavka, izpiše se pod naslovom in v Googlu)", type: text, required: true }
+      - { name: datum, label: Datum objave, type: date, required: true }
+      - { name: avtor, label: Avtor, type: string, default: "Luka Zorman" }
+      - name: kategorija
+        label: Kategorija
+        type: select
+        required: true
+        options:
+          values: [Izpit, Navigacija, Vozli in veščine, Predpisi, Vreme, Na morju, VHF]
+      - { name: slika, label: Naslovna slika, type: image }
+      - { name: slika_opis, label: "Opis slike (kaj je na sliki)", type: string }
+      - { name: osnutek, label: "Osnutek (ne objavi še)", type: boolean, default: true }
+      - { name: seo_naslov, label: "Naslov za Google (neobvezno)", type: string }
+      - { name: body, label: Besedilo, type: rich-text }
+
+  - name: termini
+    label: Termini
+    type: file
+    path: vsebina/termini.yaml
+    fields:
+      - name: termini
+        label: Termini
+        type: object
+        list: true
+        fields:
+          - name: tecaj
+            label: Tečaj
+            type: select
+            options:
+              values:
+                - { value: voditelj_colna, label: Voditelj čolna }
+                - { value: vhf, label: VHF }
+          - { name: datum, label: "Datum (npr. 13. in 14. januar 2027)", type: string }
+          - { name: ura, label: "Ura (npr. 16.00 do 20.00)", type: string }
+          - { name: lokacija, label: Lokacija, type: string }
+          - { name: povezava, label: Povezava za prijavo na Fienti, type: string }
+
+  - name: vprasanja
+    label: Pogosta vprašanja
+    type: file
+    path: vsebina/pogosta-vprasanja.yaml
+    fields:
+      - name: vprasanja
+        label: Vprašanja
+        type: object
+        list: true
+        fields:
+          - { name: vprasanje, label: Vprašanje, type: string }
+          - { name: odgovor, label: Odgovor, type: text }
+          - name: strani
+            label: Kje se izpiše
+            type: select
+            options:
+              multiple: true
+              values:
+                - { value: domaca, label: Domača stran }
+                - { value: voditelj_colna, label: Tečaj voditelj čolna }
+                - { value: vhf, label: Tečaj VHF }
+                - { value: vodnik, label: Vodnik po izpitu }
+                - { value: vprasanja, label: Stran Pogosta vprašanja }
+
+  - name: strani
+    label: Podstrani
+    type: collection
+    path: vsebina/strani
+    filename: "{primary}.md"
+    view:
+      fields: [naslov]
+    fields:
+      - { name: naslov, label: Naslov, type: string }
+      - { name: nadnaslov, label: Nadnaslov, type: string }
+      - { name: uvod, label: Uvod, type: text }
+      - { name: slika, label: Slika v glavi, type: image }
+      - { name: slika_opis, label: Opis slike, type: string }
+      - { name: seo_naslov, label: Naslov za Google, type: string }
+      - { name: seo_opis, label: Opis za Google, type: text }
+      - { name: body, label: Besedilo, type: rich-text }
+
+  - name: domaca
+    label: Domača stran
+    type: file
+    path: vsebina/domaca-stran.yaml
+    fields:
+      - { name: seo_naslov, label: Naslov za Google, type: string }
+      - { name: seo_opis, label: Opis za Google, type: text }
+      - name: naslovni_del
+        label: Naslovni del
+        type: object
+        fields:
+          - { name: nadnaslov, type: string }
+          - { name: naslov, type: string }
+          - { name: slogan, type: string }
+          - { name: uvod, type: text }
+      - name: tecaji
+        label: Tečaji
+        type: object
+        fields:
+          - { name: naslov, type: string }
+          - { name: uvod, type: text }
+          - name: voditelj_colna
+            label: Voditelj čolna
+            type: object
+            fields:
+              - name: ikona
+                type: select
+                options:
+                  values: [anchor, anchor-simple, binoculars, compass, compass-rose, compass-star, life-jacket, lifebuoy, lighthouse, map-pin-waves, marine-compass, sailboat, sailboat-waves, ship-wheel, storm-cloud-waves, wave-crest]
+              - { name: opis, type: text }
+              - { name: alineje, type: string, list: true }
+          - name: vhf
+            label: VHF
+            type: object
+            fields:
+              - name: ikona
+                type: select
+                options:
+                  values: [anchor, anchor-simple, binoculars, compass, compass-rose, compass-star, life-jacket, lifebuoy, lighthouse, map-pin-waves, marine-compass, sailboat, sailboat-waves, ship-wheel, storm-cloud-waves, wave-crest]
+              - { name: opis, type: text }
+              - { name: alineje, type: string, list: true }
+      - name: program
+        label: Program
+        type: object
+        fields:
+          - { name: naslov, type: string }
+          - name: sklopi
+            type: object
+            list: true
+            fields:
+              - { name: naslov, type: string }
+              - name: ikona
+                type: select
+                options:
+                  values: [anchor, anchor-simple, binoculars, compass, compass-rose, compass-star, life-jacket, lifebuoy, lighthouse, map-pin-waves, marine-compass, sailboat, sailboat-waves, ship-wheel, storm-cloud-waves, wave-crest]
+              - { name: opis, type: text }
+      - name: kaj_dobis
+        label: Kaj dobiš
+        type: object
+        fields:
+          - { name: naslov, type: string }
+          - { name: uvod, type: text }
+          - name: alineje
+            type: object
+            list: true
+            fields:
+              - name: ikona
+                type: select
+                options:
+                  values: [anchor, anchor-simple, binoculars, compass, compass-rose, compass-star, life-jacket, lifebuoy, lighthouse, map-pin-waves, marine-compass, sailboat, sailboat-waves, ship-wheel, storm-cloud-waves, wave-crest]
+              - { name: besedilo, type: string }
+      - name: instruktor
+        label: Inštruktor
+        type: object
+        fields:
+          - { name: ime, type: string }
+          - { name: slika_opis, label: "Opis fotografije (kdo je na njej)", type: string }
+          - { name: opis, type: text }
+          - { name: opis_2, type: text }
+          - { name: podpora_naslov, type: string }
+          - name: podpora
+            type: object
+            list: true
+            fields:
+              - name: ikona
+                type: select
+                options:
+                  values: [anchor, anchor-simple, binoculars, compass, compass-rose, compass-star, klepet, life-jacket, lifebuoy, lighthouse, map-pin-waves, marine-compass, posta, sailboat, sailboat-waves, ship-wheel, storm-cloud-waves, wave-crest]
+              - { name: naslov, type: string }
+              - { name: besedilo, type: text }
+      - name: zakljucek
+        label: Zaključni poziv
+        type: object
+        fields:
+          - { name: naslov, type: string }
+          - { name: besedilo, type: text }
+      - name: slike
+        label: Fotografije
+        type: object
+        fields:
+          - { name: naslovna, type: image }
+          - { name: voditelj_colna, type: image }
+          - { name: vhf, type: image }
+          - { name: program, type: image }
+          - { name: gradivo, type: image }
+          - { name: instruktor, label: "Inštruktor (pokončna, razmerje 4:5, vsaj 1200 x 1500 px)", type: image }
+          - { name: zakljucek, type: image }
+
+  - name: nastavitve
+    label: Nastavitve (cene, izpitnine, številke)
+    type: file
+    path: vsebina/nastavitve.yaml
+    fields:
+      - { name: email, label: E-pošta, type: string }
+      - { name: organizacija, label: Izvajalec, type: string }
+      - name: cene
+        label: Cene tečajev (€)
+        type: object
+        fields:
+          - name: voditelj_colna
+            label: Voditelj čolna
+            type: object
+            fields:
+              - { name: redna, type: number }
+              - { name: studentska, type: number }
+          - name: vhf
+            label: VHF
+            type: object
+            fields:
+              - { name: redna, type: number }
+              - { name: studentska, type: number }
+      - name: izpitnine
+        label: Uradni stroški izpita
+        type: object
+        fields:
+          - { name: voditelj_colna, type: string }
+          - { name: vhf, type: string }
+      - name: statistike
+        label: Številke na domači strani
+        type: object
+        list: true
+        fields:
+          - { name: stevilka, type: string }
+          - { name: opis, type: string }
+      - name: obrazci
+        label: "Obrazci (spletni naslov webhooka)"
+        type: object
+        fields:
+          - { name: kontakt, label: Kontaktni obrazec, type: string }
+          - { name: novice, label: Prijava na e-novice, type: string }
+      - name: vabnik
+        label: Okno z brezplačnim priročnikom
+        type: object
+        fields:
+          - { name: vklopljen, label: Vklopljeno, type: boolean }
+          - { name: zamik_sekund, label: Po koliko sekundah se odpre, type: number }
+          - { name: nadnaslov, type: string }
+          - { name: naslov, type: string }
+          - { name: besedilo, type: text }
+          - { name: gumb, type: string }
+          - { name: zahvala, label: Besedilo po prijavi, type: text }
+      - name: povezave
+        type: object
+        fields:
+          - { name: zasebnost, type: string }
+          - { name: pogoji, type: string }

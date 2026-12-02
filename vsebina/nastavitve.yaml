@@ -1,0 +1,45 @@
+# Splošne nastavitve strani. Spremembe tukaj veljajo povsod na strani.
+
+email: info@nautium.si
+organizacija: Organizacija STROJNIK.SI z.b.o.
+
+cene:
+  voditelj_colna:
+    redna: 100
+    studentska: 75
+  vhf:
+    redna: 90
+    studentska: 70
+
+# Uradni stroški izpita pri Upravi RS za pomorstvo (upravna taksa in pristojbina)
+izpitnine:
+  voditelj_colna: "54,50 €"
+  vhf: "49,50 €"
+
+# Številke v naslovnem delu domače strani. Priporočeno 3 ali 4.
+statistike:
+  - stevilka: "7 let"
+    opis: "izvajanja tečajev"
+  - stevilka: "1.000+"
+    opis: "pripravljenih kandidatov"
+  - stevilka: "100+"
+    opis: "izvedenih tečajev"
+
+povezave:
+  zasebnost: https://inzenir.si/politika-zasebnosti/
+  pogoji: https://inzenir.si/pogoji-uporabe-in-poslovanja/
+
+# Kam se pošiljajo obrazci (spletni naslov webhooka, npr. Make). Prazno = obrazec ni povezan.
+obrazci:
+  kontakt: ""
+  novice: ""
+
+# Okno za prijavo na e-novice z brezplačnim priročnikom
+vabnik:
+  vklopljen: true
+  zamik_sekund: 12
+  nadnaslov: "Brezplačni priročnik"
+  naslov: "10 vprašanj, ki na izpitu najbolj zmedejo"
+  besedilo: "Kratki odgovori na vprašanja, pri katerih se kandidatom na izpitu za voditelja čolna najpogosteje zatakne. Pošljemo ti jih na e-pošto, brezplačno."
+  gumb: "Pošlji mi priročnik"
+  zahvala: "Priročnik je na poti v tvoj e-poštni predal. Če ga ne vidiš v nekaj minutah, preveri mapo z oglasi ali neželeno pošto."

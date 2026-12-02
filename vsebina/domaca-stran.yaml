@@ -1,0 +1,88 @@
+# Besedila domače strani.
+
+seo_naslov: "Tečaj za voditelja čolna in VHF v Ljubljani | Nautium"
+seo_opis: "Tečaj za voditelja čolna in VHF GMDSS v živo v Ljubljani, od osnov do izpita. Več kot 1.000 pripravljenih kandidatov in 100+ izvedenih tečajev."
+
+naslovni_del:
+  nadnaslov: "Navtična šola Nautium"
+  naslov: "Tečaj za voditelja čolna in VHF"
+  slogan: "Od znanja do občutka za morje."
+  uvod: "V živo, z inštruktorjem, te pripravimo na izpit pri Upravi RS za pomorstvo. Začnemo pri osnovah, zato predznanja ne potrebuješ."
+
+tecaji:
+  naslov: "Dva tečaja. Izbereš enega ali oba."
+  uvod: "Tečaja sta ločena. Kdor bo na čolnu uporabljal pomorsko radijsko postajo, potrebuje tudi potrdilo VHF GMDSS."
+  voditelj_colna:
+    ikona: sailboat-waves
+    opis: "Priprava na izpit za voditelja čolna po morju pri Upravi RS za pomorstvo."
+    alineje:
+      - "Navigacija in delo s pomorsko karto"
+      - "Pomorski predpisi in pravila o izogibanju trčenju"
+      - "Motoroznanstvo, pomorska dela, meteorologija"
+      - "Gradivo in pripomočki, ki ostanejo tvoji"
+  vhf:
+    ikona: lifebuoy
+    opis: "Priprava na VHF GMDSS izpit, ki ga potrebuješ za uporabo pomorske radijske postaje."
+    alineje:
+      - "Radijska komunikacija in sistem GMDSS"
+      - "Pravila VHF, običajni in nujni postopki"
+      - "Vaje na našem VHF simulatorju"
+      - "Priročnik za pripravo na izpit"
+
+program:
+  naslov: "Kaj se naučiš"
+  sklopi:
+    - naslov: "Voditelj čolna, 1. del"
+      ikona: compass-rose
+      opis: "Navigacija, motoroznanstvo in pomorska dela."
+    - naslov: "Voditelj čolna, 2. del"
+      ikona: lighthouse
+      opis: "Pravna razdelitev morja, meteorologija in pravila o izogibanju trčenju na morju."
+    - naslov: "VHF GMDSS"
+      ikona: lifebuoy
+      opis: "Radijska komunikacija, GMDSS, osnove radiotelefonije in vaje na simulatorju."
+
+kaj_dobis:
+  naslov: "Gradivo in pripomočki ostanejo tvoji."
+  uvod: "Ne le predavanja. Domov odneseš vse, kar potrebuješ za učenje do izpita in pozneje na barki."
+  alineje:
+    - ikona: marine-compass
+      besedilo: "**Gradivo za izpit** za voditelja čolna in priročnik za VHF GMDSS."
+    - ikona: compass
+      besedilo: "**Pripomočke za delo s karto**, ki jih obdržiš in uporabljaš doma."
+    - ikona: anchor
+      besedilo: "**Video razlago vozlov** in osnov navigacije za ponavljanje."
+    - ikona: ship-wheel
+      besedilo: "**VHF simulator**, zasnovan po vzoru simulatorja na uradnem izpitu."
+    - ikona: binoculars
+      besedilo: "**Odgovore na vprašanja** med tečajem in po njem."
+
+instruktor:
+  ime: "Luka Zorman"
+  # Opis fotografije v razdelku z inštruktorjem (fotografija je pod slike: instruktor).
+  # Ko naložiš portret, sem napiši na primer: "Luka Zorman, inštruktor Nautium"
+  slika_opis: "Vezanje pašnjaka na palubi jadrnice"
+  opis: "Strasten navtik, ki varnega upravljanja čolna uči vse ravni, od začetnikov do izkušenih. Jadranje in motorni čolni sta njegovo glavno področje."
+  opis_2: "Na tečaju razlaga na primerih iz prakse, zato snov ne ostane samo na papirju. Na vprašanja odgovarja tudi po tečaju, po e-pošti ali telefonu."
+  podpora_naslov: "Podpora tudi po tečaju"
+  podpora:
+    - ikona: klepet
+      naslov: "WhatsApp skupina"
+      besedilo: "Ob prijavi na tečaj te dodamo v našo WhatsApp skupino. Ko se ti pri učenju kaj zatakne, vprašaš tam in dobiš odgovor."
+    - ikona: posta
+      naslov: "E-pošta"
+      besedilo: "Za vse ostalo nam piši na {{email}} ali prek [kontaktnega obrazca](/kontakt/)."
+
+zakljucek:
+  naslov: "Izberi termin in se prijavi."
+  besedilo: "Tečaj v živo z inštruktorjem, vse od osnov naprej. Na izpit greš pripravljen."
+
+# Fotografije na domači strani (naložene v vsebina/slike)
+slike:
+  naslovna: /slike/hero-krmilo.jpg
+  voditelj_colna: /slike/motorni-coln.jpg
+  vhf: /slike/vhf-postaja.jpg
+  program: /slike/predavanje-navigacija.jpg
+  gradivo: /slike/pripomocki-za-karto.jpg
+  instruktor: /slike/pasnjak-na-palubi.jpg
+  zakljucek: /slike/jadrnica-zrak.jpg

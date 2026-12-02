@@ -1,0 +1,112 @@
+/* Nautium: kontaktni obrazec in okno za prijavo na e-novice.
+   Nastavitve pridejo iz <body data-*>, ki jih zapiše gradnja iz vsebina/nastavitve.yaml. */
+(function () {
+  var B = document.body.dataset;
+  var demo = B.demo === "1";
+
+  /* 1. Pošiljanje: obrazec gre na webhook kot navaden obrazec (brez CORS predpriprave). */
+  function poslji(url, data) {
+    if (demo) return new Promise(function (r) { setTimeout(r, 700); });
+    if (!url) return Promise.reject(new Error("ni-povezave"));
+    return fetch(url, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+  }
+
+  function podatki(form) {
+    var d = {};
+    new FormData(form).forEach(function (v, k) { d[k] = v; });
+    d.stran = location.pathname;
+    d.cas = new Date().toISOString();
+    return d;
+  }
+
+  function stanje(form, cls, msg) {
+    var box = form.querySelector(".form-msg");
+    box.className = "form-msg " + cls;
+    box.textContent = msg;
+  }
+
+  function obdelaj(form, url, uspeh) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form.querySelector('[name="spletna_stran"]').value) return; // past za robote
+      if (!form.reportValidity()) return;
+      var btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      stanje(form, "", "Pošiljam ...");
+      poslji(url, podatki(form)).then(function () {
+        uspeh(form);
+      }).catch(function () {
+        btn.disabled = false;
+        stanje(form, "err", "Pošiljanje ni uspelo. Piši nam neposredno na " + B.email + ".");
+      });
+    });
+  }
+
+  /* 2. Kontaktni obrazec */
+  var kf = document.getElementById("kontakt-obrazec");
+  if (kf) obdelaj(kf, B.kontakt, function (f) {
+    f.reset();
+    f.querySelector("button[type=submit]").disabled = false;
+    stanje(f, "ok", "Hvala, sporočilo je oddano. Odgovorimo ti na e-pošto." + (demo ? " (predogled, nič ni poslano)" : ""));
+  });
+
+  /* 3. Okno z brezplačnim priročnikom */
+  var dlg = document.getElementById("vabnik");
+  if (!dlg) return;
+  var shrani = {
+    get: function (s, k) { try { return window[s].getItem(k); } catch (e) { return null; } },
+    set: function (s, k, v) { try { window[s].setItem(k, v); } catch (e) {} }
+  };
+  var zadnji = null;
+
+  function tipka() {
+    var a = document.activeElement;
+    return a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !dlg.contains(a);
+  }
+  function samodejno() {
+    // ne prekinjaj nekoga, ki ravno izpolnjuje obrazec
+    if (tipka()) { setTimeout(samodejno, 5000); return; }
+    odpri();
+  }
+  function odpri() {
+    if (dlg.classList.contains("open")) return;
+    zadnji = document.activeElement;
+    dlg.classList.add("open");
+    dlg.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("no-scroll");
+    shrani.set("sessionStorage", "nautium_vabnik", "1");
+    setTimeout(function () { var i = dlg.querySelector("input[type=email]"); if (i) i.focus(); }, 50);
+  }
+  function zapri() {
+    dlg.classList.remove("open");
+    dlg.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("no-scroll");
+    if (zadnji) zadnji.focus();
+  }
+
+  dlg.querySelectorAll("[data-zapri]").forEach(function (b) { b.addEventListener("click", zapri); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && dlg.classList.contains("open")) zapri(); });
+  document.querySelectorAll("a[data-vabnik]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); odpri(); });
+  });
+
+  // Samodejno: enkrat na obisk, po zamiku ali ko obiskovalec prebere polovico strani; nikoli po prijavi.
+  var ze = shrani.get("sessionStorage", "nautium_vabnik") || shrani.get("localStorage", "nautium_prijavljen");
+  // na strani s kontaktnim obrazcem se okno samo ne odpre
+  if (!ze && B.samodejno === "1" && !kf) {
+    var t = setTimeout(samodejno, (parseInt(B.zamik, 10) || 12) * 1000);
+    var onScroll = function () {
+      var h = document.documentElement;
+      if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) {
+        clearTimeout(t); window.removeEventListener("scroll", onScroll); samodejno();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  obdelaj(dlg.querySelector("form"), B.novice, function (f) {
+    shrani.set("localStorage", "nautium_prijavljen", "1");
+    f.hidden = true;
+    dlg.querySelector(".vabnik-hvala").hidden = false;
+  });
+})();

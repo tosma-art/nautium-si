@@ -1,0 +1,50 @@
+# Pogosta vprašanja. "strani" določa, kje se vprašanje izpiše:
+# domaca, voditelj_colna, vhf, vodnik, vprasanja (stran Pogosta vprašanja).
+# V odgovorih lahko uporabiš {{izpitnina_voditelj_colna}}, {{izpitnina_vhf}} in {{email}}.
+
+vprasanja:
+  - vprasanje: "Koliko stane tečaj za voditelja čolna?"
+    odgovor: "Redna cena je {{cena_voditelj_colna_redna}} €, študentska {{cena_voditelj_colna_studentska}} €. Tečaj za VHF radijsko postajo stane {{cena_vhf_redna}} € oziroma {{cena_vhf_studentska}} € za študente. V ceno sta vključena gradivo za izpit in pripomočki za delo s karto, ki ostanejo tvoji."
+    strani: [domaca, voditelj_colna, vprasanja]
+  - vprasanje: "Ali po tečaju dobim izpit ali licenco?"
+    odgovor: "Ne. Tečaj te pripravi na izpit, potrdilo o usposobljenosti pa izda Uprava RS za pomorstvo, ko izpit opraviš pri njih. Izpit se plača posebej."
+    strani: [domaca, voditelj_colna, vhf, vprasanja]
+  - vprasanje: "Koliko stane izpit za voditelja čolna?"
+    odgovor: "Uradni stroški izpita za voditelja čolna po morju so {{izpitnina_voditelj_colna}}, za VHF GMDSS izpit {{izpitnina_vhf}}. Plačaš jih Upravi RS za pomorstvo ob prijavi na izpit, ne nam. Podrobno v [vodniku po izpitu](/izpit-za-voditelja-colna/)."
+    strani: [domaca, vodnik, vprasanja]
+  - vprasanje: "Kako poteka tečaj?"
+    odgovor: "Tečaj poteka v živo z inštruktorjem. Najprej predelamo snov za voditelja čolna, nato VHF radijsko postajo. Med predavanji lahko sprašuješ, kolikor želiš. Datum, uro in kraj vsakega termina najdeš pri tečaju."
+    strani: [domaca, vprasanja]
+  - vprasanje: "Ali potrebujem predznanje?"
+    odgovor: "Ne. Začnemo pri osnovah, zato je tečaj primeren tudi, če še nikoli nisi bil za krmilom."
+    strani: [domaca, voditelj_colna, vprasanja]
+  - vprasanje: "Koliko moram biti star?"
+    odgovor: "Za izpit za voditelja čolna in za VHF GMDSS izpit moraš imeti najmanj 16 let."
+    strani: [vhf, vprasanja]
+  - vprasanje: "Ali moram opraviti oba tečaja?"
+    odgovor: "Ne, tečaja sta ločena. Prijaviš se lahko samo na voditelja čolna, samo na VHF ali na oba. Kdor bo na čolnu uporabljal pomorsko radijsko postajo, potrebuje tudi potrdilo VHF GMDSS."
+    strani: [vhf, vprasanja]
+  - vprasanje: "Kaj če se mi pri učenju doma kaj zatakne?"
+    odgovor: "Ob prijavi na tečaj te dodamo v našo WhatsApp skupino za podporo. Tam vprašaš, ko se ti kaj zatakne, in dobiš odgovor. Pišeš nam lahko tudi na {{email}}."
+    strani: [domaca, voditelj_colna, vhf, vprasanja]
+  - vprasanje: "Kje potekajo tečaji?"
+    odgovor: "V Ljubljani. Točen kraj je naveden pri vsakem razpisanem terminu."
+    strani: [voditelj_colna, vprasanja]
+  - vprasanje: "Kako se prijavim?"
+    odgovor: "Razpisane termine z datumom, uro in krajem najdeš na straneh [tečaja za voditelja čolna](/tecaj-voditelj-colna/#termini) in [tečaja VHF](/tecaj-vhf/#termini). Pri izbranem terminu klikneš Prijava, izbereš vrsto cene in oddaš prijavo."
+    strani: [vprasanja]
+  - vprasanje: "Kdo ste?"
+    odgovor: "Nautium je nova znamka ekipe, ki na izpit za voditelja čolna pripravlja ljudi že sedem let in je doslej delovala pod imenom inženir.SI. Pripravili smo več kot 1.000 kandidatov."
+    strani: [vprasanja]
+  - vprasanje: "Kje se opravlja izpit za voditelja čolna?"
+    odgovor: "Izpite izvaja Uprava RS za pomorstvo. Roki so v Kopru, Ljubljani in Mariboru, julija in avgusta pa samo v Kopru."
+    strani: [vodnik, vprasanja]
+  - vprasanje: "Ali je tečaj obvezen za izpit?"
+    odgovor: "Ne. Na izpit se lahko prijaviš tudi brez tečaja. Tečaj ti prihrani čas in razloži snov, ki je iz vprašanj samih težko razumeti."
+    strani: [vodnik, vprasanja]
+  - vprasanje: "Ali se lahko na izpit prijavim po e-pošti?"
+    odgovor: "Ne. Vlogo oddaš po pošti ali osebno na Upravi RS za pomorstvo."
+    strani: [vodnik]
+  - vprasanje: "Kaj če pri izpitu padem?"
+    odgovor: "Če ne opraviš enega predmeta, ponavljaš samo tega. Če ne opraviš dveh ali več, ponavljaš celoten izpit, in sicer najprej po 30 dneh."
+    strani: [vodnik, vprasanja]
