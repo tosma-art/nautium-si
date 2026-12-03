@@ -149,8 +149,10 @@ NAV = [
     ("/kontakt/", "Kontakt"),
 ]
 # "Vprašanja" in "O nas" sta v nogi strani, da meni ostane v eni vrstici.
-if BON.get("vklopljen"):
+if BON.get("vklopljen") and BON.get("v_meniju", True):
     NAV.insert(4, ("#darilni-bon", "Darilni bon"))  # odpre pojavno okno na trenutni strani
+else:
+    NAV.insert(4, ("/o-nas/", "O nas"))
 LOGO = '<a class="logo" href="/" aria-label="Nautium, domov"><img src="/assets/logo.svg" alt="Nautium" width="192" height="32"></a>'
 CUR = ' aria-current="page"'
 

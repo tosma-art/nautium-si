@@ -4,6 +4,10 @@
 # Ali je bon na strani prikazan (false skrije sekcijo na domači strani in povezavo v meniju).
 vklopljen: true
 
+# Ali je "Darilni bon" v glavnem meniju. Ko je izklopljeno, je v meniju namesto njega "O nas".
+# Predlog: vklopljeno decembra, po praznikih izklopi.
+v_meniju: true
+
 # Sliki bona (sprednja in zadnja stran). Prazno = na strani se pokaže začasna podoba bona.
 slika: "/slike/darilni-bon-zadaj.png"
 slika_opis: "Darilni bon Nautium za tečaj za voditelja čolna in tečaj za VHF GMDSS postajo"

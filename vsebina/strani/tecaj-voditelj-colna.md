@@ -10,7 +10,7 @@ slika_opis: "Jadrnica z jadrom Nautium pluje ob obali"
 
 ## Za koga je tečaj
 
-Za vse, ki želite upravljati čoln po morju in potrebujete potrdilo o usposobljenosti za voditelja čolna. Predznanja ne potrebuješ. Na izpit lahko greš, ko dopolniš 16 let.
+Za vse, ki želijo upravljati čoln po morju in potrebujejo potrdilo o usposobljenosti za voditelja čolna. Predznanja ne potrebuješ. Na izpit lahko greš, ko dopolniš 16 let.
 
 ## Program
 
