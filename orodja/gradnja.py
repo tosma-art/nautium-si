@@ -68,12 +68,13 @@ ZETONI = {
     "veljavnost": str(BON.get("veljavnost", "")),
     "dostop_dni": str(SIM.get("dostop_dni", 30)),
 }
-PON = NAS.get("ponudnik") or {}
-for _k in ("naziv", "naslov", "maticna", "davcna", "vpis", "trr"):
-    ZETONI["ponudnik_" + _k] = str(PON.get(_k, "[DOPOLNI]"))
-ZETONI["ddv_stavek"] = ("Cene vključujejo DDV." if PON.get("ddv_zavezanec")
-                        else "Ponudnik ni zavezanec za DDV, zato DDV ni obračunan (1. odstavek 94. člena ZDDV-1).")
-ZETONI["ddv_id"] = ("SI" + str(PON.get("davcna", ""))) if PON.get("ddv_zavezanec") else "ponudnik ni zavezanec za DDV"
+PONUDNIKI = NAS.get("ponudniki") or {}
+for _vl, _p in PONUDNIKI.items():
+    for _k in ("naziv", "naslov", "maticna", "davcna", "vpis", "trr"):
+        ZETONI[f"{_vl}_{_k}"] = str(_p.get(_k, "[DOPOLNI]"))
+    ZETONI[f"{_vl}_ddv_id"] = ("SI" + str(_p.get("davcna", ""))) if _p.get("ddv_zavezanec") else "ni zavezanec za DDV"
+    ZETONI[f"{_vl}_ddv_stavek"] = ("Cene vključujejo DDV." if _p.get("ddv_zavezanec")
+                                  else "Ponudnik ni zavezanec za DDV, zato DDV ni obračunan (1. odstavek 94. člena ZDDV-1).")
 
 
 def zetoni(t):

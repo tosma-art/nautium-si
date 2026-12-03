@@ -6,9 +6,14 @@ naslov: "Politika zasebnosti"
 uvod: "Zbiramo samo podatke, ki jih potrebujemo za tečaj, bon ali odgovor na tvoje vprašanje. Velja od 3. decembra 2026."
 ---
 
-## 1. Upravljavec
+## 1. Upravljavca
 
-Upravljavec osebnih podatkov je **{{ponudnik_naziv}}**, {{ponudnik_naslov}}, matična številka {{ponudnik_maticna}}. Za vsa vprašanja o osebnih podatkih nam piši na **{{email}}**.
+Pod znamko Nautium podatke obdelujeta dva upravljavca, vsak za svoj del:
+
+- **{{tecaji_naziv}}**, {{tecaji_naslov}}, matična številka {{tecaji_maticna}}: prijave na tečaje, kontaktni obrazec, brezplačni priročnik in e-novice ter dostop do VHF simulatorja.
+- **{{boni_naziv}}**, {{boni_naslov}}, matična številka {{boni_maticna}}: naročila in računi za darilne bone ter prijave z bonom.
+
+Ko se prijaviš na tečaj z darilnim bonom, si upravljavca izmenjata številko bona in tvoje podatke za prijavo, da se bon lahko unovči. Za vsa vprašanja o osebnih podatkih pri obeh nam piši na **{{email}}**.
 
 ## 2. Katere podatke zbiramo in zakaj
 
@@ -16,8 +21,8 @@ Upravljavec osebnih podatkov je **{{ponudnik_naziv}}**, {{ponudnik_naslov}}, mat
 |---|---|---|---|---|
 | Kontaktni obrazec | ime, e-pošta, telefon (neobvezno), sporočilo | odgovor na vprašanje | tvoja zahteva pred sklenitvijo pogodbe ali zakoniti interes | 1 leto po zadnjem stiku |
 | Brezplačni priročnik in e-novice | ime (neobvezno), e-pošta | pošiljanje priročnika in novic o tečajih | privolitev | do preklica privolitve |
-| Naročilo darilnega bona | ime, e-pošta, telefon, podatki podjetja (neobvezno), naslov za pošiljanje, priložnost, posvetilo | izdaja računa, priprava in pošiljanje bona | pogodba | 10 let za račune (zakonska obveznost), drugo 2 leti po izteku bona |
-| Prijava z darilnim bonom | številka bona, ime, priimek, e-pošta, telefon, izbrani termin | prijava na tečaj in preverjanje bona | pogodba | 2 leti po tečaju |
+| Naročilo darilnega bona (izdajatelj bona) | ime, e-pošta, telefon, podatki podjetja (neobvezno), naslov za pošiljanje, priložnost, posvetilo | izdaja računa, priprava in pošiljanje bona | pogodba | 10 let za račune (zakonska obveznost), drugo 2 leti po izteku bona |
+| Prijava z darilnim bonom (oba upravljavca) | številka bona, ime, priimek, e-pošta, telefon, izbrani termin | prijava na tečaj in preverjanje bona | pogodba | 2 leti po tečaju |
 | Prijava na tečaj prek Fiente | podatki, ki jih vneseš na Fienti | izvedba tečaja, račun | pogodba, zakonska obveznost | 10 let za račune, drugo 2 leti po tečaju |
 | VHF simulator | e-pošta, osebna povezava, čas in naslov IP dostopa | omogočanje in zaščita dostopa | pogodba, zakoniti interes | dokler povezava velja in 6 mesecev zatem |
 

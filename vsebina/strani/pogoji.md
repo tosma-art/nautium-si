@@ -6,30 +6,40 @@ naslov: "Pogoji poslovanja"
 uvod: "Kako poteka prijava na tečaj, nakup darilnega bona in odstop. Veljajo od 3. decembra 2026."
 ---
 
-<h2 id="ponudnik">1. Podatki o ponudniku</h2>
+<h2 id="ponudnik">1. Podatki o ponudnikih</h2>
 
-Spletno stran nautium.si in tečaje Nautium izvaja:
+Nautium je blagovna znamka. Storitve pod to znamko izvajata dve pravni osebi:
 
-- **{{ponudnik_naziv}}**
-- Sedež: {{ponudnik_naslov}}
-- Matična številka: {{ponudnik_maticna}}
-- Davčna številka: {{ponudnik_davcna}}
-- Identifikacijska številka za DDV: {{ddv_id}}
-- Vpis: {{ponudnik_vpis}}
-- Transakcijski račun: {{ponudnik_trr}}
-- E-pošta: {{email}}
+**Tečaje izvaja in prodaja**
 
-Nautium je blagovna znamka ponudnika. Ti pogoji veljajo za vse storitve, ki jih kupiš ali naročiš prek te strani.
+- **{{tecaji_naziv}}**
+- Sedež: {{tecaji_naslov}}
+- Matična številka: {{tecaji_maticna}}
+- Davčna številka: {{tecaji_davcna}}
+- Identifikacijska številka za DDV: {{tecaji_ddv_id}}
+- Vpis: {{tecaji_vpis}}
+
+**Darilne bone izdaja in prodaja**
+
+- **{{boni_naziv}}**
+- Sedež: {{boni_naslov}}
+- Matična številka: {{boni_maticna}}
+- Davčna številka: {{boni_davcna}}
+- Identifikacijska številka za DDV: {{boni_ddv_id}}
+- Vpis: {{boni_vpis}}
+- Transakcijski račun: {{boni_trr}}
+
+Za oba je kontakt **{{email}}**. Ti pogoji veljajo za vse, kar kupiš ali naročiš prek te strani. Pri vsakem nakupu je navedeno, s katerim ponudnikom skleneš pogodbo.
 
 ## 2. Tečaji in prijava
 
 Na strani so predstavljeni tečaj za voditelja čolna in tečaj VHF GMDSS radijske postaje. Tečaji so **priprava na izpit**. Izpit izvaja in potrdilo izda Uprava Republike Slovenije za pomorstvo; izpitna taksa ni vključena v ceno tečaja in jo plačaš upravi ob prijavi na izpit.
 
-Na tečaj se prijaviš prek platforme **Fienta**, na katero te vodi gumb pri razpisanem terminu. Plačilo s kartico ali drugim načinom, ki ga ponuja Fienta, poteka pri njej. Za postopek plačila veljajo tudi pogoji platforme Fienta. Pogodba je sklenjena, ko prejmeš potrdilo o prijavi na e-pošto.
+Pogodbo o tečaju skleneš z **{{tecaji_naziv}}**. Na tečaj se prijaviš prek platforme **Fienta**, na katero te vodi gumb pri razpisanem terminu. Plačilo s kartico ali drugim načinom, ki ga ponuja Fienta, poteka pri njej. Za postopek plačila veljajo tudi pogoji platforme Fienta. Pogodba je sklenjena, ko prejmeš potrdilo o prijavi na e-pošto.
 
-Cene so navedene v evrih pri vsakem tečaju. {{ddv_stavek}} Študentska cena velja ob predložitvi veljavnega potrdila o vpisu ali študentske izkaznice na dan tečaja.
+Cene so navedene v evrih pri vsakem tečaju. {{tecaji_ddv_stavek}} Študentska cena velja ob predložitvi veljavnega potrdila o vpisu ali študentske izkaznice na dan tečaja.
 
-Ponudnik lahko termin odpove ali prestavi, če se ne prijavi dovolj udeležencev ali zaradi višje sile (na primer neugodnih vremenskih razmer za praktični del). V tem primeru izbereš drug termin ali dobiš vrnjen celoten znesek.
+Izvajalec lahko termin odpove ali prestavi, če se ne prijavi dovolj udeležencev ali zaradi višje sile (na primer neugodnih vremenskih razmer za praktični del). V tem primeru izbereš drug termin ali dobiš vrnjen celoten znesek.
 
 ## 3. Odstop od prijave na tečaj
 
@@ -41,8 +51,11 @@ Od prijave lahko odstopiš **v 14 dneh** od prijave brez navedbe razloga, a najk
 
 ## 4. Darilni bon
 
+Darilni bon izdaja in prodaja **{{boni_naziv}}**, s katerim skleneš pogodbo o nakupu bona; račun izda on. Tečaj, za katerega bon velja, izvede **{{tecaji_naziv}}**. Izdajatelj bona jamči, da bo bon v času veljavnosti unovčen pod temi pogoji.
+
 Darilni bon naročiš z naročilnico na tej strani. Na voljo so boni za tečaj za voditelja čolna, za VHF tečaj in za oba tečaja skupaj, po cenah, navedenih v naročilnici.
 
+- **Cena.** {{boni_ddv_stavek}}
 - **Plačilo.** Po oddani naročilnici ti na e-pošto pošljemo račun. Plačaš ga z nakazilom na transakcijski račun s sklicem z računa.
 - **Dostava.** Po prejemu plačila bon in darilno kartico natisnemo in ju pošljemo po pošti na naslov iz naročilnice, praviloma v dveh delovnih dneh. Poštnine ne zaračunamo.
 - **Številka in veljavnost.** Vsak bon ima svojo številko in datum izdaje. Bon velja {{veljavnost}} za izbrani tečaj, na katerem koli razpisanem terminu.
@@ -58,11 +71,11 @@ Udeleženci VHF tečaja dobijo osebno povezavo do spletnega simulatorja radijske
 
 Pritožbo nam pošlji na {{email}}. Prejem potrdimo v osmih delovnih dneh in te obvestimo, kako jo bomo obravnavali. Spore rešujemo sporazumno.
 
-Ponudnik ne priznava nobenega izvajalca izvensodnega reševanja potrošniških sporov kot pristojnega za reševanje sporov s potrošniki. Spor lahko rešiš pred pristojnim sodiščem v Republiki Sloveniji.
+Nobeden od ponudnikov ne priznava nobenega izvajalca izvensodnega reševanja potrošniških sporov kot pristojnega za reševanje sporov s potrošniki. Spor lahko rešiš pred pristojnim sodiščem v Republiki Sloveniji.
 
 ## 7. Avtorske pravice in odgovornost
 
-Besedila, fotografije, gradiva s tečajev in simulator so avtorsko delo ponudnika ali njegovih partnerjev. Brez pisnega dovoljenja jih ni dovoljeno kopirati ali objavljati.
+Besedila, fotografije, gradiva s tečajev in simulator so avtorsko delo ponudnikov ali njunih partnerjev. Brez pisnega dovoljenja jih ni dovoljeno kopirati ali objavljati.
 
 Vsebine na strani skrbno pripravljamo, vendar ne nadomeščajo uradnih predpisov in navodil Uprave RS za pomorstvo. Za odločitve, sprejete zgolj na podlagi vsebin s strani, ne odgovarjamo.
 

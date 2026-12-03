@@ -2,18 +2,27 @@
 
 email: info@nautium.si
 
-# Podatki o ponudniku. Zakon (ZEPT, 5. člen; GDPR, 13. člen) zahteva, da so dostopni.
+# Podatki o ponudnikih. Zakon (ZEPT, 5. člen; GDPR, 13. člen) zahteva, da so dostopni.
 # Izpišejo se SAMO na straneh Pogoji poslovanja in Zasebnost, nikjer drugje.
 # Polja z [DOPOLNI] izpolni pred objavo strani.
-ponudnik:
-  naziv: "Organizacija STROJNIK.SI z.b.o."
-  naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
-  maticna: "[DOPOLNI]"
-  davcna: "[DOPOLNI]"
-  # Ali je ponudnik zavezanec za DDV: true ali false
-  ddv_zavezanec: false
-  vpis: "[DOPOLNI: register, v katerega je ponudnik vpisan, npr. AJPES]"
-  trr: "[DOPOLNI: IBAN in banka]"
+ponudniki:
+  # Izvaja tečaje in jih prodaja prek Fiente; upravlja tudi kontaktni obrazec, e-novice in simulator.
+  tecaji:
+    naziv: "[DOPOLNI: naziv pravne osebe, ki ima Fiento]"
+    naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
+    maticna: "[DOPOLNI]"
+    davcna: "[DOPOLNI]"
+    ddv_zavezanec: false
+    vpis: "[DOPOLNI: register vpisa, npr. AJPES]"
+  # Izdaja in prodaja darilne bone.
+  boni:
+    naziv: "Organizacija STROJNIK.SI z.b.o."
+    naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
+    maticna: "[DOPOLNI]"
+    davcna: "[DOPOLNI]"
+    ddv_zavezanec: false
+    vpis: "[DOPOLNI: register vpisa, npr. AJPES]"
+    trr: "[DOPOLNI: IBAN in banka]"
 
 cene:
   voditelj_colna:
