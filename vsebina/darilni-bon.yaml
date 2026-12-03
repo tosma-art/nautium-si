@@ -4,9 +4,10 @@
 # Ali je bon na strani prikazan (false skrije sekcijo na domači strani in povezavo v meniju).
 vklopljen: true
 
-# Slika bona (npr. /slike/darilni-bon.jpg). Prazno = na strani se pokaže začasna podoba bona.
-slika: ""
-slika_opis: "Darilni bon Nautium"
+# Sliki bona (sprednja in zadnja stran). Prazno = na strani se pokaže začasna podoba bona.
+slika: "/slike/darilni-bon-zadaj.png"
+slika_opis: "Darilni bon Nautium za tečaj za voditelja čolna in tečaj za VHF GMDSS postajo"
+slika_spredaj: "/slike/darilni-bon-spredaj.png"
 
 nadnaslov: "Darilni bon"
 naslov: "Podari morje"
@@ -25,7 +26,7 @@ moznosti:
     cena: 190
 
 # Koliko časa bon velja od nakupa. Predpostavka, potrdi.
-veljavnost: "12 mesecev od nakupa"
+veljavnost: "eno leto od datuma izdaje"
 
 # Kako poteka nakup (izpiše se kot koraki).
 koraki:

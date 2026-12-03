@@ -402,7 +402,10 @@ def article_card(a, big=False):
 def bon_kartica(naziv="Tečaj za voditelja čolna", cena=None):
     """Podoba darilnega bona: slika iz nastavitev ali začasna podoba v HTML in CSS."""
     if BON.get("slika"):
-        return f'<figure class="voucher-img">{img(BON["slika"], BON.get("slika_opis", "Darilni bon Nautium"), "(max-width:860px) 100vw, 520px")}</figure>'
+        zadaj = img(BON["slika"], BON.get("slika_opis", "Darilni bon Nautium"), "(max-width:860px) 90vw, 520px")
+        spredaj = (f'<span class="vi-front">{img(BON["slika_spredaj"], "", "(max-width:860px) 80vw, 440px")}</span>'
+                   if BON.get("slika_spredaj") else "")
+        return f'<figure class="voucher-img{" pair" if spredaj else ""}">{spredaj}<span class="vi-back">{zadaj}</span></figure>'
     c = f'<span class="vb-cena">{cena} €</span>' if cena else ""
     return f"""<div class="voucher" aria-hidden="true">
 <img class="vb-topo" src="/assets/topo.svg" alt="">

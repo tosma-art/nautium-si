@@ -83,8 +83,9 @@ content:
     path: vsebina/darilni-bon.yaml
     fields:
       - { name: vklopljen, label: "Bon je prikazan na strani", type: boolean }
-      - { name: slika, label: Slika bona, type: image }
+      - { name: slika, label: "Slika bona (zadnja stran z besedilom)", type: image }
       - { name: slika_opis, label: Opis slike, type: string }
+      - { name: slika_spredaj, label: "Slika bona (sprednja stran, neobvezno)", type: image }
       - { name: nadnaslov, label: Nadnaslov, type: string }
       - { name: naslov, label: Naslov, type: string }
       - { name: uvod, label: Uvod, type: text }
