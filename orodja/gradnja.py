@@ -483,11 +483,16 @@ f.addEventListener('input',r);r();}})();
 
 
 def prijava_bon_obrazec():
-    """Prijava na tečaj z darilnim bonom. Oddaja gre na webhook nastavitve obrazci.prijava_bon."""
-    terms = "".join(
-        f'<option value="{escape(TECAJI[t["tecaj"]][0])}: {escape(str(t["datum"]))}" data-tecaj="{t["tecaj"]}">'
-        f'{escape(str(t["datum"]))}{", " + escape(str(t.get("lokacija"))) if t.get("lokacija") else ""}</option>'
-        for t in TERMINI if t.get("tecaj") in TECAJI)
+    """Prijava na tečaj z darilnim bonom (en tečaj ali oba). Oddaja gre na webhook nastavitve obrazci.prijava_bon."""
+    def izbira(kind):
+        opts = "".join(
+            f'<option value="{escape(str(t["datum"]))}{", " + escape(str(t.get("lokacija"))) if t.get("lokacija") else ""}">'
+            f'{escape(str(t["datum"]))}{", " + escape(str(t.get("lokacija"))) if t.get("lokacija") else ""}</option>'
+            for t in TERMINI if t.get("tecaj") == kind)
+        naziv = TECAJI[kind][0]
+        return (f'<label class="fld" data-za="{kind}"><span>Termin: {escape(naziv)}</span>'
+                f'<select name="termin_{kind}" required>{opts}'
+                f'<option value="Termin še ni izbran">Termin izberem kasneje, obvestite me o novih terminih</option></select></label>')
     p = BON.get("prijava") or {}
     return f"""<form id="prijava-bon-obrazec" class="card form" data-obrazec="prijavabon" novalidate
  data-hvala="Prijava je oddana. Potrditev dobiš po e-pošti. {escape(p.get('opomnik', ''))}">
@@ -495,10 +500,10 @@ def prijava_bon_obrazec():
 <div class="row2">
 <label class="fld"><span>Številka bona</span><input name="stevilka_bona" required placeholder="NB-2026-0001" autocomplete="off" style="text-transform:uppercase"></label>
 <label class="fld"><span>Tečaj</span><select name="tecaj" required>
-<option value="voditelj_colna">Voditelj čolna</option><option value="vhf">VHF radijska postaja</option></select></label>
+<option value="voditelj_colna">Voditelj čolna</option><option value="vhf">VHF radijska postaja</option><option value="oba">Oba tečaja</option></select></label>
 </div>
-<label class="fld"><span>Termin</span><select name="termin" required>{terms}
-<option value="Termin še ni izbran" data-tecaj="*">Termin izberem kasneje, obvestite me o novih terminih</option></select></label>
+{izbira("voditelj_colna")}
+{izbira("vhf")}
 <div class="row2">
 <label class="fld"><span>Ime</span><input name="ime" required autocomplete="given-name"></label>
 <label class="fld"><span>Priimek</span><input name="priimek" required autocomplete="family-name"></label>
@@ -515,10 +520,10 @@ def prijava_bon_obrazec():
 <p class="form-msg" role="status"></p>
 </form>
 <script>
-(function(){{var f=document.getElementById('prijava-bon-obrazec'),t=f.tecaj,s=f.termin;
-var q=new URLSearchParams(location.search).get('tecaj');if(q&&t.querySelector('option[value="'+q+'"]'))t.value=q;
-function r(){{var v=t.value,first=null;[].forEach.call(s.options,function(o){{var ok=o.dataset.tecaj==='*'||o.dataset.tecaj===v;o.hidden=!ok;o.disabled=!ok;if(ok&&!first)first=o}});
-if(s.selectedOptions[0]&&s.selectedOptions[0].disabled&&first)s.value=first.value}}
+(function(){{var f=document.getElementById('prijava-bon-obrazec'),t=f.tecaj;
+// Pokaze izbiro termina za izbrani tecaj; pri "Oba tecaja" obe. Skrita izbira se ne odda.
+function r(){{f.querySelectorAll('[data-za]').forEach(function(l){{var on=t.value==='oba'||t.value===l.dataset.za;
+l.hidden=!on;l.querySelector('select').disabled=!on;}})}}
 t.addEventListener('change',r);r();}})();
 </script>"""
 

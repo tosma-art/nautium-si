@@ -432,3 +432,4 @@ figure{margin:0}
 .sim-band h2{margin:6px 0 12px}
 .sim-note{color:#a9bcc6;font-size:.95rem;max-width:760px}
 @media(max-width:860px){.sim-band-in{grid-template-columns:1fr;gap:28px}}
+.form [hidden]{display:none}
