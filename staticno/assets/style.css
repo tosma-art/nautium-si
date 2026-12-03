@@ -396,3 +396,4 @@ figure{margin:0}
 .dark .tag{background:rgba(18,166,191,.18);color:#7fd6e6}
 .dark .tag.soon{background:rgba(245,125,105,.18);color:var(--coral)}
 @media(max-width:760px){.sim-sec .el-mreza{display:none}.voucher{transform:none}}
+@media(max-width:600px){.voucher{aspect-ratio:auto;gap:22px;padding:22px 26px}.vb-bot{flex-direction:column;gap:4px}}
