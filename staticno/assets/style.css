@@ -43,8 +43,8 @@ p{margin:0 0 1em}
 .logo{font:700 1.3rem/1 var(--h);letter-spacing:.14em;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
 .logo:hover{color:#fff}
 .logo svg{width:26px;height:26px}
-.nav{display:flex;gap:26px;align-items:center}
-.nav a{color:#c9d7de;text-decoration:none;font-size:.93rem}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:#c9d7de;text-decoration:none;font-size:.93rem;white-space:nowrap}
 .nav a:hover,.nav a[aria-current]{color:#fff}
 .menu-btn{display:none;background:none;border:0;color:#fff;font:500 .95rem var(--h);cursor:pointer;padding:8px}
 @media(max-width:860px){
@@ -329,3 +329,70 @@ figure{margin:0}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .portrait-card{position:absolute;left:-56px;right:40px;bottom:0;box-shadow:0 18px 40px rgba(3,38,61,.12)}
 @media(max-width:860px){.portrait-wrap{margin:0 auto;padding-bottom:0}.portrait-card{position:relative;left:auto;right:auto;bottom:auto;margin:-40px 16px 0}}
+
+/* ---- darilni bon */
+.gift{background:linear-gradient(180deg,#fff 0%,var(--horizon-s) 100%)}
+.gift-visual{display:flex;justify-content:center;align-items:center}
+.voucher{position:relative;width:100%;max-width:520px;aspect-ratio:1.75;border-radius:18px;overflow:hidden;background:var(--navy);color:#fff;padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px rgba(3,38,61,.28);transform:rotate(-2deg)}
+.voucher::after{content:"";position:absolute;right:-1px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--horizon-s)}
+.voucher::before{content:"";position:absolute;left:-1px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--horizon-s);z-index:1}
+.vb-topo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;pointer-events:none}
+.vb-top{position:relative;display:flex;justify-content:space-between;align-items:center;font:700 .78rem/1 var(--h);letter-spacing:.2em;color:var(--teal)}
+.vb-top img{height:20px;width:auto}
+.vb-mid{position:relative}
+.vb-za{display:block;font:500 .8rem/1 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--horizon);margin-bottom:8px}
+.vb-mid b{display:block;font:700 clamp(1.3rem,2.6vw,1.75rem)/1.15 var(--h);letter-spacing:-.01em}
+.vb-cena{display:inline-block;margin-top:10px;font:700 1.1rem/1 var(--h);color:var(--coral)}
+.vb-bot{position:relative;display:flex;justify-content:space-between;gap:12px;font-size:.74rem;color:var(--horizon);border-top:1px dashed rgba(255,255,255,.25);padding-top:12px}
+.voucher-img{margin:0;max-width:560px}
+.voucher-img img{width:100%;height:auto;border-radius:14px;box-shadow:0 24px 60px rgba(3,38,61,.22)}
+.pricelist{list-style:none;padding:0;margin:22px 0}
+.pricelist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.pricelist b{font:700 1.15rem/1.2 var(--h);color:var(--teal-d);white-space:nowrap}
+.steps{list-style:none;counter-reset:k;padding:0;margin:20px 0}
+.steps li{counter-increment:k;position:relative;padding:4px 0 18px 54px}
+.steps li::before{content:counter(k);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 1rem/36px var(--h);text-align:center}
+.steps li::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:700 1.05rem/1.3 var(--h);margin-bottom:2px}
+.steps span{color:var(--muted);font-size:.95rem}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{position:relative;padding:8px 0 8px 26px;font-size:.95rem;border-bottom:1px solid var(--line)}
+.ticks li:last-child{border-bottom:0}
+.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:12px;height:7px;border-left:2px solid var(--teal);border-bottom:2px solid var(--teal);transform:rotate(-45deg)}
+.form fieldset{border:0;padding:0;margin:0 0 6px;display:grid;gap:14px}
+.form legend{font:700 .8rem/1 var(--h);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);margin-bottom:12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid #c5d6dd;border-radius:12px;padding:14px 16px;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--teal);box-shadow:0 0 0 3px rgba(18,166,191,.15)}
+.opt input{width:20px;height:20px;accent-color:var(--teal);flex:none}
+.opt span{display:flex;justify-content:space-between;gap:12px;width:100%}
+.opt b{font-weight:600}
+.opt em{font:700 1.05rem/1.2 var(--h);font-style:normal;color:var(--teal-d);white-space:nowrap}
+.total output{display:block;font:700 1.6rem/46px var(--h);color:var(--ink)}
+.firma summary{cursor:pointer;font-weight:600;color:var(--teal-d);padding:4px 0}
+.firma[open] summary{margin-bottom:12px}
+.form-ok{margin-top:28px;border-left:4px solid var(--teal)}
+.form-ok h3{margin-bottom:6px}
+.bon-link{display:flex;align-items:center;gap:8px;margin:14px 0 0;font-size:.92rem;color:var(--muted)}
+.ico-s{width:22px;height:22px;flex:none}
+
+/* ---- VHF simulator */
+.sim-sec{padding-bottom:88px}
+.sim-sec .el-mreza{position:absolute;right:4%;top:56px;width:180px;opacity:.35;pointer-events:none}
+.sim-shot{margin:8px 0 40px}
+.sim-shot img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.sim-shot figcaption{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.dark .sim-shot figcaption{color:#8fa7b3}
+.features{margin:0 0 32px}
+.feature{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.dark .feature{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1)}
+.feature .ico{width:40px;height:40px;margin-bottom:14px}
+.feature h3{font-size:1.15rem;margin-bottom:8px}
+.feature p{margin:0;font-size:.95rem;color:var(--muted)}
+.dark .feature p{color:#a9bcc6}
+.tag{position:absolute;right:20px;top:22px;font:700 .68rem/1 var(--h);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--teal-s);color:var(--teal-d)}
+.tag.soon{background:rgba(245,125,105,.15);color:#c4513d}
+.dark .tag{background:rgba(18,166,191,.18);color:#7fd6e6}
+.dark .tag.soon{background:rgba(245,125,105,.18);color:var(--coral)}
+@media(max-width:760px){.sim-sec .el-mreza{display:none}.voucher{transform:none}}

@@ -50,6 +50,20 @@
     stanje(f, "ok", "Hvala, sporočilo je oddano. Odgovorimo ti na e-pošto." + (demo ? " (predogled, nič ni poslano)" : ""));
   });
 
+  /* 2b. Ostali obrazci (darilni bon, prijava z bonom): <form data-obrazec="kljuc" data-hvala="...">.
+     Webhook pride iz <body data-kljuc>. Po uspehu se obrazec zamenja z zahvalo. */
+  document.querySelectorAll("form[data-obrazec]").forEach(function (f) {
+    obdelaj(f, B[f.dataset.obrazec], function (form) {
+      var ok = document.createElement("div");
+      ok.className = "card form-ok";
+      ok.setAttribute("role", "status");
+      ok.innerHTML = "<h3>Hvala!</h3><p></p>";
+      ok.querySelector("p").textContent = (form.dataset.hvala || "Oddano.") + (demo ? " (predogled, nič ni poslano)" : "");
+      form.replaceWith(ok);
+      ok.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  });
+
   /* 3. Okno z brezplačnim priročnikom */
   var dlg = document.getElementById("vabnik");
   if (!dlg) return;

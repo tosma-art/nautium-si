@@ -51,6 +51,8 @@ NAS = yml("nastavitve.yaml")
 DOM = yml("domaca-stran.yaml")
 TERMINI = (yml("termini.yaml") or {}).get("termini") or []
 FAQ = (yml("pogosta-vprasanja.yaml") or {}).get("vprasanja") or []
+BON = yml("darilni-bon.yaml") or {}
+SIM = yml("simulator.yaml") or {}
 EMAIL = NAS["email"]
 CENE = NAS["cene"]
 IZP = NAS["izpitnine"]
@@ -63,6 +65,8 @@ ZETONI = {
     "cena_voditelj_colna_studentska": str(CENE["voditelj_colna"]["studentska"]),
     "cena_vhf_redna": str(CENE["vhf"]["redna"]),
     "cena_vhf_studentska": str(CENE["vhf"]["studentska"]),
+    "veljavnost": str(BON.get("veljavnost", "")),
+    "dostop_dni": str(SIM.get("dostop_dni", 30)),
 }
 
 
@@ -140,12 +144,14 @@ TECAJI = {
 NAV = [
     ("/tecaj-voditelj-colna/", "Voditelj čolna"),
     ("/tecaj-vhf/", "VHF"),
+    ("/vhf-simulator/", "Simulator"),
     ("/izpit-za-voditelja-colna/", "Vodnik po izpitu"),
     ("/clanki/", "Članki"),
-    ("/pogosta-vprasanja/", "Vprašanja"),
-    ("/o-nas/", "O nas"),
     ("/kontakt/", "Kontakt"),
 ]
+# "Vprašanja" in "O nas" sta v nogi strani, da meni ostane v eni vrstici.
+if BON.get("vklopljen"):
+    NAV.insert(5, ("/darilni-bon/", "Darilni bon"))
 LOGO = '<a class="logo" href="/" aria-label="Nautium, domov"><img src="/assets/logo.svg" alt="Nautium" width="192" height="32"></a>'
 CUR = ' aria-current="page"'
 
@@ -190,7 +196,8 @@ def body_data():
     o = NAS.get("obrazci") or {}
     v = NAS.get("vabnik") or {}
     return (f'data-email="{escape(EMAIL)}" data-kontakt="{escape(o.get("kontakt") or "")}" '
-            f'data-novice="{escape(o.get("novice") or "")}" data-samodejno="{1 if v.get("vklopljen") else 0}" '
+            f'data-novice="{escape(o.get("novice") or "")}" data-bon="{escape(o.get("bon") or "")}" '
+            f'data-prijavabon="{escape(o.get("prijava_bon") or "")}" data-samodejno="{1 if v.get("vklopljen") else 0}" '
             f'data-zamik="{int(v.get("zamik_sekund") or 12)}" data-demo="{1 if PREDOGLED else 0}"')
 
 
@@ -276,7 +283,7 @@ def footer():
 <footer class="site-foot"><div class="wrap">
 <div class="grid">
 <div>{LOGO}<p>Navtična šola za voditelja čolna in VHF GMDSS. Od znanja do občutka za morje.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
-<div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/#termini">Termini in prijava</a></div>
+<div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/vhf-simulator/">VHF simulator</a><a href="/#termini">Termini in prijava</a>{'<a href="/darilni-bon/">Darilni bon</a><a href="/prijava-z-bonom/">Prijava z bonom</a>' if BON.get("vklopljen") else ''}</div>
 <div><h4>Informacije</h4><a href="#" data-vabnik>Brezplačni priročnik</a><a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a></div>
 </div>
 <p class="legal">Izvajalec: {escape(NAS['organizacija'])} Tečaji so priprava na izpit; izpit izvaja Uprava Republike Slovenije za pomorstvo.</p>
@@ -327,7 +334,9 @@ def termini_html(kind, label=True):
         f'<a class="btn btn-primary" href="{escape(t["povezava"])}">Prijava</a></li>' for t in items
     )
     h = '<span class="eyebrow" style="margin-top:22px">Termini</span>' if label else ""
-    return f'{h}<ul class="termini">{lis}</ul>'
+    bon = (f'<p class="bon-link">{ikona("darilo", "ico-s")}Imaš darilni bon? '
+           f'<a href="/prijava-z-bonom/?tecaj={kind}">Prijavi se z bonom</a></p>') if BON.get("vklopljen") else ""
+    return f'{h}<ul class="termini">{lis}</ul>{bon}'
 
 
 def tabela_stroskov():
@@ -387,6 +396,137 @@ def article_card(a, big=False):
 <span class="post-meta">{datum_sl(a['datum'])} · {a['minute']} min branja</span>
 </div></article>"""
 
+
+
+# ---- darilni bon in simulator
+def bon_kartica(naziv="Tečaj za voditelja čolna", cena=None):
+    """Podoba darilnega bona: slika iz nastavitev ali začasna podoba v HTML in CSS."""
+    if BON.get("slika"):
+        return f'<figure class="voucher-img">{img(BON["slika"], BON.get("slika_opis", "Darilni bon Nautium"), "(max-width:860px) 100vw, 520px")}</figure>'
+    c = f'<span class="vb-cena">{cena} €</span>' if cena else ""
+    return f"""<div class="voucher" aria-hidden="true">
+<img class="vb-topo" src="/assets/topo.svg" alt="">
+<div class="vb-top"><img src="/assets/logo.svg" alt="" width="132" height="22"><span>DARILNI BON</span></div>
+<div class="vb-mid"><span class="vb-za">Za</span><b>{escape(naziv)}</b>{c}</div>
+<div class="vb-bot"><span>Št. bona NB-2026-0001</span><span>Velja {escape(str(BON.get("veljavnost", "")))}</span></div>
+</div>"""
+
+
+def bon_koraki():
+    return '<ol class="steps">' + "".join(
+        f'<li><b>{escape(k["naslov"])}</b><span>{mdi(k["besedilo"])}</span></li>' for k in BON.get("koraki") or []
+    ) + "</ol>"
+
+
+def bon_pogoji():
+    return '<ul class="ticks">' + "".join(
+        f"<li>{mdi(p.replace('{veljavnost}', str(BON.get('veljavnost', ''))))}</li>" for p in BON.get("pogoji") or []
+    ) + "</ul>"
+
+
+def bon_obrazec():
+    """Naročilnica za darilni bon. Oddaja gre na webhook nastavitve obrazci.bon."""
+    opts = "".join(
+        f'<label class="opt"><input type="radio" name="bon" value="{escape(m["id"])}" data-cena="{m["cena"]}" required{" checked" if i == 0 else ""}>'
+        f'<span><b>{escape(m["naziv"])}</b><em>{m["cena"]} €</em></span></label>'
+        for i, m in enumerate(BON.get("moznosti") or []))
+    return f"""<form id="bon-obrazec" class="card form" data-obrazec="bon" novalidate
+ data-hvala="Hvala za naročilo. Račun ti pošljemo na e-pošto v enem delovnem dnevu, bon pa po pošti takoj po plačilu.">
+<input type="hidden" name="tip" value="darilni_bon">
+<fieldset><legend>Bon</legend>
+<div class="opts">{opts}</div>
+<div class="row2">
+<label class="fld"><span>Število bonov</span><input type="number" name="kolicina" min="1" max="20" value="1" required></label>
+<div class="fld total"><span>Skupaj za plačilo</span><output id="bon-skupaj">0 €</output></div>
+</div>
+<label class="fld"><span>Ime obdarovanca <em>(neobvezno, natisnemo ga na bon)</em></span><input name="obdarovanec" maxlength="60"></label>
+<label class="fld"><span>Posvetilo <em>(neobvezno, do 160 znakov)</em></span><textarea name="posvetilo" rows="2" maxlength="160"></textarea></label>
+</fieldset>
+<fieldset><legend>Naročnik</legend>
+<div class="row2">
+<label class="fld"><span>Ime in priimek</span><input name="ime" required autocomplete="name"></label>
+<label class="fld"><span>E-pošta za račun</span><input type="email" name="email" required autocomplete="email"></label>
+</div>
+<label class="fld"><span>Telefon <em>(neobvezno)</em></span><input type="tel" name="telefon" autocomplete="tel"></label>
+<details class="firma"><summary>Račun naj se glasi na podjetje</summary>
+<div class="row2">
+<label class="fld"><span>Naziv podjetja</span><input name="podjetje" autocomplete="organization"></label>
+<label class="fld"><span>ID za DDV ali davčna številka</span><input name="davcna"></label>
+</div></details>
+</fieldset>
+<fieldset><legend>Kam pošljemo bon</legend>
+<label class="fld"><span>Prejemnik pošiljke</span><input name="prejemnik" required autocomplete="name" placeholder="Ime in priimek"></label>
+<label class="fld"><span>Ulica in hišna številka</span><input name="ulica" required autocomplete="address-line1"></label>
+<div class="row2">
+<label class="fld"><span>Poštna številka</span><input name="posta" required inputmode="numeric" autocomplete="postal-code"></label>
+<label class="fld"><span>Kraj</span><input name="kraj" required autocomplete="address-level2"></label>
+</div>
+<label class="fld"><span>Opombe <em>(neobvezno)</em></span><textarea name="opombe" rows="2"></textarea></label>
+</fieldset>
+{soglasje("bon-soglasje")}
+{PAST}
+<button class="btn btn-primary" type="submit">Naroči bon</button>
+<p class="form-msg" role="status"></p>
+</form>
+<script>
+(function(){{var f=document.getElementById('bon-obrazec'),o=document.getElementById('bon-skupaj');
+function r(){{var c=f.querySelector('input[name=bon]:checked'),n=parseInt(f.kolicina.value,10)||0;o.textContent=(c?c.dataset.cena*n:0)+' €'}}
+f.addEventListener('input',r);r();}})();
+</script>"""
+
+
+def prijava_bon_obrazec():
+    """Prijava na tečaj z darilnim bonom. Oddaja gre na webhook nastavitve obrazci.prijava_bon."""
+    terms = "".join(
+        f'<option value="{escape(TECAJI[t["tecaj"]][0])}: {escape(str(t["datum"]))}" data-tecaj="{t["tecaj"]}">'
+        f'{escape(str(t["datum"]))}{", " + escape(str(t.get("lokacija"))) if t.get("lokacija") else ""}</option>'
+        for t in TERMINI if t.get("tecaj") in TECAJI)
+    p = BON.get("prijava") or {}
+    return f"""<form id="prijava-bon-obrazec" class="card form" data-obrazec="prijavabon" novalidate
+ data-hvala="Prijava je oddana. Potrditev dobiš po e-pošti. {escape(p.get('opomnik', ''))}">
+<input type="hidden" name="tip" value="prijava_z_bonom">
+<div class="row2">
+<label class="fld"><span>Številka bona</span><input name="stevilka_bona" required placeholder="NB-2026-0001" autocomplete="off" style="text-transform:uppercase"></label>
+<label class="fld"><span>Tečaj</span><select name="tecaj" required>
+<option value="voditelj_colna">Voditelj čolna</option><option value="vhf">VHF radijska postaja</option></select></label>
+</div>
+<label class="fld"><span>Termin</span><select name="termin" required>{terms}
+<option value="Termin še ni izbran" data-tecaj="*">Termin izberem kasneje, obvestite me o novih terminih</option></select></label>
+<div class="row2">
+<label class="fld"><span>Ime</span><input name="ime" required autocomplete="given-name"></label>
+<label class="fld"><span>Priimek</span><input name="priimek" required autocomplete="family-name"></label>
+</div>
+<div class="row2">
+<label class="fld"><span>E-pošta</span><input type="email" name="email" required autocomplete="email"></label>
+<label class="fld"><span>Telefon</span><input type="tel" name="telefon" required autocomplete="tel"></label>
+</div>
+<label class="fld"><span>Opombe <em>(neobvezno)</em></span><textarea name="opombe" rows="2"></textarea></label>
+<label class="check"><input type="checkbox" name="bon_prinesem" value="da" required> <span>Bon prinesem s seboj na tečaj.</span></label>
+{soglasje("prijava-bon-soglasje")}
+{PAST}
+<button class="btn btn-primary" type="submit">Oddaj prijavo</button>
+<p class="form-msg" role="status"></p>
+</form>
+<script>
+(function(){{var f=document.getElementById('prijava-bon-obrazec'),t=f.tecaj,s=f.termin;
+var q=new URLSearchParams(location.search).get('tecaj');if(q&&t.querySelector('option[value="'+q+'"]'))t.value=q;
+function r(){{var v=t.value,first=null;[].forEach.call(s.options,function(o){{var ok=o.dataset.tecaj==='*'||o.dataset.tecaj===v;o.hidden=!ok;o.disabled=!ok;if(ok&&!first)first=o}});
+if(s.selectedOptions[0]&&s.selectedOptions[0].disabled&&first)s.value=first.value}}
+t.addEventListener('change',r);r();}})();
+</script>"""
+
+
+def sim_funkcije(limit=None):
+    items = (SIM.get("funkcije") or [])[:limit]
+    return '<div class="grid g3 features">' + "".join(
+        f'<div class="feature">{ikona(x.get("ikona"))}<span class="tag{" soon" if x.get("stanje") == "kmalu" else ""}">'
+        f'{escape(x.get("stanje", ""))}</span><h3>{escape(x["naslov"])}</h3><p>{mdi(x["besedilo"])}</p></div>'
+        for x in items) + "</div>"
+
+
+def sim_slika(sizes="(max-width:1120px) 100vw, 1072px"):
+    return (f'<figure class="sim-shot">{img("/slike/vhf-simulator.png", "Spletni simulator VHF postaje Sailor RT4822 med demonstracijo klica v sili", sizes)}'
+            f'<figcaption>Demonstracija klica v sili: simulator pokaže, katero tipko pritisniti, in razloži vsak korak.</figcaption></figure>')
 
 # --------------------------------------------------------------- 4. strukturirani podatki
 ORG = {
@@ -459,6 +599,31 @@ kd = DOM["kaj_dobis"]
 ins = DOM["instruktor"]
 cvc, cvhf = CENE["voditelj_colna"], CENE["vhf"]
 skupaj = f'Oba tečaja skupaj: {cvc["redna"] + cvhf["redna"]} € redno ali {cvc["studentska"] + cvhf["studentska"]} € za študente.'
+sim_dom = f"""<section class="dark sim-sec"><img class="el-mreza" src="/elementi/mreza-pik.svg" alt="" aria-hidden="true"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">{escape(SIM.get("nadnaslov", ""))}</span><h2>{escape(SIM.get("naslov", ""))}</h2>
+<p class="lead">{mdi(SIM.get("uvod", ""))}</p></div>
+{sim_slika()}
+{sim_funkcije(3)}
+<div class="btns"><a class="btn btn-primary" href="/vhf-simulator/">Vse o simulatorju</a><a class="btn btn-ghost" href="/tecaj-vhf/#termini">Tečaj VHF in termini</a></div>
+</div></section>""" if SIM else ""
+
+bon_dom = ""
+if BON.get("vklopljen"):
+    moz = BON.get("moznosti") or []
+    cenik = "".join(f'<li><span>{escape(m["naziv"])}</span><b>{m["cena"]} €</b></li>' for m in moz)
+    pr = f'<p class="note">{escape(BON["praznicno"])}</p>' if BON.get("praznicno") else ""
+    bon_dom = f"""<section class="gift"><div class="wrap two">
+<div>
+<span class="eyebrow">{escape(BON["nadnaslov"])}</span>
+<h2>{escape(BON["naslov"])}</h2>
+<p class="lead">{mdi(BON["uvod"])}</p>
+<ul class="pricelist">{cenik}</ul>
+{pr}
+<div class="btns"><a class="btn btn-primary" href="/darilni-bon/">Naroči darilni bon</a><a class="btn btn-line" href="/prijava-z-bonom/">Imam bon, prijava</a></div>
+</div>
+<div class="gift-visual">{bon_kartica(moz[0]["naziv"] if moz else "Tečaj")}</div>
+</div></section>"""
+
 najnovejsi = ""
 if CLANKI:
     najnovejsi = f"""<section class="alt"><div class="wrap">
@@ -523,6 +688,8 @@ add("index.html", dict(
 </div>
 </div></section>
 
+{sim_dom}
+
 <section><div class="wrap two">
 <div>
 <span class="eyebrow">Inštruktor</span>
@@ -536,6 +703,8 @@ add("index.html", dict(
 <div class="portrait-wrap"><figure class="portrait dots">{img(S["instruktor"], ins.get("slika_opis") or ins["ime"], "(max-width:860px) 100vw, 460px")}</figure></div>
 </div></section>
 
+{bon_dom}
+
 {najnovejsi}
 
 <section><div class="wrap">
@@ -547,7 +716,7 @@ add("index.html", dict(
 ))
 
 # Strani iz vsebina/strani
-def stran(file, kind=None, faq_key=None, aside=None, form=False):
+def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
     meta, body = frontmatter(VS / "strani" / file)
     path = "/" + Path(file).stem + "/"
     crumbs = [(meta["naslov"] if not kind else TECAJI[kind][0], path)]
@@ -579,12 +748,18 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False):
         path=path, crumbs=crumbs, title=meta["seo_naslov"], desc=meta["seo_opis"], schema=schema,
         og=og_slika(meta.get("slika")),
         body=page_hero(crumbs, meta["nadnaslov"], meta["naslov"], meta["uvod"], cta,
-                       (meta.get("slika"), meta.get("slika_opis", ""))) + layout + faq_sec,
+                       (meta.get("slika"), meta.get("slika_opis", ""))) + layout + extra + faq_sec,
     ))
 
 
 stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna")
-stran("tecaj-vhf.md", kind="vhf", faq_key="vhf")
+stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark sim-sec"><div class="wrap">
+<div class="sec-head"><span class="eyebrow">Vključeno v tečaj</span><h2>{SIM.get("dostop_dni", 30)} dni dostopa do VHF simulatorja</h2>
+<p class="lead">Na dan tečaja dobiš po e-pošti osebno povezavo do spletnega simulatorja postaje RT4822. Doma ponoviš vse, kar smo delali v učilnici, tik pred izpitom.</p></div>
+{sim_slika()}
+{sim_funkcije(3)}
+<div class="btns"><a class="btn btn-primary" href="/vhf-simulator/">Več o simulatorju</a></div>
+</div></section>""")
 stran("izpit-za-voditelja-colna.md", faq_key="vodnik")
 stran("o-nas.md", aside=f"""<aside class="card"><span class="eyebrow">Kontakt</span><h3>Piši nam</h3>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn btn-primary" href="/kontakt/">Kontaktni obrazec</a></aside>""")
@@ -593,6 +768,76 @@ stran("kontakt.md", form=True, aside=f"""<aside class="card sticky contact-card"
 <p class="src">Za vprašanja o terminih in prijavi.</p>
 <hr><span class="eyebrow">Termini</span><p>Razpisane termine najdeš na <a href="/#termini">domači strani</a>.</p>
 <hr><span class="eyebrow">Izvajalec</span><p>{escape(NAS["organizacija"])}</p></aside>""")
+
+
+# VHF simulator
+sim_faq = faq_za("simulator")
+add("vhf-simulator/index.html", dict(
+    path="/vhf-simulator/", crumbs=[("VHF simulator", "/vhf-simulator/")],
+    title="VHF simulator Sailor RT4822 za izpit VHF GMDSS | Nautium",
+    desc=f"Spletni simulator VHF radijske postaje Sailor RT4822: demonstracija klica v sili MAYDAY, vaja postopkov in {SIM.get('dostop_dni', 30)} dni dostopa ob tečaju VHF.",
+    schema=([faq_schema(sim_faq)] if sim_faq else []) + [{"@type": "SoftwareApplication", "name": "Nautium VHF simulator RT4822",
+             "applicationCategory": "EducationalApplication", "operatingSystem": "Spletni brskalnik", "inLanguage": ["sl", "en"],
+             "provider": {"@id": f"{BASE}/#org"}, "url": f"{BASE}/vhf-simulator/",
+             "description": SIM.get("uvod", "")}],
+    body=page_hero([("VHF simulator", "")], SIM.get("nadnaslov", ""), SIM.get("naslov", ""), SIM.get("uvod", ""),
+                   ("Tečaj VHF in termini", "/tecaj-vhf/#termini"))
+    + f"""<section><div class="wrap">{sim_slika()}</div></section>
+<section class="alt"><div class="wrap"><div class="sec-head"><span class="eyebrow">Funkcije</span><h2>Kaj zna simulator</h2>
+<p class="lead">Simulator stalno nadgrajujemo. Oznaka <b>kmalu</b> pomeni, da je funkcija v razvoju in jo dobiš brezplačno, ko bo pripravljena.</p></div>
+{sim_funkcije()}</div></section>
+<section><div class="wrap two">
+<div><span class="eyebrow">Dostop</span><h2>Kako dobiš dostop</h2>
+<ol class="steps">
+<li><b>Prijaviš se na tečaj VHF</b><span>Na enem od <a href="/tecaj-vhf/#termini">razpisanih terminov</a> ali z <a href="/prijava-z-bonom/">darilnim bonom</a>.</span></li>
+<li><b>Na dan tečaja dobiš povezavo</b><span>Osebno povezavo pošljemo na e-pošto, ki si jo navedel ob prijavi. Gesla ne potrebuješ.</span></li>
+<li><b>{SIM.get("dostop_dni", 30)} dni vadiš, kolikor želiš</b><span>Na računalniku, tablici ali telefonu. Povezava je osebna, zato je ne deli.</span></li>
+</ol></div>
+<aside class="card"><span class="eyebrow">Tečaj VHF</span><h3>Simulator je vključen v ceno tečaja</h3>
+<div class="prices" style="margin:6px 0 18px"><div class="price"><b>{CENE['vhf']['redna']} €</b><span>redna cena</span></div><div class="price"><b>{CENE['vhf']['studentska']} €</b><span>študentska cena</span></div></div>
+<a class="btn btn-primary" href="/tecaj-vhf/#termini">Termini in prijava</a></aside>
+</div></section>"""
+    + (f'<section class="alt"><div class="wrap"><div class="sec-head"><h2>Pogosta vprašanja o simulatorju</h2></div>{faq_html(sim_faq)}</div></section>' if sim_faq else ""),
+))
+
+# Darilni bon in prijava z bonom
+if BON.get("vklopljen"):
+    bon_faq = faq_za("bon")
+    moz = BON.get("moznosti") or []
+    offers = [{"@type": "Offer", "name": f"Darilni bon: {m['naziv']}", "price": str(m["cena"]), "priceCurrency": "EUR",
+               "url": f"{BASE}/darilni-bon/", "seller": {"@id": f"{BASE}/#org"}} for m in moz]
+    pr = f'<p class="note">{escape(BON["praznicno"])}</p>' if BON.get("praznicno") else ""
+    add("darilni-bon/index.html", dict(
+        path="/darilni-bon/", crumbs=[("Darilni bon", "/darilni-bon/")],
+        title="Darilni bon za tečaj voditelja čolna in VHF | Nautium",
+        desc="Podari darilni bon za tečaj voditelja čolna, tečaj VHF ali oba. Bon pošljemo po pošti, plačilo po računu. Idealno darilo za rojstni dan ali praznike.",
+        schema=([faq_schema(bon_faq)] if bon_faq else []) + [{"@type": "Product", "name": "Darilni bon Nautium",
+                 "description": BON.get("uvod", ""), "brand": {"@id": f"{BASE}/#org"}, "offers": offers}],
+        body=page_hero([("Darilni bon", "")], BON["nadnaslov"], BON["naslov"], BON["uvod"], ("Naroči bon", "#narocilo"))
+        + f"""<section><div class="wrap two">
+<div><span class="eyebrow">Kako poteka</span><h2>Od naročila do darila</h2>{bon_koraki()}{pr}</div>
+<div class="gift-visual">{bon_kartica(moz[0]["naziv"] if moz else "Tečaj", moz[0]["cena"] if moz else None)}</div>
+</div></section>
+<section class="alt" id="narocilo"><div class="wrap two">
+<div><span class="eyebrow">Naročilnica</span><h2>Naroči darilni bon</h2>{bon_obrazec()}</div>
+<aside class="card sticky"><span class="eyebrow">Pogoji</span><h3>Dobro je vedeti</h3>{bon_pogoji()}
+<hr><p class="src">Vprašanja? Piši na <a href="mailto:{EMAIL}">{EMAIL}</a>.</p></aside>
+</div></section>"""
+        + (f'<section><div class="wrap"><div class="sec-head"><h2>Pogosta vprašanja o bonu</h2></div>{faq_html(bon_faq)}</div></section>' if bon_faq else ""),
+    ))
+    pb = BON.get("prijava") or {}
+    add("prijava-z-bonom/index.html", dict(
+        path="/prijava-z-bonom/", crumbs=[("Prijava z bonom", "/prijava-z-bonom/")],
+        title="Prijava na tečaj z darilnim bonom | Nautium",
+        desc="Imaš darilni bon Nautium? Vpiši številko bona, izberi termin tečaja voditelja čolna ali VHF in oddaj prijavo.",
+        body=page_hero([("Prijava z bonom", "")], "Darilni bon", pb.get("naslov", "Prijava z darilnim bonom"), pb.get("uvod", ""))
+        + f"""<section><div class="wrap two">
+<div>{prijava_bon_obrazec()}</div>
+<aside class="card sticky">{ikona("darilo")}<span class="eyebrow">Pomembno</span><h3>{escape(pb.get("opomnik", ""))}</h3>
+<p>Na tečaju preverimo številko in bon zadržimo. Brez fizičnega bona udeležba ni mogoča.</p>
+<hr><p class="src">Bona še nimaš? <a href="/darilni-bon/">Naroči ga tukaj</a>.</p></aside>
+</div></section>""",
+    ))
 
 # Pogosta vprašanja
 vsa = faq_za("vprasanja")

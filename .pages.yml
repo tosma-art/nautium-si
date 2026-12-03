@@ -74,6 +74,68 @@ content:
                 - { value: vhf, label: Tečaj VHF }
                 - { value: vodnik, label: Vodnik po izpitu }
                 - { value: vprasanja, label: Stran Pogosta vprašanja }
+                - { value: bon, label: Darilni bon }
+                - { value: simulator, label: VHF simulator }
+
+  - name: darilni_bon
+    label: Darilni bon
+    type: file
+    path: vsebina/darilni-bon.yaml
+    fields:
+      - { name: vklopljen, label: "Bon je prikazan na strani", type: boolean }
+      - { name: slika, label: Slika bona, type: image }
+      - { name: slika_opis, label: Opis slike, type: string }
+      - { name: nadnaslov, label: Nadnaslov, type: string }
+      - { name: naslov, label: Naslov, type: string }
+      - { name: uvod, label: Uvod, type: text }
+      - name: moznosti
+        label: Ponudba bonov
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "Oznaka (voditelj_colna, vhf ali oba)", type: string }
+          - { name: naziv, label: Naziv, type: string }
+          - { name: cena, label: "Cena v €", type: number }
+      - { name: veljavnost, label: "Veljavnost (npr. 12 mesecev od nakupa)", type: string }
+      - name: koraki
+        label: Koraki nakupa
+        type: object
+        list: true
+        fields:
+          - { name: naslov, label: Naslov, type: string }
+          - { name: besedilo, label: Besedilo, type: text }
+      - { name: pogoji, label: Pogoji, type: string, list: true }
+      - { name: praznicno, label: "Praznično obvestilo (prazno = skrito)", type: string }
+      - name: prijava
+        label: Stran Prijava z bonom
+        type: object
+        fields:
+          - { name: naslov, label: Naslov, type: string }
+          - { name: uvod, label: Uvod, type: text }
+          - { name: opomnik, label: Opomnik, type: string }
+
+  - name: simulator
+    label: VHF simulator
+    type: file
+    path: vsebina/simulator.yaml
+    fields:
+      - { name: nadnaslov, label: Nadnaslov, type: string }
+      - { name: naslov, label: Naslov, type: string }
+      - { name: uvod, label: Uvod, type: text }
+      - { name: dostop_dni, label: Dni dostopa, type: number }
+      - name: funkcije
+        label: Funkcije
+        type: object
+        list: true
+        fields:
+          - { name: ikona, label: Ikona, type: string }
+          - { name: naslov, label: Naslov, type: string }
+          - { name: besedilo, label: Besedilo, type: text }
+          - name: stanje
+            label: Stanje
+            type: select
+            options:
+              values: ["na voljo", "kmalu"]
 
   - name: strani
     label: Podstrani
@@ -242,6 +304,8 @@ content:
         fields:
           - { name: kontakt, label: Kontaktni obrazec, type: string }
           - { name: novice, label: Prijava na e-novice, type: string }
+          - { name: bon, label: Naročilo darilnega bona, type: string }
+          - { name: prijava_bon, label: Prijava z darilnim bonom, type: string }
       - name: vabnik
         label: Okno z brezplačnim priročnikom
         type: object

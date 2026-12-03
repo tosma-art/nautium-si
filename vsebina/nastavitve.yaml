@@ -33,6 +33,8 @@ povezave:
 obrazci:
   kontakt: ""
   novice: ""
+  bon: ""
+  prijava_bon: ""
 
 # Okno za prijavo na e-novice z brezplačnim priročnikom
 vabnik:

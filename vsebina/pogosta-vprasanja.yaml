@@ -48,3 +48,25 @@ vprasanja:
   - vprasanje: "Kaj če pri izpitu padem?"
     odgovor: "Če ne opraviš enega predmeta, ponavljaš samo tega. Če ne opraviš dveh ali več, ponavljaš celoten izpit, in sicer najprej po 30 dneh."
     strani: [vodnik, vprasanja]
+
+  - vprasanje: "Kako deluje darilni bon?"
+    odgovor: "Izpolniš naročilnico na strani [Darilni bon](/darilni-bon/), dobiš račun na e-pošto in ga plačaš z nakazilom. Po prejemu plačila bon natisnemo in ga pošljemo po pošti. Obdarovanec se prijavi na termin po lastni izbiri s številko bona."
+    strani: [bon, vprasanja]
+  - vprasanje: "Koliko časa velja darilni bon?"
+    odgovor: "Bon velja {{veljavnost}} za izbrani tečaj, na katerem koli razpisanem terminu."
+    strani: [bon, vprasanja]
+  - vprasanje: "Ali moram bon prinesti na tečaj?"
+    odgovor: "Da. Ob prijavi vpišeš številko bona, na tečaj pa prineseš natisnjen bon. Brez fizičnega bona udeležba ni mogoča."
+    strani: [bon, vprasanja]
+  - vprasanje: "Ali bon vključuje tudi izpit?"
+    odgovor: "Ne. Bon velja za tečaj. Izpitno takso plača kandidat Upravi RS za pomorstvo ob prijavi na izpit."
+    strani: [bon]
+  - vprasanje: "Kaj je VHF simulator?"
+    odgovor: "Spletni simulator radijske postaje Sailor RT4822, na kateri poteka tudi praktični del tečaja. Deluje v brskalniku na računalniku, tablici in telefonu, brez namestitve."
+    strani: [simulator, vhf, vprasanja]
+  - vprasanje: "Kako dobim dostop do simulatorja?"
+    odgovor: "Vsak udeleženec tečaja VHF na dan tečaja dobi po e-pošti osebno povezavo. Dostop velja {{dostop_dni}} dni. Gesla ne potrebuješ."
+    strani: [simulator, vhf, vprasanja]
+  - vprasanje: "Ali lahko simulator uporabljam brez tečaja?"
+    odgovor: "Zaenkrat je simulator na voljo samo udeležencem tečaja VHF. Če te zanima samostojen dostop, nam piši."
+    strani: [simulator]

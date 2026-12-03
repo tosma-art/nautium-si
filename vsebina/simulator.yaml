@@ -1,0 +1,35 @@
+# VHF simulator. Izpiše se na domači strani, na strani /vhf-simulator/ in na strani tečaja VHF.
+
+nadnaslov: "VHF simulator"
+naslov: "Vadi na radijski postaji, kot je na izpitu"
+uvod: "Spletni simulator postaje Sailor RT4822, enake, kot jo uporabljamo na tečaju in kot jo boš imel pred seboj na izpitu. Vsak udeleženec tečaja VHF dobi 30 dni dostopa, na računalniku, tablici ali telefonu."
+
+# Koliko dni dostopa dobi udeleženec tečaja VHF.
+dostop_dni: 30
+
+# Funkcije. stanje: "na voljo" ali "kmalu" (izpiše se kot oznaka).
+funkcije:
+  - ikona: radio
+    naslov: "Prava postaja RT4822"
+    besedilo: "Vsi gumbi, zasloni in meniji kot na postaji v učilnici: kanali, glasnost, squelch, DSC, imenik, dnevnik klicev."
+    stanje: "na voljo"
+  - ikona: play
+    naslov: "Demonstracija postopkov"
+    besedilo: "Simulator sam pokaže pravilen postopek korak za korakom, z razlago in radijskim prometom obeh postaj. Prvi scenarij je klic v sili MAYDAY."
+    stanje: "na voljo"
+  - ikona: check
+    naslov: "Vaja z oceno"
+    besedilo: "Postopek izvedeš sam. Na koncu vidiš, kaj je bilo prav in kaj moraš popraviti."
+    stanje: "kmalu"
+  - ikona: mic
+    naslov: "Govorna vaja z mikrofonom"
+    besedilo: "Pritisneš PTT in govoriš v mikrofon. Simulator preveri, ali si povedal vse, kar mora klic vsebovati."
+    stanje: "kmalu"
+  - ikona: list
+    naslov: "Vsi izpitni postopki"
+    besedilo: "MAYDAY, PAN PAN, SECURITE, preklic lažnega alarma, rutinski klic in posredovanje klica v sili."
+    stanje: "kmalu"
+  - ikona: globe
+    naslov: "Slovensko in angleško"
+    besedilo: "Razlage in govor v slovenščini ali angleščini, zaslon postaje pa v angleščini, kot na originalu."
+    stanje: "na voljo"

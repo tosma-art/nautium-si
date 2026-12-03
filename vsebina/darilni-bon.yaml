@@ -1,0 +1,56 @@
+# Darilni bon. Spremembe tukaj veljajo na domači strani, na strani /darilni-bon/
+# in na strani /prijava-z-bonom/.
+
+# Ali je bon na strani prikazan (false skrije sekcijo na domači strani in povezavo v meniju).
+vklopljen: true
+
+# Slika bona (npr. /slike/darilni-bon.jpg). Prazno = na strani se pokaže začasna podoba bona.
+slika: ""
+slika_opis: "Darilni bon Nautium"
+
+nadnaslov: "Darilni bon"
+naslov: "Podari morje"
+uvod: "Darilni bon za tečaj voditelja čolna, tečaj VHF ali oba. Za rojstni dan, praznike ali kot zahvalo. Bon natisnemo in ti ga pošljemo po pošti, obdarovanec pa si sam izbere termin."
+
+# Ponudba in cene bona v evrih. Predpostavka: bon velja po redni ceni tečaja.
+moznosti:
+  - id: voditelj_colna
+    naziv: "Tečaj za voditelja čolna"
+    cena: 100
+  - id: vhf
+    naziv: "Tečaj za VHF radijsko postajo"
+    cena: 90
+  - id: oba
+    naziv: "Oba tečaja: voditelj čolna in VHF"
+    cena: 190
+
+# Koliko časa bon velja od nakupa. Predpostavka, potrdi.
+veljavnost: "12 mesecev od nakupa"
+
+# Kako poteka nakup (izpiše se kot koraki).
+koraki:
+  - naslov: "Izpolni naročilnico"
+    besedilo: "Izberi tečaj, vpiši svoje podatke in naslov, kamor naj pošljemo bon."
+  - naslov: "Prejmeš račun"
+    besedilo: "Račun ti pošljemo na e-pošto v enem delovnem dnevu."
+  - naslov: "Plačaš po računu"
+    besedilo: "Plačilo z nakazilom na transakcijski račun, s sklicem z računa."
+  - naslov: "Bon pride po pošti"
+    besedilo: "Po prejemu plačila bon natisnemo in ga pošljemo v dveh delovnih dneh."
+
+# Pogoji, izpisani na strani z bonom.
+pogoji:
+  - "Bon velja {veljavnost} za izbrani tečaj, na katerem koli razpisanem terminu."
+  - "Obdarovanec se prijavi na strani [Prijava z bonom](/prijava-z-bonom/) s številko bona."
+  - "Bon prinese s seboj na tečaj. Brez fizičnega bona udeležba ni mogoča."
+  - "Bon velja za tečaj. Izpitna taksa Upravi RS za pomorstvo ni vključena in se plača ob prijavi na izpit."
+  - "Bona ni mogoče zamenjati za denar."
+
+# Opozorilo ob praznikih (prazno = ne izpiše se).
+praznicno: "Za darilo pod jelko naroči do 18. decembra, da bon zagotovo prispe pravočasno."
+
+# Besedilo na strani Prijava z bonom.
+prijava:
+  naslov: "Prijava z darilnim bonom"
+  uvod: "Imaš darilni bon Nautium? Vpiši številko bona, izberi termin in nam pusti svoje podatke. Prijavo potrdimo po e-pošti."
+  opomnik: "Bon prinesi s seboj na tečaj."
