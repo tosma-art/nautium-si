@@ -64,6 +64,48 @@
     });
   });
 
+  /* 2c. Pojavni okni za darilni bon (#darilni-bon) in prijavo z bonom (#prijava-z-bonom).
+     Odpreta se ob kliku na povezavo s tem delom naslova ali ob nalaganju strani z njim
+     (npr. nautium.si/#darilni-bon v oglasu). */
+  var modalZadnji = null;
+  function modalOdpri(id, tecaj) {
+    var m = document.getElementById(id);
+    if (!m || !m.classList.contains("modal")) return false;
+    document.querySelectorAll(".modal.open").forEach(function (o) { if (o !== m) modalZapri(o, true); });
+    if (tecaj) {
+      var sel = m.querySelector("select[name=tecaj]");
+      if (sel) { sel.value = tecaj; sel.dispatchEvent(new Event("change")); }
+    }
+    if (!m.classList.contains("open")) modalZadnji = document.activeElement;
+    m.classList.add("open");
+    m.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("no-scroll");
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+    setTimeout(function () { var i = m.querySelector("input:not([type=hidden]):not([type=radio]),select,textarea"); if (i) i.focus({ preventScroll: true }); }, 60);
+    return true;
+  }
+  function modalZapri(m, tiho) {
+    m.classList.remove("open");
+    m.setAttribute("aria-hidden", "true");
+    if (tiho) return;
+    document.documentElement.classList.remove("no-scroll");
+    history.replaceState(null, "", location.pathname + location.search);
+    if (modalZadnji) modalZadnji.focus();
+  }
+  document.querySelectorAll(".modal").forEach(function (m) {
+    m.querySelectorAll("[data-zapri]").forEach(function (b) { b.addEventListener("click", function () { modalZapri(m); }); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    document.querySelectorAll(".modal.open").forEach(function (m) { modalZapri(m); });
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (modalOdpri(a.getAttribute("href").slice(1), a.dataset.tecaj)) e.preventDefault();
+  });
+  if (location.hash.length > 1) modalOdpri(location.hash.slice(1));
+
   /* 3. Okno z brezplačnim priročnikom */
   var dlg = document.getElementById("vabnik");
   if (!dlg) return;
@@ -79,7 +121,7 @@
   }
   function samodejno() {
     // ne prekinjaj nekoga, ki ravno izpolnjuje obrazec
-    if (tipka()) { setTimeout(samodejno, 5000); return; }
+    if (tipka() || document.querySelector(".modal.open")) { setTimeout(samodejno, 5000); return; }
     odpri();
   }
   function odpri() {

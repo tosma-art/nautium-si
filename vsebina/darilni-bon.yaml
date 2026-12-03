@@ -23,7 +23,7 @@ moznosti:
     cena: 90
   - id: oba
     naziv: "Oba tečaja: voditelj čolna in VHF"
-    cena: 190
+    cena: 180
 
 # Koliko časa bon velja od nakupa. Predpostavka, potrdi.
 veljavnost: "eno leto od datuma izdaje"
@@ -31,18 +31,18 @@ veljavnost: "eno leto od datuma izdaje"
 # Kako poteka nakup (izpiše se kot koraki).
 koraki:
   - naslov: "Izpolni naročilnico"
-    besedilo: "Izberi tečaj, vpiši svoje podatke in naslov, kamor naj pošljemo bon."
+    besedilo: "Izberi tečaj, priložnost in naslov, kamor naj pošljemo bon."
   - naslov: "Prejmeš račun"
     besedilo: "Račun ti pošljemo na e-pošto v enem delovnem dnevu."
   - naslov: "Plačaš po računu"
     besedilo: "Plačilo z nakazilom na transakcijski račun, s sklicem z računa."
   - naslov: "Bon pride po pošti"
-    besedilo: "Po prejemu plačila bon natisnemo in ga pošljemo v dveh delovnih dneh."
+    besedilo: "Po prejemu plačila bon in darilno kartico A4 s posvetilom natisnemo in pošljemo v dveh delovnih dneh."
 
 # Pogoji, izpisani na strani z bonom.
 pogoji:
   - "Bon velja {veljavnost} za izbrani tečaj, na katerem koli razpisanem terminu."
-  - "Obdarovanec se prijavi na strani [Prijava z bonom](/prijava-z-bonom/) s številko bona."
+  - "Obdarovanec se prijavi na strani [Prijava z bonom](#prijava-z-bonom) s številko bona."
   - "Bon prinese s seboj na tečaj. Brez fizičnega bona udeležba ni mogoča."
   - "Bon velja za tečaj. Izpitna taksa Upravi RS za pomorstvo ni vključena in se plača ob prijavi na izpit."
   - "Bona ni mogoče zamenjati za denar."
@@ -55,3 +55,11 @@ prijava:
   naslov: "Prijava z darilnim bonom"
   uvod: "Imaš darilni bon Nautium? Vpiši številko bona, izberi termin in nam pusti svoje podatke. Prijavo potrdimo po e-pošti."
   opomnik: "Bon prinesi s seboj na tečaj."
+
+# Priložnosti za darilno kartico A4 (izbira na naročilnici).
+priloznosti:
+  - "Rojstni dan"
+  - "Božič in novo leto"
+  - "Obletnica"
+  - "Zahvala"
+  - "Brez posebne priložnosti"

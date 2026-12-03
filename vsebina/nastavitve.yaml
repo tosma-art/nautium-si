@@ -10,6 +10,10 @@ cene:
   vhf:
     redna: 90
     studentska: 70
+  # Prijava na oba tečaja skupaj
+  oba:
+    redna: 180
+    studentska: 140
 
 # Uradni stroški izpita pri Upravi RS za pomorstvo (upravna taksa in pristojbina)
 izpitnine:

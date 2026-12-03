@@ -4,6 +4,10 @@ nadnaslov: "VHF simulator"
 naslov: "Vadi na radijski postaji, kot je na izpitu"
 uvod: "Spletni simulator postaje Sailor RT4822, enake, kot jo uporabljamo na tečaju in kot jo boš imel pred seboj na izpitu. Vsak udeleženec tečaja VHF dobi 30 dni dostopa, na računalniku, tablici ali telefonu."
 
+# Poudarek na domači strani (kratek pas). Trditve, kot je "edini v Sloveniji", napiši samo, če so preverjene.
+poudarek_naslov: "Vadi doma na enaki postaji kot na izpitu"
+poudarek_besedilo: "Udeleženci tečaja VHF dobijo 30 dni dostopa do našega spletnega simulatorja postaje Sailor RT4822: z demonstracijo postopkov, razlago in radijskim prometom."
+
 # Koliko dni dostopa dobi udeleženec tečaja VHF.
 dostop_dni: 30
 

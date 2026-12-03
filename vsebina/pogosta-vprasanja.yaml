@@ -50,17 +50,20 @@ vprasanja:
     strani: [vodnik, vprasanja]
 
   - vprasanje: "Kako deluje darilni bon?"
-    odgovor: "Izpolniš naročilnico na strani [Darilni bon](/darilni-bon/), dobiš račun na e-pošto in ga plačaš z nakazilom. Po prejemu plačila bon natisnemo in ga pošljemo po pošti. Obdarovanec se prijavi na termin po lastni izbiri s številko bona."
+    odgovor: "Izpolniš naročilnico v [naročilnici za darilni bon](#darilni-bon), dobiš račun na e-pošto in ga plačaš z nakazilom. Po prejemu plačila bon natisnemo in ga pošljemo po pošti. Obdarovanec se prijavi na termin po lastni izbiri s številko bona."
     strani: [bon, vprasanja]
   - vprasanje: "Koliko časa velja darilni bon?"
     odgovor: "Bon velja {{veljavnost}} za izbrani tečaj, na katerem koli razpisanem terminu."
     strani: [bon, vprasanja]
   - vprasanje: "Ali moram bon prinesti na tečaj?"
-    odgovor: "Da. Ob prijavi vpišeš številko bona, na tečaj pa prineseš natisnjen bon. Brez fizičnega bona udeležba ni mogoča."
+    odgovor: "Da. Ob [prijavi z bonom](#prijava-z-bonom) vpišeš številko bona, na tečaj pa prineseš natisnjen bon. Brez fizičnega bona udeležba ni mogoča."
     strani: [bon, vprasanja]
   - vprasanje: "Ali bon vključuje tudi izpit?"
     odgovor: "Ne. Bon velja za tečaj. Izpitno takso plača kandidat Upravi RS za pomorstvo ob prijavi na izpit."
     strani: [bon]
+  - vprasanje: "Ali bon pride z voščilom?"
+    odgovor: "Da. Bonu priložimo darilno kartico A4 z voščilom za izbrano priložnost, na primer rojstni dan ali praznike, in posvetilom, ki ga napišeš ob naročilu. Ime obdarovanca napišemo na kartico, na bonu pa ga ni."
+    strani: [bon, vprasanja]
   - vprasanje: "Kaj je VHF simulator?"
     odgovor: "Spletni simulator radijske postaje Sailor RT4822, na kateri poteka tudi praktični del tečaja. Deluje v brskalniku na računalniku, tablici in telefonu, brez namestitve."
     strani: [simulator, vhf, vprasanja]
