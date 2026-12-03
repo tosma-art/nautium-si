@@ -1,7 +1,19 @@
 # Splošne nastavitve strani. Spremembe tukaj veljajo povsod na strani.
 
 email: info@nautium.si
-organizacija: Organizacija STROJNIK.SI z.b.o.
+
+# Podatki o ponudniku. Zakon (ZEPT, 5. člen; GDPR, 13. člen) zahteva, da so dostopni.
+# Izpišejo se SAMO na straneh Pogoji poslovanja in Zasebnost, nikjer drugje.
+# Polja z [DOPOLNI] izpolni pred objavo strani.
+ponudnik:
+  naziv: "Organizacija STROJNIK.SI z.b.o."
+  naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
+  maticna: "[DOPOLNI]"
+  davcna: "[DOPOLNI]"
+  # Ali je ponudnik zavezanec za DDV: true ali false
+  ddv_zavezanec: false
+  vpis: "[DOPOLNI: register, v katerega je ponudnik vpisan, npr. AJPES]"
+  trr: "[DOPOLNI: IBAN in banka]"
 
 cene:
   voditelj_colna:
@@ -30,15 +42,15 @@ statistike:
     opis: "izvedenih tečajev"
 
 povezave:
-  zasebnost: https://inzenir.si/politika-zasebnosti/
-  pogoji: https://inzenir.si/pogoji-uporabe-in-poslovanja/
+  zasebnost: /zasebnost/
+  pogoji: /pogoji/
 
 # Kam se pošiljajo obrazci (spletni naslov webhooka, npr. Make). Prazno = obrazec ni povezan.
 obrazci:
   kontakt: ""
   novice: ""
-  bon: ""
-  prijava_bon: ""
+  bon: "https://hook.eu2.make.com/0xp1jt4y4u2kk1xmu4kt50mvja4i4319"
+  prijava_bon: "https://hook.eu2.make.com/nblhstovjfm75h5q5usrrplec7vcszjv"
 
 # Okno za prijavo na e-novice z brezplačnim priročnikom
 vabnik:

@@ -68,6 +68,12 @@ ZETONI = {
     "veljavnost": str(BON.get("veljavnost", "")),
     "dostop_dni": str(SIM.get("dostop_dni", 30)),
 }
+PON = NAS.get("ponudnik") or {}
+for _k in ("naziv", "naslov", "maticna", "davcna", "vpis", "trr"):
+    ZETONI["ponudnik_" + _k] = str(PON.get(_k, "[DOPOLNI]"))
+ZETONI["ddv_stavek"] = ("Cene vključujejo DDV." if PON.get("ddv_zavezanec")
+                        else "Ponudnik ni zavezanec za DDV, zato DDV ni obračunan (1. odstavek 94. člena ZDDV-1).")
+ZETONI["ddv_id"] = ("SI" + str(PON.get("davcna", ""))) if PON.get("ddv_zavezanec") else "ponudnik ni zavezanec za DDV"
 
 
 def zetoni(t):
@@ -287,7 +293,7 @@ def footer():
 <div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/tecaj-vhf/#simulator">VHF simulator</a><a href="/#termini">Termini in prijava</a>{'<a href="#darilni-bon">Darilni bon</a><a href="#prijava-z-bonom">Prijava z bonom</a>' if BON.get("vklopljen") else ''}</div>
 <div><h4>Informacije</h4><a href="#" data-vabnik>Brezplačni priročnik</a><a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a></div>
 </div>
-<p class="legal">Izvajalec: {escape(NAS['organizacija'])} Tečaji so priprava na izpit; izpit izvaja Uprava Republike Slovenije za pomorstvo.</p>
+<p class="legal">Tečaji so priprava na izpit; izpit izvaja Uprava Republike Slovenije za pomorstvo. <a href="{pov['pogoji']}#ponudnik">Podatki o ponudniku</a></p>
 </div></footer>
 {vabnik_html()}
 {bon_modali()}
@@ -432,12 +438,13 @@ def bon_pogoji():
 def bon_obrazec():
     """Naročilnica za darilni bon. Oddaja gre na webhook nastavitve obrazci.bon."""
     opts = "".join(
-        f'<label class="opt"><input type="radio" name="bon" value="{escape(m["id"])}" data-cena="{m["cena"]}" required{" checked" if i == 0 else ""}>'
+        f'<label class="opt"><input type="radio" name="bon" value="{escape(m["id"])}" data-cena="{m["cena"]}" data-naziv="{escape(m["naziv"])}" required{" checked" if i == 0 else ""}>'
         f'<span><b>{escape(m["naziv"])}</b><em>{m["cena"]} €</em></span></label>'
         for i, m in enumerate(BON.get("moznosti") or []))
     return f"""<form id="bon-obrazec" class="card form" data-obrazec="bon" novalidate
  data-hvala="Hvala za naročilo. Račun ti pošljemo na e-pošto v enem delovnem dnevu, bon pa po pošti takoj po plačilu.">
 <input type="hidden" name="tip" value="darilni_bon">
+<input type="hidden" name="naziv_bona"><input type="hidden" name="cena_bona"><input type="hidden" name="skupaj">
 <fieldset><legend>Bon</legend>
 <div class="opts">{opts}</div>
 <div class="row2">
@@ -474,12 +481,14 @@ def bon_obrazec():
 </fieldset>
 {soglasje("bon-soglasje")}
 {PAST}
-<button class="btn btn-primary" type="submit">Naroči bon</button>
+<p class="src">Z oddajo naročila sprejemaš <a href="{NAS["povezave"]["pogoji"]}#4-darilni-bon">pogoje nakupa bona</a>, vključno s 14-dnevnim rokom za odstop. Naročilo te zavezuje k plačilu po prejemu računa.</p>
+<button class="btn btn-primary" type="submit">Naroči bon z obveznostjo plačila</button>
 <p class="form-msg" role="status"></p>
 </form>
 <script>
 (function(){{var f=document.getElementById('bon-obrazec'),o=document.getElementById('bon-skupaj');
-function r(){{var c=f.querySelector('input[name=bon]:checked'),n=parseInt(f.kolicina.value,10)||0;o.textContent=(c?c.dataset.cena*n:0)+' €'}}
+function r(){{var c=f.querySelector('input[name=bon]:checked'),n=parseInt(f.kolicina.value,10)||0,v=c?c.dataset.cena*n:0;o.textContent=v+' €';
+f.skupaj.value=v;f.cena_bona.value=c?c.dataset.cena:'';f.naziv_bona.value=c?c.dataset.naziv:''}}
 f.addEventListener('input',r);r();}})();
 </script>"""
 
@@ -500,7 +509,7 @@ def prijava_bon_obrazec():
  data-hvala="Prijava je oddana. Potrditev dobiš po e-pošti. {escape(p.get('opomnik', ''))}">
 <input type="hidden" name="tip" value="prijava_z_bonom">
 <div class="row2">
-<label class="fld"><span>Številka bona</span><input name="stevilka_bona" required placeholder="NB-2026-0001" autocomplete="off" style="text-transform:uppercase"></label>
+<label class="fld"><span>Številka bona</span><input name="stevilka_bona" required placeholder="NB-2026-0001-VC" autocomplete="off" style="text-transform:uppercase"></label>
 <label class="fld"><span>Tečaj</span><select name="tecaj" required>
 <option value="voditelj_colna">Voditelj čolna</option><option value="vhf">VHF radijska postaja</option><option value="oba">Oba tečaja</option></select></label>
 </div>
@@ -574,7 +583,6 @@ ORG = {
     "alternateName": "Nautium navtična šola", "url": f"{BASE}/", "email": EMAIL,
     "logo": f"{BASE}/assets/logo.svg",
     "description": "Navtična šola s tečaji za voditelja čolna in VHF GMDSS radijsko postajo v živo. Ekipa pripravlja kandidate na izpit pri Upravi RS za pomorstvo že sedem let, prej pod imenom inženir.SI.",
-    "parentOrganization": {"@type": "Organization", "name": NAS["organizacija"]},
     "areaServed": {"@type": "Country", "name": "Slovenija"}, "knowsLanguage": "sl",
 }
 
@@ -801,13 +809,14 @@ stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark 
 <p class="sim-note">Na dan tečaja dobiš po e-pošti osebno povezavo, ki velja {SIM.get("dostop_dni", 30)} dni. Gesla ne potrebuješ. Funkcije z oznako <b>kmalu</b> so v razvoju in jih dobiš brezplačno, ko bodo pripravljene.</p>
 </div></section>""")
 stran("izpit-za-voditelja-colna.md", faq_key="vodnik")
+stran("pogoji.md")
+stran("zasebnost.md")
 stran("o-nas.md", aside=f"""<aside class="card"><span class="eyebrow">Kontakt</span><h3>Piši nam</h3>
 <p><a href="mailto:{EMAIL}">{EMAIL}</a></p><a class="btn btn-primary" href="/kontakt/">Kontaktni obrazec</a></aside>""")
 stran("kontakt.md", form=True, aside=f"""<aside class="card sticky contact-card">{ikona("map-pin-waves")}
 <span class="eyebrow">Neposredno</span><h3><a href="mailto:{EMAIL}">{EMAIL}</a></h3>
 <p class="src">Za vprašanja o terminih in prijavi.</p>
-<hr><span class="eyebrow">Termini</span><p>Razpisane termine najdeš na <a href="/#termini">domači strani</a>.</p>
-<hr><span class="eyebrow">Izvajalec</span><p>{escape(NAS["organizacija"])}</p></aside>""")
+<hr><span class="eyebrow">Termini</span><p>Razpisane termine najdeš na <a href="/#termini">domači strani</a>.</p></aside>""")
 
 
 # Pogosta vprašanja
