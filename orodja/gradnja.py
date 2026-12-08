@@ -921,18 +921,23 @@ Disallow: /prirocnik/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /prirocnik/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /prirocnik/
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /prirocnik/
 
 User-agent: Claude-User
 Allow: /
+Disallow: /prirocnik/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /prirocnik/
 
 Sitemap: {BASE}/sitemap.xml
 """, encoding="utf-8")
