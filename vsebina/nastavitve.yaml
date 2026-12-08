@@ -8,21 +8,21 @@ email: info@nautium.si
 ponudniki:
   # Izvaja tečaje in jih prodaja prek Fiente; upravlja tudi kontaktni obrazec, e-novice in simulator.
   tecaji:
-    naziv: "[DOPOLNI: naziv pravne osebe, ki ima Fiento]"
-    naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
-    maticna: "[DOPOLNI]"
-    davcna: "[DOPOLNI]"
-    ddv_zavezanec: false
-    vpis: "[DOPOLNI: register vpisa, npr. AJPES]"
+    naziv: "Kampus food, gostinska dela d.o.o."
+    naslov: "Pivovarniška ulica 6, 1000 Ljubljana"
+    maticna: "9204784000"
+    davcna: "18977910"
+    ddv_zavezanec: true
+    vpis: "sodni register pri Okrožnem sodišču v Ljubljani"
   # Izdaja in prodaja darilne bone.
   boni:
-    naziv: "Organizacija STROJNIK.SI z.b.o."
-    naslov: "[DOPOLNI: ulica, poštna številka, kraj]"
-    maticna: "[DOPOLNI]"
-    davcna: "[DOPOLNI]"
-    ddv_zavezanec: false
-    vpis: "[DOPOLNI: register vpisa, npr. AJPES]"
-    trr: "[DOPOLNI: IBAN in banka]"
+    naziv: "Organizacija STROJNIK.SI, zadruga za izobraževanje, prodajo in storitve, z.b.o."
+    naslov: "Vojkova cesta 58, 1000 Ljubljana"
+    maticna: "8971455000"
+    davcna: "19850468"
+    ddv_zavezanec: true
+    vpis: "sodni register pri Okrožnem sodišču v Ljubljani"
+    trr: "SI56 6100 0002 6569 714 (Delavska hranilnica d.d.)"
 
 cene:
   voditelj_colna:

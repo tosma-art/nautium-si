@@ -39,7 +39,7 @@ Pogodbo o tečaju skleneš z **{{tecaji_naziv}}**. Na tečaj se prijaviš prek p
 
 Cene so navedene v evrih pri vsakem tečaju. {{tecaji_ddv_stavek}} Študentska cena velja ob predložitvi veljavnega potrdila o vpisu ali študentske izkaznice na dan tečaja.
 
-Izvajalec lahko termin odpove ali prestavi, če se ne prijavi dovolj udeležencev ali zaradi višje sile (na primer neugodnih vremenskih razmer za praktični del). V tem primeru izbereš drug termin ali dobiš vrnjen celoten znesek.
+Izvajalec lahko termin odpove ali prestavi, če se ne prijavi dovolj udeležencev ali zaradi višje sile. V tem primeru izbereš drug termin ali dobiš vrnjen celoten znesek.
 
 ## 3. Odstop od prijave na tečaj
 
