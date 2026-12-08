@@ -63,7 +63,7 @@ obrazci:
 
 # Okno za prijavo na e-novice z brezplačnim priročnikom
 vabnik:
-  vklopljen: true
+  vklopljen: false
   zamik_sekund: 12
   nadnaslov: "Brezplačni priročnik"
   naslov: "10 vprašanj, ki kandidate na izpitu pogosto zmedejo"

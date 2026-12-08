@@ -292,7 +292,7 @@ def footer():
 <div class="grid">
 <div>{LOGO}<p>Navtična šola za voditelja čolna in VHF GMDSS. Od znanja do občutka za morje.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/tecaj-vhf/#simulator">VHF simulator</a><a href="/#termini">Termini in prijava</a>{'<a href="#darilni-bon">Darilni bon</a><a href="#prijava-z-bonom">Prijava z bonom</a>' if BON.get("vklopljen") else ''}</div>
-<div><h4>Informacije</h4><a href="#" data-vabnik>Brezplačni priročnik</a><a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a></div>
+<div><h4>Informacije</h4>{'<a href="#" data-vabnik>Brezplačni priročnik</a>' if NAS.get("vabnik", {}).get("vklopljen") else ''}<a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a></div>
 </div>
 <p class="legal">Tečaji so priprava na izpit; izpit izvaja Uprava Republike Slovenije za pomorstvo. <a href="{pov['pogoji']}#ponudnik">Podatki o ponudniku</a></p>
 </div></footer>
