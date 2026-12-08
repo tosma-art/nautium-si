@@ -36,7 +36,8 @@ Podatke obdelujejo zunanji izvajalci, s katerimi imamo pogodbo o obdelavi in ki 
 - **Google Workspace** (e-pošta in shranjevanje dokumentov),
 - **Fienta** (prijave in plačila na tečaje; Fienta je za plačila tudi samostojni upravljavec po svojih pravilih),
 - **GitHub Pages** (gostovanje spletne strani; ponudnik iz ZDA, prenos temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
-- ponudnik gostovanja simulatorja in orodje za pošiljanje e-novic,
+- **Sender** (pošiljanje priročnika in e-novic; ponudnik iz Litve, strežniki v EU),
+- ponudnik gostovanja simulatorja,
 - Pošta Slovenije pri pošiljanju bonov ter računovodski servis za račune.
 
 Podatke posredujemo državnim organom, kadar to zahteva zakon.
