@@ -48,6 +48,8 @@ Spletna stran **ne uporablja piškotkov za oglaševanje ali sledenje** in ne vkl
 
 V tvojem brskalniku shrani le dve tehnični oznaki, da te okno s priročnikom ne moti večkrat: `nautium_vabnik` (do zaprtja zavihka) in `nautium_prijavljen` (dokler je ne izbrišeš). Simulator ob odprtju osebne povezave nastavi nujni piškotek za dostop, ki velja toliko časa kot povezava. Za te oznake privolitev ni potrebna, ker so nujne za delovanje, ki ga sam zahtevaš.
 
+Za prijavo na tečaj stran naloži skript platforme **Fienta**, ki prijavno okno odpre na naši strani. Za podatke, ki jih vneseš v to okno, in za morebitne piškotke Fiente velja politika zasebnosti Fiente.
+
 Če bomo kdaj dodali analitiko ali oglaševalske piškotke, te bomo prej prosili za privolitev.
 
 ## 5. Tvoje pravice

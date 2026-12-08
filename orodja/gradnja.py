@@ -299,6 +299,8 @@ def footer():
 {vabnik_html()}
 {bon_modali()}
 <script src="/assets/obrazci.js" defer></script>
+<script>window.fientaSettings={{link_selector:'a.fienta-embed',utm_source:'nautium.si'}};</script>
+<script src="https://fienta.com/embed.js" defer></script>
 <script>
 document.querySelector('.menu-btn').addEventListener('click',function(){{var n=document.getElementById('nav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)}});
 </script>
@@ -340,7 +342,7 @@ def termini_html(kind, label=True):
     lis = "".join(
         f'<li><div><b>{escape(str(t["datum"]))}</b><span>{ikona("map-pin-waves", "pin")}{escape(str(t.get("ura", "")))}'
         f'{", " if t.get("ura") and t.get("lokacija") else ""}{escape(str(t.get("lokacija", "")))}</span></div>'
-        f'<a class="btn btn-primary" href="{escape(t["povezava"])}">Prijava</a></li>' for t in items
+        f'<a class="btn btn-primary fienta-embed" href="{escape(t["povezava"])}">Prijava</a></li>' for t in items
     )
     h = '<span class="eyebrow" style="margin-top:22px">Termini</span>' if label else ""
     bon = (f'<p class="bon-link">{ikona("darilo", "ico-s")}Imaš darilni bon? '
