@@ -66,7 +66,7 @@ vabnik:
   vklopljen: true
   zamik_sekund: 12
   nadnaslov: "Brezplačni priročnik"
-  naslov: "10 vprašanj, ki na izpitu najbolj zmedejo"
+  naslov: "10 vprašanj, ki kandidate na izpitu pogosto zmedejo"
   besedilo: "Kratki odgovori na vprašanja, pri katerih se kandidatom na izpitu za voditelja čolna najpogosteje zatakne. Pošljemo ti jih na e-pošto, brezplačno."
   gumb: "Pošlji mi priročnik"
   zahvala: "Priročnik je na poti v tvoj e-poštni predal. Če ga ne vidiš v nekaj minutah, preveri mapo z oglasi ali neželeno pošto."

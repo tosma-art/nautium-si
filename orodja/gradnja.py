@@ -917,6 +917,7 @@ nf = dict(path="/404", title="Stran ne obstaja | Nautium", desc="Stran ne obstaj
 
 (OUT / "robots.txt").write_text(f"""User-agent: *
 Allow: /
+Disallow: /prirocnik/
 
 User-agent: OAI-SearchBot
 Allow: /
