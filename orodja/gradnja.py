@@ -607,7 +607,43 @@ ORG = {
     "logo": f"{BASE}/assets/logo.svg",
     "description": "Navtična šola s tečaji za voditelja čolna in VHF GMDSS radijsko postajo v živo. Ekipa pripravlja kandidate na izpit pri Upravi RS za pomorstvo že sedem let, prej pod imenom inženir.SI.",
     "areaServed": {"@type": "Country", "name": "Slovenija"}, "knowsLanguage": "sl",
+    "telephone": NAS.get("telefon"),
+    "address": {"@type": "PostalAddress", "streetAddress": "Pivovarniška ulica 6", "postalCode": "1000",
+                "addressLocality": "Ljubljana", "addressCountry": "SI"},
+    "sameAs": NAS.get("profili") or [],
 }
+ORG = {k: v for k, v in ORG.items() if v}
+
+MESECI = {m: i + 1 for i, m in enumerate("januar februar marec april maj junij julij avgust september oktober november december".split())}
+
+
+def termin_dnevi(datum):
+    """'12. in 13. januar 2027' -> ['2027-01-12', '2027-01-13']"""
+    m = re.search(r"([a-zč]+)\s+(\d{4})", datum)
+    if not m or m[1] not in MESECI:
+        return []
+    return [f"{m[2]}-{MESECI[m[1]]:02d}-{int(d):02d}" for d in re.findall(r"(\d{1,2})\.", datum)]
+
+
+def course_instances(kind):
+    out = []
+    for t in TERMINI:
+        if t.get("tecaj") != kind:
+            continue
+        dnevi = termin_dnevi(t.get("datum", ""))
+        if not dnevi:
+            continue
+        ure = re.findall(r"(\d{1,2})[.:](\d{2})", t.get("ura", ""))
+        od, do = (f"{int(h):02d}:{mm}" for h, mm in ure[:2]) if len(ure) >= 2 else ("17:00", "21:00")
+        ur = (int(do[:2]) - int(od[:2])) * len(dnevi)
+        out.append({"@type": "CourseInstance", "courseMode": "Onsite",
+                    "startDate": f"{dnevi[0]}T{od}:00+01:00", "endDate": f"{dnevi[-1]}T{do}:00+01:00",
+                    "courseWorkload": f"PT{ur}H", "inLanguage": "sl",
+                    "location": {"@type": "Place", "name": "Študentski kampus",
+                                 "address": {"@type": "PostalAddress", "streetAddress": "Pivovarniška ulica 6", "postalCode": "1000",
+                                             "addressLocality": "Ljubljana", "addressCountry": "SI"}},
+                    "url": t.get("povezava")})
+    return out
 
 
 def course_schema(kind, desc):
@@ -618,7 +654,7 @@ def course_schema(kind, desc):
               for n, v in (("Redna cena", c["redna"]), ("Študentska cena", c["studentska"]))]
     s = {"@type": "Course", "name": name, "description": desc, "url": url, "inLanguage": "sl",
          "provider": {"@id": f"{BASE}/#org"}, "offers": offers,
-         "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Onsite",
+         "hasCourseInstance": course_instances(kind) or {"@type": "CourseInstance", "courseMode": "Onsite",
                                "location": {"@type": "Place", "name": "Ljubljana", "address": {"@type": "PostalAddress", "addressLocality": "Ljubljana", "addressCountry": "SI"}}}}
     return s
 
@@ -901,7 +937,7 @@ for a in CLANKI:
         og=og_slika(a["slika"]), noindex=a["osnutek"],
         schema=[{"@type": "BlogPosting", "headline": a["naslov"], "description": a["povzetek"],
                  "datePublished": a["datum"], "dateModified": a["datum"], "inLanguage": "sl",
-                 "author": {"@type": "Person", "name": a["avtor"]}, "publisher": {"@id": f"{BASE}/#org"},
+                 "author": {"@type": "Person", "name": a["avtor"], "jobTitle": "Inštruktor", "url": f"{BASE}/o-nas/", "worksFor": {"@id": f"{BASE}/#org"}}, "publisher": {"@id": f"{BASE}/#org"},
                  "image": og_slika(a["slika"]), "mainEntityOfPage": BASE + a["url"],
                  "articleSection": a["kategorija"]}],
         body=f"""<section class="article-head"><img class="el-lok" src="/elementi/lok.svg" alt="" aria-hidden="true"><div class="wrap narrow">
@@ -972,5 +1008,34 @@ urls = "".join(
     f"<url><loc>{BASE}{p['path']}</loc><lastmod>{DANES}</lastmod></url>" for _, p in PAGES if not p.get("noindex"))
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
 (OUT / "CNAME").write_text("nautium.si\n")
+
+# llms.txt: kratek povzetek strani za AI iskalnike (ChatGPT, Claude, Perplexity). Gradi se iz istih podatkov kot stran.
+def _llms():
+    vrstice = [f"# Nautium", "",
+               "> Navtična šola v Ljubljani. Tečaja v živo za izpit za voditelja čolna in za VHF GMDSS radijsko postajo "
+               "pri Upravi RS za pomorstvo.", "",
+               "## Ključna dejstva", "",
+               f"- Tečaj za voditelja čolna: {CENE['voditelj_colna']['redna']} € (študenti {CENE['voditelj_colna']['studentska']} €).",
+               f"- Tečaj za VHF GMDSS radijsko postajo: {CENE['vhf']['redna']} € (študenti {CENE['vhf']['studentska']} €).",
+               f"- Lokacija: {NAS.get('naslov_sole', 'Ljubljana')} (Študentski kampus). Tečaji potekajo zvečer.",
+               "- Izpit opravljaš pri Upravi RS za pomorstvo; izpitnina se plača posebej.",
+               "- Garancija: če izpita v 60 dneh po tečaju ne opraviš, se tečaja brezplačno udeležiš še enkrat ali dobiš vračilo.",
+               "- Na voljo je darilni bon za enega ali oba tečaja, velja eno leto.",
+               f"- Kontakt: {EMAIL}" + (f", {NAS['telefon']}" if NAS.get("telefon") else ""), ""]
+    if TERMINI:
+        vrstice += ["## Razpisani termini", ""]
+        for t in TERMINI:
+            vrstice.append(f"- {TECAJI[t['tecaj']][0]}: {t['datum']}, {t.get('ura', '')}, {t.get('lokacija', '')}")
+        vrstice.append("")
+    vrstice += ["## Strani", ""]
+    for _, pg in PAGES:
+        if pg.get("noindex") or pg["path"] in ("/404",):
+            continue
+        naslov = re.sub(r"\s*\|\s*Nautium$", "", pg.get("title", "")).strip() or "Nautium"
+        vrstice.append(f"- [{naslov}]({BASE}{pg['path']}): {pg.get('desc', '')}")
+    return "\n".join(vrstice) + "\n"
+
+
+(OUT / "llms.txt").write_text(_llms(), encoding="utf-8")
 
 print(f"Zgrajeno: {len(PAGES)} strani, {len(CLANKI)} člankov" + (" (z osnutki)" if OSNUTKI else ""))

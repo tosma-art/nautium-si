@@ -4,6 +4,7 @@ povzetek: "Da, praviloma ga potrebuješ. Hrvaška tuje potrdilo za voditelja čo
 datum: 2026-12-09
 avtor: "Ekipa Nautium"
 kategorija: "Plovba"
+seo_naslov: "VHF potrdilo za najem plovila na Hrvaškem"
 slika: /slike/vhf-simulator.png
 slika_opis: "Spletni VHF simulator Nautium z zaslonom radijske postaje"
 osnutek: true

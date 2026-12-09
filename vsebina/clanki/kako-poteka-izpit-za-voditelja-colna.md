@@ -4,6 +4,7 @@ povzetek: "Izpit je ustni, traja največ pol ure in nič se ne dogaja na vodi. K
 datum: 2026-12-02
 avtor: "Luka Zorman"
 kategorija: "Izpit"
+seo_naslov: "Izpit za voditelja čolna: potek in pogoste napake"
 slika: /slike/navticna-karta-jadranskega-morja.jpg
 slika_opis: "Roka kaže na navtično karto hrvaških otokov v Jadranskem morju"
 osnutek: true

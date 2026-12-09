@@ -4,6 +4,7 @@ povzetek: "V Sloveniji lahko z njim upravljaš čoln do 24 metrov. Na Hrvaškem 
 datum: 2026-12-09
 avtor: "Ekipa Nautium"
 kategorija: "Izpit"
+seo_naslov: "Potrdilo za voditelja čolna: kje velja in za kaj"
 slika: /slike/lesene-jadrnice-pristanisce-otok-vis.jpg
 slika_opis: "Lesene jadrnice, privezane v pristanišču na otoku Vis na Hrvaškem"
 osnutek: true

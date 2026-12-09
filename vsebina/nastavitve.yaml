@@ -70,3 +70,11 @@ vabnik:
   besedilo: "Kratki odgovori na vprašanja, pri katerih se kandidatom na izpitu za voditelja čolna najpogosteje zatakne. Pošljemo ti jih na e-pošto, brezplačno."
   gumb: "Pošlji mi priročnik"
   zahvala: "Priročnik je na poti v tvoj e-poštni predal. Če ga ne vidiš v nekaj minutah, preveri mapo z oglasi ali neželeno pošto."
+
+# Podatki za iskalnike (strukturirani podatki in llms.txt). Morajo se ujemati z Google profilom podjetja.
+telefon: "+386 40 593 012"
+naslov_sole: "Pivovarniška ulica 6, 1000 Ljubljana"
+profili:
+  - "https://www.instagram.com/nautium.si/"
+  - "https://www.tiktok.com/@nautium.si"
+  - "https://www.facebook.com/nautium"
