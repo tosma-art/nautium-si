@@ -282,7 +282,7 @@ def footer():
     z = DOM["zakljucek"]
     pov = NAS["povezave"]
     return f"""</main>
-<section class="dark cta photo">{img(DOM["slike"]["zakljucek"], "", cls="bg")}<div class="wrap">
+<section class="dark cta photo">{img(DOM["slike"]["zakljucek"], "Jadrnica na odprtem morju, posneta iz zraka", cls="bg")}<div class="wrap">
 <span class="eyebrow">Naslednji korak</span>
 <h2>{escape(z["naslov"])}</h2>
 <p class="lead">{mdi(z["besedilo"])}</p>
@@ -583,7 +583,7 @@ def bon_modali():
         return ""
     pr = f'<p class="note">{escape(BON["praznicno"])}</p>' if BON.get("praznicno") else ""
     koraki = "".join(f"<li>{escape(k['naslov'])}</li>" for k in BON.get("koraki") or [])
-    slika = (f'<img class="modal-bon" src="/slike/{Path(BON["slika"]).stem}-800.webp" alt="" width="400" height="189" loading="lazy">'
+    slika = (f'<img class="modal-bon" src="/slike/{Path(BON["slika"]).stem}-800.webp" alt="Darilni bon Nautium" width="400" height="189" loading="lazy">'
              if BON.get("slika") else "")
     pb = BON.get("prijava") or {}
     def okno(mid, naslov_id, vsebina):
