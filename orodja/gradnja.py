@@ -879,6 +879,7 @@ stran("o-nas.md", aside=f"""<aside class="card"><span class="eyebrow">Kontakt</s
 stran("kontakt.md", form=True, aside=f"""<aside class="card sticky contact-card">{ikona("map-pin-waves")}
 <span class="eyebrow">Neposredno</span><h3><a href="mailto:{EMAIL}">{EMAIL}</a></h3>
 <p class="src">Za vprašanja o terminih in prijavi.</p>
+{f'<hr><span class="eyebrow">Telefon</span><h3><a href="tel:{NAS["telefon"].replace(" ", "")}">{escape(NAS["telefon"])}</a></h3><p class="src">Pokliči ali pošlji SMS.</p>' if NAS.get("telefon") else ""}
 <hr><span class="eyebrow">Termini</span><p>Razpisane termine najdeš na <a href="/#termini">domači strani</a>.</p></aside>""")
 
 
