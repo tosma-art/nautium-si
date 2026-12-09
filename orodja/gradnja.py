@@ -375,6 +375,26 @@ def ikona(ime, cls="ico"):
     return f'<img class="{cls}" src="/ikone/{ime}.svg" alt="" width="40" height="40" aria-hidden="true">'
 
 
+def garancija_opomba():
+    g = DOM.get("garancija")
+    if not g:
+        return ""
+    return (f'<p class="garancija-opomba">{ikona("check", "ico-s")}<span>{escape(g["kratko"])} '
+            f'<a href="{g["povezava"]}">Pogoji</a></span></p>')
+
+
+def garancija_pas():
+    g = DOM.get("garancija")
+    if not g:
+        return ""
+    return f"""<section class="dark garancija-pas"><div class="wrap garancija-in">
+{ikona("lifebuoy", "garancija-ico")}
+<div><span class="eyebrow">{escape(g["nadnaslov"])}</span><h2>{escape(g["naslov"])}</h2>
+<p class="lead">{mdi(g["besedilo"])}</p>
+<div class="btns"><a class="btn btn-primary" href="#termini">Izberi termin</a><a class="btn btn-ghost" href="{g["povezava"]}">Pogoji garancije</a></div></div>
+</div></section>"""
+
+
 def course_card(kind):
     d = DOM["tecaji"][kind]
     title, href = TECAJI[kind]
@@ -692,6 +712,7 @@ add("index.html", dict(
 <h1>{escape(H["naslov"])}</h1>
 <p class="tag">{escape(H["slogan"])}</p>
 <p class="lead">{mdi(H["uvod"])}</p>
+{garancija_opomba()}
 <div class="btns"><a class="btn btn-primary" href="#termini">Preveri termine in se prijavi</a><a class="btn btn-ghost" href="/izpit-za-voditelja-colna/">Kako do izpita</a></div>
 <div class="facts" style="--n:{len(NAS['statistike'])}">{stats}</div>
 </div></section>
@@ -710,6 +731,8 @@ add("index.html", dict(
 <div class="card"><h3>VHF radijska postaja</h3>{termini_html("vhf", False)}</div>
 </div>
 </div></section>
+
+{garancija_pas()}
 
 <section><div class="wrap">
 <div class="sec-head row-head"><div><span class="eyebrow">Program</span><h2>{escape(DOM["program"]["naslov"])}</h2></div><img class="el-kompas" src="/elementi/kompas-n.svg" alt="" aria-hidden="true"></div>
@@ -787,6 +810,7 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
 <div class="prices" style="margin:0 0 18px"><div class="price"><b>{c['redna']} €</b><span>redna cena</span></div><div class="price"><b>{c['studentska']} €</b><span>študentska cena</span></div></div>
 <p class="src">Z {ime_drugi} skupaj {oba['redna']} € oziroma {oba['studentska']} € za študente.</p>
 {termini_html(kind)}
+{garancija_opomba()}
 </aside>"""
     if form:
         layout = f'<section><div class="wrap two"><div><div class="prose">{mdh(body)}</div>{kontakt_obrazec()}</div>{aside}</div></section>'

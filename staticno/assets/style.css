@@ -436,3 +436,16 @@ figure{margin:0}
 .sim-note{color:#a9bcc6;font-size:.95rem;max-width:760px}
 @media(max-width:860px){.sim-band-in{grid-template-columns:1fr;gap:28px}}
 .form [hidden]{display:none}
+
+/* Garancija */
+.garancija-opomba{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;padding:14px 16px;border-radius:10px;background:var(--teal-s);color:var(--navy);font-size:.95rem;line-height:1.45}
+.garancija-opomba .ico-s{width:20px;height:20px;flex:none;margin-top:1px}
+.garancija-opomba a{font-weight:600;white-space:nowrap}
+.hero .garancija-opomba{background:rgba(18,166,191,.16);color:#fff;max-width:640px;margin:0 0 22px}
+.hero .garancija-opomba a{color:var(--teal)}
+.hero .garancija-opomba .ico-s{filter:brightness(0) invert(1)}
+.garancija-pas{padding:72px 0}
+.garancija-in{display:grid;grid-template-columns:96px minmax(0,1fr);gap:36px;align-items:start;max-width:920px}
+.garancija-ico{width:96px;height:96px;filter:brightness(0) invert(1);opacity:.9}
+.garancija-pas h2{max-width:720px}
+@media (max-width:640px){.garancija-in{grid-template-columns:1fr;gap:18px}.garancija-ico{width:64px;height:64px}}

@@ -97,4 +97,6 @@ Garancijo daje {{tecaji_naziv}}. Velja pod temi pogoji:
 - garancijo uveljaviš v 14 dneh po izpitu s sporočilom na {{email}}, ki mu priložiš dokazilo o neuspešnem izpitu, na primer obvestilo uprave o rezultatu;
 - garancija velja enkrat za vsak tečaj, za voditelja čolna in za VHF ločeno.
 
+Pri ponovni udeležbi ne dobiš ponovno gradiva in pripomočkov. Uporabljaš tiste, ki si jih dobil na prvem tečaju in ostanejo tvoji.
+
 Če si se tečaja udeležil z darilnim bonom, velja garancija v obliki ponovne udeležbe.

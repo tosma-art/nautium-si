@@ -88,3 +88,12 @@ slike:
   gradivo: /slike/pripomocki-za-karto.jpg
   instruktor: /slike/pasnjak-na-palubi.jpg
   zakljucek: /slike/jadrnica-zrak.jpg
+
+# Garancija: izpiše se na domači strani (pas pod termini in vrstica v naslovnem delu)
+# ter na straneh tečajev ob terminih. Podrobni pogoji so v vsebina/strani/pogoji.md, poglavje 9.
+garancija:
+  nadnaslov: "Garancija"
+  naslov: "Če izpita ne opraviš, greš na tečaj še enkrat. Brezplačno."
+  besedilo: "Ali pa ti vrnemo denar, izbereš sam. Pogoj je, da si bil na vseh srečanjih tečaja in da greš na izpit v 60 dneh po tečaju."
+  kratko: "Garancija: če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar."
+  povezava: "/pogoji/#9-garancija-za-izpit"
