@@ -14,7 +14,7 @@
   --teal:#12a6bf; --teal-d:#0e7f93; --teal-s:#e2f1f4;
   --lagoon:#8ac7b8; --horizon:#adccd4; --sand:#d1bda3; --horizon-s:#eef5f7;
   --navy:#03263d; --navy-2:#0a3350;
-  --coral:#f57d69;
+  --coral:#f57d69; --coral-d:#c94c2a;
   --ink:#03263d; --muted:#4a6272; --line:#d6e5ea; --bg:var(--horizon-s); --white:#fff;
   --r:14px; --max:1120px;
   --h:"Space Grotesk",system-ui,sans-serif; --b:"Inter",system-ui,sans-serif;
@@ -57,8 +57,8 @@ p{margin:0 0 1em}
 /* Gumbi */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem/1 var(--b);padding:15px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:#18b8d3;color:#fff}
+.btn-primary{background:var(--coral-d);color:#fff}
+.btn-primary:hover{background:#b5432a;color:#fff}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
 .btn-ghost:hover{border-color:#fff;color:#fff}
 .btn-line{border-color:var(--teal);color:var(--teal-d)}
@@ -449,3 +449,10 @@ figure{margin:0}
 .garancija-ico{width:96px;height:96px;filter:brightness(0) invert(1);opacity:.9}
 .garancija-pas h2{max-width:720px}
 @media (max-width:640px){.garancija-in{grid-template-columns:1fr;gap:18px}.garancija-ico{width:64px;height:64px}}
+
+/* Oranžni poudarki: cene in znesek v tabelah */
+.price b{color:var(--coral-d)}
+.dark .price b{color:var(--coral)}
+td.num{color:var(--coral-d)}
+.pricelist b{color:var(--coral-d)}
+.opt em{color:var(--coral-d);font-style:normal;font-weight:700}
