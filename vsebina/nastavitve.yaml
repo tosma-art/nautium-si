@@ -57,7 +57,7 @@ povezave:
 # Kam se pošiljajo obrazci (spletni naslov webhooka, npr. Make). Prazno = obrazec ni povezan.
 obrazci:
   kontakt: "https://hook.eu2.make.com/mcofhfkqolqc6nzecz02m1i7kidkklkl"
-  novice: ""
+  novice: "https://hook.eu2.make.com/7tp8tzw8wwiptl5uoudq1ihp0u5k14kf"
   bon: "https://hook.eu2.make.com/0xp1jt4y4u2kk1xmu4kt50mvja4i4319"
   prijava_bon: "https://hook.eu2.make.com/nblhstovjfm75h5q5usrrplec7vcszjv"
 
