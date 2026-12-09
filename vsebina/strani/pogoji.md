@@ -82,3 +82,19 @@ Vsebine na strani skrbno pripravljamo, vendar ne nadomeščajo uradnih predpisov
 ## 8. Spremembe pogojev
 
 Pogoje lahko spremenimo. Za prijavo ali nakup veljajo pogoji, objavljeni na dan prijave ali naročila. Varstvo osebnih podatkov ureja [politika zasebnosti](/zasebnost/).
+
+## 9. Garancija za izpit
+
+Če po tečaju izpita pri Upravi RS za pomorstvo ne opraviš, izbereš eno od dveh možnosti:
+
+- **Ponovna udeležba.** Brezplačno se udeležiš istega tečaja na katerem koli razpisanem terminu v 12 mesecih od zaključka tečaja.
+- **Vračilo kupnine.** Vrnemo ti znesek, ki si ga plačal za tečaj, v 14 dneh od prejema zahtevka, na enak način, kot si plačal.
+
+Garancijo daje {{tecaji_naziv}}. Velja pod temi pogoji:
+
+- udeležil si se vseh srečanj tečaja, pri tečaju VHF pa si opravil tudi vaje na VHF simulatorju;
+- izpit si prvič opravljal najkasneje 60 dni po zaključku tečaja;
+- garancijo uveljaviš v 14 dneh po izpitu s sporočilom na {{email}}, ki mu priložiš dokazilo o neuspešnem izpitu, na primer obvestilo uprave o rezultatu;
+- garancija velja enkrat za vsak tečaj, za voditelja čolna in za VHF ločeno.
+
+Če si se tečaja udeležil z darilnim bonom, velja garancija v obliki ponovne udeležbe.

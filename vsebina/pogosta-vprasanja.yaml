@@ -27,6 +27,9 @@ vprasanja:
   - vprasanje: "Kaj če se mi pri učenju doma kaj zatakne?"
     odgovor: "Ob prijavi na tečaj te dodamo v našo WhatsApp skupino za podporo. Tam vprašaš, ko se ti kaj zatakne, in dobiš odgovor. Pišeš nam lahko tudi na {{email}}."
     strani: [domaca, voditelj_colna, vhf, vprasanja]
+  - vprasanje: "Kaj če izpita ne opravim?"
+    odgovor: "Če greš na izpit v 60 dneh po tečaju in ga ne opraviš, se tečaja brezplačno udeležiš še enkrat ali ti vrnemo denar. Pogoj je, da si bil na vseh srečanjih tečaja. Vse podrobnosti so v [pogojih garancije](/pogoji/#9-garancija-za-izpit)."
+    strani: [domaca, voditelj_colna, vhf, vprasanja]
   - vprasanje: "Kje potekajo tečaji?"
     odgovor: "V Ljubljani. Točen kraj je naveden pri vsakem razpisanem terminu."
     strani: [voditelj_colna, vprasanja]

@@ -56,6 +56,8 @@ kaj_dobis:
       besedilo: "**VHF simulator**, zasnovan po vzoru simulatorja na uradnem izpitu."
     - ikona: binoculars
       besedilo: "**Odgovore na vprašanja** med tečajem in po njem."
+    - ikona: lifebuoy
+      besedilo: "**Garancijo:** če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar. [Pogoji garancije](/pogoji/#9-garancija-za-izpit)"
 
 instruktor:
   ime: "Luka Zorman"
