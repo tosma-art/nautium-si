@@ -434,7 +434,7 @@ def bon_kartica(naziv="Tečaj za voditelja čolna", cena=None):
     """Podoba darilnega bona: slika iz nastavitev ali začasna podoba v HTML in CSS."""
     if BON.get("slika"):
         zadaj = img(BON["slika"], BON.get("slika_opis", "Darilni bon Nautium"), "(max-width:860px) 90vw, 520px")
-        spredaj = (f'<span class="vi-front">{img(BON["slika_spredaj"], "", "(max-width:860px) 80vw, 440px")}</span>'
+        spredaj = (f'<span class="vi-front">{img(BON["slika_spredaj"], "Sprednja stran darilnega bona Nautium", "(max-width:860px) 80vw, 440px")}</span>'
                    if BON.get("slika_spredaj") else "")
         return f'<figure class="voucher-img{" pair" if spredaj else ""}">{spredaj}<span class="vi-back">{zadaj}</span></figure>'
     c = f'<span class="vb-cena">{cena} €</span>' if cena else ""
