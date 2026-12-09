@@ -864,7 +864,7 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
 
 
 stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna")
-stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark sim-sec" id="simulator"><img class="el-mreza" src="/elementi/mreza-pik.svg" alt="" aria-hidden="true"><div class="wrap">
+stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark sim-sec" id="simulator"><div class="el-mreza" aria-hidden="true"></div><div class="wrap">
 <div class="sec-head"><span class="eyebrow">{escape(SIM.get("nadnaslov", ""))}, vključen v tečaj</span><h2>{escape(SIM.get("naslov", ""))}</h2>
 <p class="lead">{mdi(SIM.get("uvod", ""))}</p></div>
 {sim_slika()}
@@ -941,7 +941,7 @@ for a in CLANKI:
                  "author": {"@type": "Person", "name": a["avtor"], "jobTitle": "Inštruktor", "url": f"{BASE}/o-nas/", "worksFor": {"@id": f"{BASE}/#org"}}, "publisher": {"@id": f"{BASE}/#org"},
                  "image": og_slika(a["slika"]), "mainEntityOfPage": BASE + a["url"],
                  "articleSection": a["kategorija"]}],
-        body=f"""<section class="article-head"><img class="el-lok" src="/elementi/lok.svg" alt="" aria-hidden="true"><div class="wrap narrow">
+        body=f"""<section class="article-head"><div class="el-lok" aria-hidden="true"></div><div class="wrap narrow">
 <nav class="crumbs" aria-label="Drobtinice"><a href="/">Domov</a> / <a href="/clanki/">Članki</a> / {escape(a['kategorija'])}</nav>
 <span class="eyebrow">{escape(a['kategorija'])}</span>
 <h1>{escape(a['naslov'])}</h1>

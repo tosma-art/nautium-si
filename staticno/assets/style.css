@@ -277,7 +277,7 @@ figure{margin:0}
 .article-head{position:relative;overflow:hidden;background:#fff;isolation:isolate}
 .article-head::before{content:"";position:absolute;inset:0;background:url(topo-svetla.svg) center/cover no-repeat;opacity:.45;z-index:-1}
 .article-head .wrap{position:relative}
-.el-lok{position:absolute;right:6%;top:40px;width:200px;opacity:.5;pointer-events:none}
+.el-lok{position:absolute;right:6%;top:40px;width:200px;aspect-ratio:242.71/257;background:url(../elementi/lok.svg) center/contain no-repeat;opacity:.5;pointer-events:none}
 @media(max-width:900px){.el-lok{display:none}}
 
 /* Obrazci */
@@ -382,7 +382,7 @@ figure{margin:0}
 
 /* ---- VHF simulator */
 .sim-sec{padding-bottom:88px}
-.sim-sec .el-mreza{position:absolute;right:4%;top:56px;width:180px;opacity:.35;pointer-events:none}
+.sim-sec .el-mreza{position:absolute;right:4%;top:56px;width:180px;aspect-ratio:1;background:url(../elementi/mreza-pik.svg) center/contain no-repeat;opacity:.35;pointer-events:none}
 .sim-shot{margin:8px 0 40px}
 .sim-shot img{width:100%;height:auto;border-radius:16px;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.35)}
 .sim-shot figcaption{margin-top:12px;font-size:.88rem;color:var(--muted)}
