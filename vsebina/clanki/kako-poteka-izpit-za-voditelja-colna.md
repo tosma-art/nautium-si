@@ -4,8 +4,8 @@ povzetek: "Izpit je ustni, traja največ pol ure in nič se ne dogaja na vodi. K
 datum: 2026-12-02
 avtor: "Luka Zorman"
 kategorija: "Izpit"
-slika: /slike/pasnjak-na-palubi.jpg
-slika_opis: "Roke vežejo pašnjak na palubi jadrnice"
+slika: /slike/navticna-karta-jadranskega-morja.jpg
+slika_opis: "Roka kaže na navtično karto hrvaških otokov v Jadranskem morju"
 osnutek: true
 ---
 
@@ -33,7 +33,6 @@ Uradnega kataloga vprašanj ni. Nabori, ki krožijo med kandidati, so gradiva š
 
 Praktični del obsega točno tri stvari: **prikaz situacije izogibanja**, **delo na navtični karti** in **vozle**. Krmiljenje, pristajanje in sidranje se sprašujejo ustno.
 
-![Pripomočki za delo na navtični karti: šestilo, geotrikotnika in karta](/slike/pripomocki-za-karto.jpg)
 
 Pri delu na karti komisija običajno želi videti, kako z geotrikotnikoma vzporedno preneseš smer ali kako s šestilom odmeriš razdaljo. Pazi na enote: zamenjava minut in sekund je dovolj, da naloga ne uspe.
 
@@ -61,7 +60,6 @@ Največji sklop snovi. Kandidati presenetljivo pogosto padejo pri osnovah, na pr
 
 Če ne opraviš **enega** predmeta, ponavljaš samo tega. Če ne opraviš **dveh ali več**, ponavljaš celoten izpit, in sicer najprej po 30 dneh. Pri učenju se zato splača ne pustiti nobenega predmeta ob strani.
 
-![Predavanje o navigaciji na tečaju Nautium](/slike/predavanje-navigacija.jpg)
 
 ## Na kratko
 

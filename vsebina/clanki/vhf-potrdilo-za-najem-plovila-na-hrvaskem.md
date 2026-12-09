@@ -27,6 +27,8 @@ Zato pred rezervacijo vedno preveri pogoje konkretne agencije. Najbolj varno je,
 
 Na morju je VHF postaja glavni način, da pokličeš pomoč, slišiš opozorila o vremenu in se dogovoriš z marino. Na tečaju se naučiš, kako pravilno oddaš klic v sili MAYDAY, kdaj uporabiš PAN PAN in kaj pomeni SÉCURITÉ. To so postopki, ki jih v stresni situaciji ne želiš iskati v priročniku.
 
+![Krmar drži mikrofon VHF radijske postaje na motornem plovilu](/slike/vhf-radijska-postaja-na-plovilu.jpg)
+
 ## Kako do potrdila
 
 Potrdilo VHF GMDSS izda Uprava Republike Slovenije za pomorstvo po opravljenem izpitu. Izpit lahko opravljaš, ko dopolniš 16 let. Ima teoretični in praktični del, pri praktičnem pa delaš na radijski postaji.

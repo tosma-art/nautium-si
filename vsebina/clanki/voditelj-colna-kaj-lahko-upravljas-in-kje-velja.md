@@ -4,8 +4,8 @@ povzetek: "V Sloveniji lahko z njim upravljaš čoln do 24 metrov. Na Hrvaškem 
 datum: 2026-12-09
 avtor: "Ekipa Nautium"
 kategorija: "Izpit"
-slika: /slike/jadrnica-morje.jpg
-slika_opis: "Jadrnica na odprtem morju"
+slika: /slike/lesene-jadrnice-pristanisce-otok-vis.jpg
+slika_opis: "Lesene jadrnice, privezane v pristanišču na otoku Vis na Hrvaškem"
 osnutek: true
 ---
 
@@ -20,6 +20,8 @@ Po slovenskem predpisu lahko z njim upravljaš **čoln do 24 metrov dolžine**. 
 
 Potrdila ne potrebuješ za čoln na vesla ali jadra do 7 metrov. Za majhen motorni čoln do 7 metrov in moči do 7,35 kW ter za vodni skuter zadošča tudi preizkus znanja za upravljanje čolna, ki pa je precej ožji in na Hrvaškem velja le za plovbo blizu obale.
 
+![Motorna jahta v vožnji po morju](/slike/motorna-jahta-v-voznji-po-morju.jpg)
+
 ## Na Hrvaškem: do 18 metrov in samo z VHF
 
 Hrvaška slovensko potrdilo za voditelja čolna prizna. Na njenem uradnem seznamu priznanih potrdil piše, da z njim lahko upravljaš čolne in jahte **do 18 metrov** v hrvaških notranjih morskih vodah in teritorialnem morju, tako zasebna kot najeta plovila brez posadke.
@@ -28,6 +30,8 @@ Dva pogoja pogosto spregledajo:
 
 1. **Meja je 18 metrov, ne 24.** Za večino najemnih jadrnic in motornih čolnov to ni ovira, pri velikih katamaranih pa preveri dolžino.
 2. **Brez potrdila za VHF postajo ne gre.** Priznanje velja samo, če imaš tudi potrdilo za upravljanje radijske postaje, kadar je ta na plovilu. Več o tem v članku [Ali za najem plovila na Hrvaškem potrebuješ VHF potrdilo?](/clanki/vhf-potrdilo-za-najem-plovila-na-hrvaskem/)
+
+![Manjši motorni čoln s posadko na odprtem morju](/slike/motorni-coln-na-odprtem-morju.jpg)
 
 ## Ali je tečaj obvezen?
 
