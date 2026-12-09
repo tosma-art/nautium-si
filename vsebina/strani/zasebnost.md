@@ -20,7 +20,8 @@ Ko se prijaviš na tečaj z darilnim bonom, si upravljavca izmenjata številko b
 | Kje | Podatki | Namen | Pravna podlaga | Hramba |
 |---|---|---|---|---|
 | Kontaktni obrazec | ime, e-pošta, telefon (neobvezno), sporočilo | odgovor na vprašanje | tvoja zahteva pred sklenitvijo pogodbe ali zakoniti interes | 1 leto po zadnjem stiku |
-| Brezplačni priročnik in e-novice | ime (neobvezno), e-pošta | pošiljanje priročnika in novic o tečajih | privolitev | do preklica privolitve |
+| Brezplačni priročnik | ime (neobvezno), e-pošta | pošiljanje priročnika | tvoja zahteva | 1 leto |
+| E-novice (samo če obkljukaš) | ime (neobvezno), e-pošta | nasveti za izpit in plovbo, obvestila o tečajih | privolitev | do odjave |
 | Naročilo darilnega bona (izdajatelj bona) | ime, e-pošta, telefon, podatki podjetja (neobvezno), naslov za pošiljanje, priložnost, posvetilo | izdaja računa, priprava in pošiljanje bona | pogodba | 10 let za račune (zakonska obveznost), drugo 2 leti po izteku bona |
 | Prijava z darilnim bonom (oba upravljavca) | številka bona, ime, priimek, e-pošta, telefon, izbrani termin | prijava na tečaj in preverjanje bona | pogodba | 2 leti po tečaju |
 | Prijava na tečaj prek Fiente | podatki, ki jih vneseš na Fienti | izvedba tečaja, račun | pogodba, zakonska obveznost | 10 let za račune, drugo 2 leti po tečaju |

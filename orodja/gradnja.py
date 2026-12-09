@@ -211,7 +211,7 @@ def body_data():
 
 def soglasje(id_):
     return (f'<label class="check"><input type="checkbox" name="soglasje" value="da" required id="{id_}"> '
-            f'<span>Strinjam se z obdelavo osebnih podatkov skladno s <a href="{NAS["povezave"]["zasebnost"]}">politiko zasebnosti</a>.</span></label>')
+            f'<span>Seznanjen sem s <a href="{NAS["povezave"]["zasebnost"]}">politiko zasebnosti</a>, ki pojasni, kako obdelujete moje podatke.</span></label>')
 
 
 PAST = '<div class="hp" aria-hidden="true"><label>Spletna stran <input name="spletna_stran" tabindex="-1" autocomplete="off"></label></div>'
@@ -235,7 +235,7 @@ def vabnik_html():
 <label class="fld"><span>Ime</span><input name="ime" autocomplete="given-name"></label>
 <label class="fld"><span>E-pošta</span><input type="email" name="email" required autocomplete="email" placeholder="ime@primer.si"></label>
 {soglasje("vabnik-soglasje")}
-<p class="mini">Ob prijavi te uvrstimo na seznam za e-novice Nautium. Odjava je mogoča kadarkoli, z enim klikom.</p>
+<label class="check"><input type="checkbox" name="novice" value="da"> <span>Želim prejemati tudi e-novice Nautium: nasvete za izpit in plovbo ter obvestila o tečajih. Odjava je mogoča kadarkoli, z enim klikom.</span></label>
 {PAST}
 <button class="btn btn-primary" type="submit">{escape(v['gumb'])}</button>
 <p class="form-msg" role="status"></p>
