@@ -25,7 +25,7 @@ Ko se prijaviš na tečaj z darilnim bonom, si upravljavca izmenjata številko b
 | Naročilo darilnega bona (izdajatelj bona) | ime, e-pošta, telefon, podatki podjetja (neobvezno), naslov za pošiljanje, priložnost, posvetilo | izdaja računa, priprava in pošiljanje bona | pogodba | 10 let za račune (zakonska obveznost), drugo 2 leti po izteku bona |
 | Prijava z darilnim bonom (oba upravljavca) | številka bona, ime, priimek, e-pošta, telefon, izbrani termin | prijava na tečaj in preverjanje bona | pogodba | 2 leti po tečaju |
 | Prijava na tečaj prek Fiente | podatki, ki jih vneseš na Fienti | izvedba tečaja, račun | pogodba, zakonska obveznost | 10 let za račune, drugo 2 leti po tečaju |
-| VHF simulator | e-pošta, osebna povezava, čas in naslov IP dostopa | omogočanje in zaščita dostopa | pogodba, zakoniti interes | dokler povezava velja in 6 mesecev zatem |
+| VHF simulator | ime, e-pošta, osebna povezava, čas uporabe in zagnani scenariji; naslov IP v dnevnikih strežnika | omogočanje in zaščita dostopa, pomoč pri pripravi na izpit in izboljševanje tečaja | pogodba, zakoniti interes | dokler povezava velja in 6 mesecev zatem |
 
 Podatkov ne prodajamo in jih ne uporabljamo za avtomatizirano odločanje ali profiliranje.
 
