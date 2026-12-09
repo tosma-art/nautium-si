@@ -39,3 +39,17 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+  # Po objavi sporoči Bingu (in drugim iskalnikom z IndexNow) vse strani iz zemljevida.
+  # Ključ je javen po zasnovi: datoteka staticno/de31fa4ce3d866971786e362f483a29b.txt dokazuje, da je domena naša.
+  indexnow:
+    needs: objava
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pošlji strani na IndexNow
+        run: |
+          sleep 30
+          URLS=$(curl -fsS https://nautium.si/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          echo "$URLS"
+          curl -sS -o /dev/null -w "IndexNow odgovor: %{http_code}\n" -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"nautium.si\",\"key\":\"de31fa4ce3d866971786e362f483a29b\",\"keyLocation\":\"https://nautium.si/de31fa4ce3d866971786e362f483a29b.txt\",\"urlList\":$URLS}"
