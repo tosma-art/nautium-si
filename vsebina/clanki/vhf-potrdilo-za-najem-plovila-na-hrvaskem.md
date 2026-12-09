@@ -4,8 +4,8 @@ povzetek: "Da, praviloma ga potrebuješ. Hrvaška tuje potrdilo za voditelja čo
 datum: 2026-12-09
 avtor: "Ekipa Nautium"
 kategorija: "Plovba"
-slika: /slike/vhf-postaja.jpg
-slika_opis: "Pomorska VHF radijska postaja na krmilnem pultu"
+slika: /slike/vhf-simulator.png
+slika_opis: "Spletni VHF simulator Nautium z zaslonom radijske postaje"
 osnutek: true
 ---
 
