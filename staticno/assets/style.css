@@ -239,6 +239,9 @@ figure{margin:0}
 .toc{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line);padding-left:16px}
 .toc a{color:var(--muted);text-decoration:none;font-size:.92rem;padding:5px 0;line-height:1.35}
 .toc a:hover{color:var(--teal-d)}
+.toc a{position:relative;transition:color .15s}
+.toc a.aktiven{color:var(--navy);font-weight:600}
+.toc a.aktiven::before{content:"";position:absolute;left:-18px;top:4px;bottom:4px;width:2px;background:var(--teal)}
 .side-cta p{font-size:.93rem;color:var(--muted)}
 @media(max-width:1000px){.article-grid{grid-template-columns:1fr}.article-side{position:static}.toc{display:none}.cover{aspect-ratio:16/9;border-radius:0}}
 

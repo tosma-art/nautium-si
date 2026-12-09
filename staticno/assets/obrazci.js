@@ -166,3 +166,28 @@
     dlg.querySelector(".vabnik-hvala").hidden = false;
   });
 })();
+
+/* Kazalo članka: označi razdelek, ki ga bralec trenutno bere. */
+(function () {
+  var toc = document.querySelector(".toc");
+  if (!toc) return;
+  var links = Array.prototype.slice.call(toc.querySelectorAll("a[href^='#']"));
+  var heads = links.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1))); });
+  function oznaci() {
+    var meja = window.innerHeight * 0.3, i, idx = -1;
+    for (i = 0; i < heads.length; i++) {
+      if (heads[i] && heads[i].getBoundingClientRect().top <= meja) idx = i;
+    }
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) idx = heads.length - 1;
+    links.forEach(function (a, k) {
+      a.classList.toggle("aktiven", k === idx);
+      if (k === idx) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  }
+  var cakam = false;
+  window.addEventListener("scroll", function () {
+    if (cakam) return; cakam = true;
+    requestAnimationFrame(function () { cakam = false; oznaci(); });
+  }, { passive: true });
+  oznaci();
+})();
