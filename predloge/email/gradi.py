@@ -206,6 +206,55 @@ def termini():
                   desno_zgoraj="Novi termini")
 
 
+# ---------------------------------------------------------------- 6. deli mesečnih e-novic (za Make)
+# Gradnja strani (orodja/gradnja.py) iz teh delov zapiše nautium.si/e-novice.json.
+# Make vsak mesec vzame nove članke, zlepi: zacetek + bloki člankov + termini + konec
+# in v Senderju ustvari osnutek kampanje.
+OZNAKA = "<!--VSEBINA-->"
+
+
+def novice_ovoj():
+    """Vrne (zacetek, konec): lupina e-novic, razrezana na mestu vsebine."""
+    noga = crta(20) + noga_novice("To sporočilo prejemaš, ker si se prijavil na novice Nautium.")
+    celota = lupina("Iz dnevnika Nautium", "Novo iz dnevnika Nautium in prihajajoči termini.",
+                    OZNAKA + noga, desno_zgoraj="Iz dnevnika Nautium")
+    zacetek, konec = celota.split(OZNAKA)
+    uvod = (f'<p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:{SIVA};"><b style="color:{TEAL_T};">E-novice</b></p>'
+            + naslov("Novo iz dnevnika Nautium")
+            + odstavek("Pozdravljen{% if firstname != blank %} {{ firstname }}{% endif %}! Tukaj je pregled člankov, "
+                       "ki smo jih objavili ta mesec.", spodaj=28))
+    return zacetek + uvod, konec
+
+
+def novice_clanek(c):
+    """Blok enega članka. c: naslov, url, povzetek, kategorija, minute, slika (absolutni URL JPG ali None), avtor."""
+    slika = (f'<a href="{c["url"]}"><img class="slika" src="{c["slika"]}" width="486" alt="" '
+             f'style="display:block;border:0;width:486px;max-width:100%;height:auto;border-radius:10px;margin:0 0 18px 0;"></a>'
+             if c.get("slika") else "")
+    return (crta(28) + slika
+            + f'<p style="margin:0 0 8px 0;font-size:13px;line-height:20px;color:{SIVA};"><b style="color:{TEAL_T};">{c["kategorija"]}</b> &nbsp;·&nbsp; {c["minute"]} min branja</p>'
+            + f'<h2 style="margin:0 0 10px 0;font-family:{NASLOVNA};font-size:21px;line-height:27px;font-weight:700;color:{NAVY};">'
+              f'<a href="{c["url"]}" style="color:{NAVY};text-decoration:none;">{c["naslov"]}</a></h2>'
+            + odstavek(c["povzetek"], spodaj=18, velikost=15)
+            + f'<p style="margin:0 0 32px 0;font-size:15px;line-height:22px;"><a href="{c["url"]}" style="color:{TEAL_T};font-weight:600;text-decoration:none;">Preberi članek →</a></p>')
+
+
+def novice_termini(termini):
+    """Blok prihajajočih terminov. termini: seznam (tečaj, datum, ura, povezava)."""
+    if not termini:
+        return ""
+    vrstice = "".join(
+        f'<tr><td style="padding:12px 0;border-top:1px solid {CRTA};font-family:{FONT};font-size:15px;line-height:22px;color:{BESEDILO};">'
+        f'<b style="color:{NAVY};">{t}</b><br><span style="font-size:14px;color:{SIVA};">{d}{" · " + u if u else ""}</span></td>'
+        f'<td align="right" valign="middle" style="padding:12px 0;border-top:1px solid {CRTA};">'
+        f'<a href="{p}" style="font-family:{FONT};font-size:14px;font-weight:600;color:{TEAL_T};text-decoration:none;">Prijava&nbsp;→</a></td></tr>'
+        for t, d, u, p in termini)
+    return (crta(28)
+            + f'<p style="margin:0 0 6px 0;font-family:{NASLOVNA};font-size:19px;line-height:25px;font-weight:700;color:{NAVY};">Prihajajoči termini</p>'
+            + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 24px 0;border-bottom:1px solid {CRTA};">{vrstice}</table>'
+            + gumb("Vsi termini in cene", "https://nautium.si/#termini", spodaj=28))
+
+
 if __name__ == "__main__":
     for ime, fn in [("prijava-make.html", prijava), ("prirocnik-sender.html", prirocnik), ("clanek-sender.html", clanek),
                     ("termini-sender.html", termini)]:

@@ -187,6 +187,7 @@ def head(p):
 <title>{t}</title>
 <meta name="description" content="{d}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/rss+xml" title="Članki Nautium" href="{BASE}/clanki/feed.xml">
 <meta name="robots" content="{robots}">
 <meta property="og:type" content="{p.get('og_type', 'website')}">
 <meta property="og:locale" content="sl_SI">
@@ -1045,5 +1046,57 @@ def _llms():
 
 
 (OUT / "llms.txt").write_text(_llms(), encoding="utf-8")
+
+
+# RSS vir člankov (za bralnike novic in AI iskalnike) in e-novice.json (za mesečne e-novice v Makeu).
+# Oboje vsebuje samo objavljene članke; osnutki niso nikoli vključeni.
+def _rss_in_novice():
+    from email.utils import format_datetime
+    from datetime import datetime, timezone
+    from xml.sax.saxutils import escape as xesc
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gradi_email", KOREN / "predloge" / "email" / "gradi.py")
+    em = importlib.util.module_from_spec(spec); spec.loader.exec_module(em)
+
+    objavljeni = [a for a in CLANKI if not a["osnutek"]]
+
+    def jpg(a):
+        return f"{BASE}/slike/{slug(Path(a['slika']).stem)}-1200.jpg" if a.get("slika") else None
+
+    def rfc(datum):
+        d = datetime.strptime(str(datum)[:10], "%Y-%m-%d").replace(hour=8, tzinfo=timezone.utc)
+        return format_datetime(d)
+
+    items = "".join(
+        f"<item><title>{xesc(a['naslov'])}</title><link>{BASE}{a['url']}</link>"
+        f"<guid isPermaLink=\"true\">{BASE}{a['url']}</guid><pubDate>{rfc(a['datum'])}</pubDate>"
+        f"<dc:creator>{xesc(a['avtor'])}</dc:creator><category>{xesc(a['kategorija'])}</category>"
+        f"<description>{xesc(a['povzetek'])}</description>"
+        + (f"<enclosure url=\"{jpg(a)}\" type=\"image/jpeg\" length=\"0\"/>" if jpg(a) else "")
+        + "</item>"
+        for a in objavljeni[:20])
+    rss = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+           f'<title>Članki Nautium</title><link>{BASE}/clanki/</link>'
+           f'<atom:link href="{BASE}/clanki/feed.xml" rel="self" type="application/rss+xml"/>'
+           '<description>Nasveti za izpit za voditelja čolna, VHF in varno plovbo.</description><language>sl</language>'
+           f'{items}</channel></rss>\n')
+    (OUT / "clanki").mkdir(exist_ok=True)
+    (OUT / "clanki" / "feed.xml").write_text(rss, encoding="utf-8")
+
+    zacetek, konec = em.novice_ovoj()
+    clanki = []
+    for a in objavljeni:
+        c = {"naslov": a["naslov"], "url": f"{BASE}{a['url']}", "povzetek": a["povzetek"], "kategorija": a["kategorija"],
+             "minute": a["minute"], "slika": jpg(a), "avtor": a["avtor"], "datum": str(a["datum"])[:10]}
+        c["html"] = em.novice_clanek(c)
+        clanki.append(c)
+    termini = [(TECAJI[t["tecaj"]][0], t["datum"], t.get("ura", ""), t.get("povezava", f"{BASE}/#termini")) for t in TERMINI]
+    novice = {"zgrajeno": DANES, "clanki": clanki, "html_zacetek": zacetek,
+              "html_termini": em.novice_termini(termini), "html_konec": konec}
+    (OUT / "e-novice.json").write_text(json.dumps(novice, ensure_ascii=False), encoding="utf-8")
+
+
+_rss_in_novice()
 
 print(f"Zgrajeno: {len(PAGES)} strani, {len(CLANKI)} člankov" + (" (z osnutki)" if OSNUTKI else ""))
