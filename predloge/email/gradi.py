@@ -165,7 +165,49 @@ def clanek():
                   desno_zgoraj="Iz dnevnika Nautium")
 
 
+# ---------------------------------------------------------------- 5. prodaja: novi termini (Sender)
+def termini():
+    # Termini in povezave so iz vsebina/termini.yaml, cene iz Fiente. Pred vsakim pošiljanjem posodobi.
+    vrstice = [
+        ("Voditelj čolna", "12. in 13. januar", "https://fienta.com/sl/navticni-tecaj-nautium-januar-1"),
+        ("VHF GMDSS", "14. januar", "https://fienta.com/sl/navticni-tecaj-nautium-januar-1"),
+        ("Voditelj čolna", "26. in 27. januar", "https://fienta.com/sl/navticni-tecaj-nautium-januar-2"),
+        ("VHF GMDSS", "28. januar", "https://fienta.com/sl/navticni-tecaj-nautium-januar-2"),
+    ]
+    tabela = "".join(
+        f'<tr><td style="padding:14px 0;border-top:1px solid {CRTA};font-family:{FONT};font-size:15px;line-height:22px;color:{BESEDILO};">'
+        f'<b style="color:{NAVY};">{tecaj}</b><br><span style="font-size:14px;color:{SIVA};">{datum} · 17.00 do 21.00</span></td>'
+        f'<td align="right" valign="middle" style="padding:14px 0;border-top:1px solid {CRTA};">'
+        f'<a href="{url}" style="font-family:{FONT};font-size:14px;font-weight:600;color:{TEAL_T};text-decoration:none;">Prijava&nbsp;→</a></td></tr>'
+        for tecaj, datum, url in vrstice)
+    cene = "".join(
+        f'<tr><td style="padding:6px 0;font-family:{FONT};font-size:15px;line-height:22px;color:{BESEDILO};">{t}</td>'
+        f'<td align="right" style="padding:6px 0;font-family:{FONT};font-size:15px;line-height:22px;color:{NAVY};"><b>{c}</b> <span style="color:{SIVA};font-size:13px;">študenti {s}</span></td></tr>'
+        for t, c, s in [("Voditelj čolna", "100 €", "75 €"), ("VHF GMDSS", "90 €", "70 €"), ("Oba tečaja", "180 €", "140 €")])
+    v = (f'<p style="margin:0 0 12px 0;font-size:13px;line-height:20px;color:{SIVA};"><b style="color:{TEAL_T};">Tečaji v živo</b> &nbsp;·&nbsp; Ljubljana</p>'
+         + naslov("Novi termini za januar")
+         + odstavek("Pozdravljen{% if firstname != blank %} {{ firstname }}{% endif %}! Razpisali smo nove termine tečajev za "
+                    "<b>voditelja čolna</b> in <b>VHF GMDSS radijsko postajo</b>. Tečaji so zvečer v Študentskem kampusu, "
+                    "Pivovarniška ulica 6, zato jih lahko opraviš ob službi ali študiju.", spodaj=24)
+         + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px 0;border-bottom:1px solid {CRTA};">{tabela}</table>'
+         + gumb("Izberi termin", "https://nautium.si/#termini", spodaj=36)
+         + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 28px 0;"><tr>'
+           f'<td style="background:{OZADJE};border-radius:10px;padding:18px 20px;">'
+           f'<p style="margin:0 0 8px 0;font-family:{FONT};font-size:13px;line-height:20px;font-weight:600;color:{SIVA};">Cene</p>'
+           f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">{cene}</table></td></tr></table>'
+         + odstavek("<b>V ceno je vključeno:</b> pri tečaju za voditelja čolna gradivo in pripomočki, pri VHF vaje na VHF simulatorju.", velikost=15, spodaj=12)
+         + odstavek(f'<b>Garancija za izpit:</b> če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar. '
+                    f'<a href="https://nautium.si/pogoji/#9-garancija-za-izpit" style="color:{TEAL_T};">Pogoji</a>', velikost=15, spodaj=28)
+         + crta()
+         + drobno(f'Iščeš darilo? Tečaj lahko podariš z <a href="https://nautium.si/#darilni-bon" style="color:{TEAL_T};font-weight:600;">darilnim bonom</a>.', spodaj=28, velikost=14)
+         + crta(20)
+         + noga_novice("To sporočilo prejemaš, ker si se prijavil na novice Nautium."))
+    return lupina("Novi termini Nautium", "Razpisani so januarski termini za voditelja čolna in VHF.", v,
+                  desno_zgoraj="Novi termini")
+
+
 if __name__ == "__main__":
-    for ime, fn in [("prijava-make.html", prijava), ("prirocnik-sender.html", prirocnik), ("clanek-sender.html", clanek)]:
+    for ime, fn in [("prijava-make.html", prijava), ("prirocnik-sender.html", prirocnik), ("clanek-sender.html", clanek),
+                    ("termini-sender.html", termini)]:
         (MAPA / ime).write_text(fn(), encoding="utf-8")
         print(ime)
