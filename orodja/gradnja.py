@@ -114,7 +114,7 @@ SLIKE_OUT = OUT / "slike"
 
 
 def pripravi_slike():
-    """Vsako sliko iz vsebina/slike pretvori v WebP širine 800 in 1600 px."""
+    """Vsako sliko iz vsebina/slike pretvori v WebP širine 800 in 1600 px in JPG širine 1200 px za e-pošto."""
     SLIKE_OUT.mkdir(parents=True, exist_ok=True)
     for f in sorted((VS / "slike").iterdir()):
         if f.suffix.lower() not in (".jpg", ".jpeg", ".png", ".webp"):
@@ -128,6 +128,13 @@ def pripravi_slike():
             r = im.copy()
             r.thumbnail((w, w * 2))
             r.save(dst, "WEBP", quality=76, method=6)
+        # JPG širine 1200 za e-pošto (Outlook ne prikaže WebP)
+        dst = SLIKE_OUT / f"{slug(f.stem)}-1200.jpg"
+        if not (dst.exists() and dst.stat().st_mtime >= f.stat().st_mtime):
+            im = im or Image.open(f).convert("RGB")
+            r = im.copy()
+            r.thumbnail((1200, 2400))
+            r.save(dst, "JPEG", quality=80, optimize=True, progressive=True)
 
 
 def img(path, alt, sizes="100vw", cls="", eager=False):
