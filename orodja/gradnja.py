@@ -48,6 +48,10 @@ def frontmatter(path):
 
 
 NAS = yml("nastavitve.yaml")
+import hashlib as _hashlib
+VERZIJA = {n: _hashlib.sha256((KOREN / "staticno" / "assets" / n).read_bytes()).hexdigest()[:8]
+           for n in ("style.css", "obrazci.js", "soglasje.js")}
+
 DOM = yml("domaca-stran.yaml")
 TERMINI = (yml("termini.yaml") or {}).get("termini") or []
 FAQ = (yml("pogosta-vprasanja.yaml") or {}).get("vprasanja") or []
@@ -200,7 +204,7 @@ def head(p):
 <meta name="theme-color" content="#0b1c26">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v={VERZIJA["style.css"]}">
 <script type="application/ld+json">{ld}</script>
 {analitika_glava()}
 </head>
@@ -340,8 +344,8 @@ def footer():
 {vabnik_html()}
 {bon_modali()}
 {pasica_piskotki()}
-<script src="/assets/obrazci.js" defer></script>
-<script src="/assets/soglasje.js" defer></script>
+<script src="/assets/obrazci.js?v={VERZIJA["obrazci.js"]}" defer></script>
+<script src="/assets/soglasje.js?v={VERZIJA["soglasje.js"]}" defer></script>
 <script>window.fientaSettings={{link_selector:'a.fienta-embed',utm_source:'nautium.si'}};</script>
 <script src="https://fienta.com/embed.js" defer></script>
 <script>
