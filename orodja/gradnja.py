@@ -202,11 +202,44 @@ def head(p):
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{ld}</script>
+{analitika_glava()}
 </head>
 <body {{BODY_DATA}}>
 <a class="skip" href="#vsebina">Skoči na vsebino</a>
 """
 
+
+
+def analitika_glava():
+    """Consent Mode v2: vse privzeto zavrnjeno. GA se naloži šele po privolitvi (soglasje.js)."""
+    ga = (NAS.get("analitika") or {}).get("ga4") or ""
+    if not ga:
+        return ""
+    return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
+            "analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});"
+            f"window.NAUTIUM_GA='{escape(ga)}';</script>")
+
+
+def pasica_piskotki():
+    if not (NAS.get("analitika") or {}).get("ga4"):
+        return ""
+    zas = NAS["povezave"]["zasebnost"]
+    return f"""<div class="piskotki" id="piskotki" role="dialog" aria-modal="false" aria-labelledby="piskotki-naslov" hidden>
+<div class="piskotki-okno">
+<h2 id="piskotki-naslov">Piškotki</h2>
+<p>Z <b>analitičnimi piškotki</b> merimo obisk strani, z <b>oglaševalskimi</b> pa uspešnost oglasov. Uporabimo jih samo, če se strinjaš. Več v <a href="{zas}#{slug("4. Piškotki in analitika")}">politiki zasebnosti</a>.</p>
+<div class="piskotki-izbira" hidden>
+<label><input type="checkbox" checked disabled> <span><b>Nujni</b> za delovanje strani</span></label>
+<label><input type="checkbox" name="analitika"> <span><b>Analitika</b> (Google Analytics)</span></label>
+<label><input type="checkbox" name="oglasi"> <span><b>Oglaševanje</b> (Google Ads)</span></label>
+</div>
+<div class="piskotki-gumbi">
+<button type="button" class="btn btn-line" data-soglasje="zavrni">Zavrni</button>
+<button type="button" class="btn btn-line" data-soglasje="izbira">Izberi</button>
+<button type="button" class="btn btn-primary" data-soglasje="sprejmi">Sprejmi vse</button>
+</div>
+</div></div>"""
 
 def body_data():
     o = NAS.get("obrazci") or {}
@@ -300,13 +333,15 @@ def footer():
 <div class="grid">
 <div>{LOGO}<p>Navtična šola za voditelja čolna in VHF GMDSS. Od znanja do občutka za morje.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
 <div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/tecaj-vhf/#simulator">VHF simulator</a><a href="/#termini">Termini in prijava</a>{'<a href="#darilni-bon">Darilni bon</a><a href="#prijava-z-bonom">Prijava z bonom</a>' if BON.get("vklopljen") else ''}</div>
-<div><h4>Informacije</h4>{'<a href="#" data-vabnik>Brezplačni priročnik</a>' if NAS.get("vabnik", {}).get("vklopljen") else ''}<a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a></div>
+<div><h4>Informacije</h4>{'<a href="#" data-vabnik>Brezplačni priročnik</a>' if NAS.get("vabnik", {}).get("vklopljen") else ''}<a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a><a href="#" data-piskotki>Nastavitve piškotkov</a></div>
 </div>
 <p class="legal">Tečaji so priprava na izpit; izpit izvaja Uprava Republike Slovenije za pomorstvo. <a href="{pov['pogoji']}#ponudnik">Podatki o ponudniku</a></p>
 </div></footer>
 {vabnik_html()}
 {bon_modali()}
+{pasica_piskotki()}
 <script src="/assets/obrazci.js" defer></script>
+<script src="/assets/soglasje.js" defer></script>
 <script>window.fientaSettings={{link_selector:'a.fienta-embed',utm_source:'nautium.si'}};</script>
 <script src="https://fienta.com/embed.js" defer></script>
 <script>

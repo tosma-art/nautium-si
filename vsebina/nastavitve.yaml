@@ -78,3 +78,8 @@ profili:
   - "https://www.instagram.com/nautium.si/"
   - "https://www.tiktok.com/@nautium.si"
   - "https://www.facebook.com/nautium"
+
+# Analitika: Google Analytics 4 (lastnost nautium.si, račun matej@nautium.si).
+# Naloži se šele po privolitvi v pasici za piškotke (Consent Mode v2, osnovna izvedba).
+analitika:
+  ga4: "G-55MRE2WNS3"

@@ -3,7 +3,7 @@ seo_naslov: "Politika zasebnosti | Nautium"
 seo_opis: "Katere osebne podatke zbiramo prek strani nautium.si, zakaj, koliko časa jih hranimo, komu jih zaupamo in kakšne pravice imaš."
 nadnaslov: "Pravne informacije"
 naslov: "Politika zasebnosti"
-uvod: "Zbiramo samo podatke, ki jih potrebujemo za tečaj, bon ali odgovor na tvoje vprašanje. Velja od 3. decembra 2026."
+uvod: "Zbiramo samo podatke, ki jih potrebujemo za tečaj, bon ali odgovor na tvoje vprašanje. Velja od 12. decembra 2026."
 ---
 
 ## 1. Upravljavca
@@ -25,9 +25,11 @@ Ko se prijaviš na tečaj z darilnim bonom, si upravljavca izmenjata številko b
 | Naročilo darilnega bona (izdajatelj bona) | ime, e-pošta, telefon, podatki podjetja (neobvezno), naslov za pošiljanje, priložnost, posvetilo | izdaja računa, priprava in pošiljanje bona | pogodba | 10 let za račune (zakonska obveznost), drugo 2 leti po izteku bona |
 | Prijava z darilnim bonom (oba upravljavca) | številka bona, ime, priimek, e-pošta, telefon, izbrani termin | prijava na tečaj in preverjanje bona | pogodba | 2 leti po tečaju |
 | Prijava na tečaj prek Fiente | podatki, ki jih vneseš na Fienti | izvedba tečaja, račun | pogodba, zakonska obveznost | 10 let za račune, drugo 2 leti po tečaju |
-| VHF simulator | ime, e-pošta, osebna povezava, čas uporabe in zagnani scenariji; naslov IP v dnevnikih strežnika | omogočanje in zaščita dostopa, pomoč pri pripravi na izpit in izboljševanje tečaja | pogodba, zakoniti interes | dokler povezava velja in 6 mesecev zatem |
+| Gradivo na app.nautium.si (videi in VHF simulator) | ime, e-pošta, čas uporabe, naprave in zagnani scenariji; naslov IP v dnevnikih strežnika | omogočanje in zaščita dostopa, pomoč pri pripravi na izpit in izboljševanje tečaja | pogodba, zakoniti interes | dokler dostop velja in 6 mesecev zatem |
+| Analitika obiska (samo s privolitvijo) | psevdonimni identifikator brskalnika, obiskane strani, vir obiska, približna lokacija (država, mesto), vrsta naprave, dogodki na strani (npr. klik na prijavo, oddaja obrazca) | merjenje obiska in izboljševanje strani | privolitev | 14 mesecev |
+| Merjenje oglasov (samo s privolitvijo) | identifikator klika na oglas, dogodki prijave | merjenje uspešnosti oglasov Google Ads | privolitev | 90 dni |
 
-Podatkov ne prodajamo in jih ne uporabljamo za avtomatizirano odločanje ali profiliranje.
+Podatkov ne prodajamo in jih ne uporabljamo za avtomatizirano odločanje. Oglaševalske piškotke uporabimo samo za merjenje uspešnosti lastnih oglasov in samo s tvojo privolitvijo.
 
 ## 3. Komu podatke zaupamo
 
@@ -38,20 +40,28 @@ Podatke obdelujejo zunanji izvajalci, s katerimi imamo pogodbo o obdelavi in ki 
 - **Fienta** (prijave in plačila na tečaje; Fienta je za plačila tudi samostojni upravljavec po svojih pravilih),
 - **GitHub Pages** (gostovanje spletne strani; ponudnik iz ZDA, prenos temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
 - **Sender** (pošiljanje priročnika in e-novic; ponudnik iz Litve),
-- ponudnik gostovanja simulatorja,
+- **Google Analytics in Google Ads** (Google Ireland Limited; samo s tvojo privolitvijo; morebiten prenos v ZDA temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
+- ponudnik gostovanja gradiva in simulatorja (Starfiniti d.o.o.),
 - Pošta Slovenije pri pošiljanju bonov ter računovodski servis za račune.
 
 Podatke posredujemo državnim organom, kadar to zahteva zakon.
 
-## 4. Piškotki in shranjevanje v brskalniku
+## 4. Piškotki in analitika
 
-Spletna stran **ne uporablja piškotkov za oglaševanje ali sledenje** in ne vključuje analitike tretjih oseb.
+**Nujni piškotki in oznake** ne potrebujejo privolitve, ker so potrebni za delovanje, ki ga sam zahtevaš:
 
-V tvojem brskalniku shrani le dve tehnični oznaki, da te okno s priročnikom ne moti večkrat: `nautium_vabnik` (do zaprtja zavihka) in `nautium_prijavljen` (dokler je ne izbrišeš). Simulator ob odprtju osebne povezave nastavi nujni piškotek za dostop, ki velja toliko časa kot povezava. Za te oznake privolitev ni potrebna, ker so nujne za delovanje, ki ga sam zahtevaš.
+- `nautium_soglasje`: tvoja izbira glede piškotkov (6 mesecev),
+- `nautium_vabnik` (do zaprtja zavihka) in `nautium_prijavljen` (dokler je ne izbrišeš): da te okno s priročnikom ne moti večkrat,
+- piškotek seje na app.nautium.si, ko odpreš gradivo (dokler velja prijava).
 
-Za prijavo na tečaj stran naloži skript platforme **Fienta**, ki prijavno okno odpre na naši strani. Za podatke, ki jih vneseš v to okno, in za morebitne piškotke Fiente velja politika zasebnosti Fiente.
+**Analitični in oglaševalski piškotki** se naložijo **šele, ko jih sprejmeš** v pasici. Do takrat stran ne naloži nobene kode Googla.
 
-Če bomo kdaj dodali analitiko ali oglaševalske piškotke, te bomo prej prosili za privolitev.
+- **Google Analytics** (`_ga`, `_ga_*`, do 2 leti): merjenje obiska. Kateri deli strani so obiskani, od kod obiskovalci prihajajo in kateri koraki vodijo do prijave.
+- **Google Ads** (`_gcl_*`, do 90 dni): merjenje, ali je obisk z oglasa vodil do prijave na tečaj.
+
+Izbiro lahko kadar koli spremeniš ali prekličeš v nogi strani pod **Nastavitve piškotkov**.
+
+Za prijavo na tečaj stran naloži skript platforme **Fienta**, ki prijavno okno odpre na naši strani. Za podatke, ki jih vneseš v to okno, in za piškotke Fiente velja politika zasebnosti Fiente. Fienta nam lahko v Google Analytics sporoči zaključen nakup.
 
 ## 5. Tvoje pravice
 

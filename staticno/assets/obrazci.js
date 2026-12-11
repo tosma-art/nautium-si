@@ -34,6 +34,7 @@
       btn.disabled = true;
       stanje(form, "", "Pošiljam ...");
       poslji(url, podatki(form)).then(function () {
+        if (window.nautiumDogodek) window.nautiumDogodek("generate_lead", { obrazec: form.dataset.obrazec || form.id || "obrazec" });
         uspeh(form);
       }).catch(function () {
         btn.disabled = false;

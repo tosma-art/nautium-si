@@ -456,3 +456,18 @@ figure{margin:0}
 td.num{color:var(--coral-d)}
 .pricelist b{color:var(--coral-d)}
 .opt em{color:var(--coral-d);font-style:normal;font-weight:700}
+
+/* Pasica za piškotke */
+.piskotki{position:fixed;left:16px;right:16px;bottom:16px;z-index:300;display:flex;justify-content:center;pointer-events:none}
+.piskotki[hidden]{display:none}
+.piskotki-okno{pointer-events:auto;width:100%;max-width:640px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 20px 60px rgba(3,38,61,.25);padding:22px 24px 20px}
+.piskotki-okno h2{font:700 1.15rem/1.2 var(--h);margin:0 0 8px}
+.piskotki-okno p{margin:0 0 14px;font-size:.95rem;line-height:1.55;color:var(--muted)}
+.piskotki-okno a{color:var(--teal-d)}
+.piskotki-izbira{display:grid;gap:8px;margin:0 0 16px;padding:12px 14px;background:var(--horizon-s);border-radius:10px}
+.piskotki-izbira[hidden]{display:none}
+.piskotki-izbira label{display:flex;gap:10px;align-items:center;font-size:.95rem}
+.piskotki-izbira input{width:18px;height:18px;accent-color:var(--teal-d)}
+.piskotki-gumbi{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.piskotki-gumbi .btn{padding:11px 18px;font-size:.95rem}
+@media (max-width:560px){.piskotki{left:8px;right:8px;bottom:8px}.piskotki-gumbi .btn{flex:1 1 auto;justify-content:center}}
