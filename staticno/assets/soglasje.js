@@ -35,6 +35,20 @@
     }
   }
 
+  /* Ob umiku privolitve pobriše Googlove piškotke na tej domeni. */
+  function pobriši(s) {
+    var dom = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function (c) {
+      var ime = c.split("=")[0].trim();
+      var ga = /^_ga/.test(ime), ads = /^_gcl/.test(ime);
+      if ((ga && !s.analitika) || (ads && !s.oglasi)) {
+        ["", "; domain=" + dom, "; domain=." + dom].forEach(function (d) {
+          document.cookie = ime + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+        });
+      }
+    });
+  }
+
   var izbira = pas.querySelector(".piskotki-izbira");
   var bIzberi = pas.querySelector('[data-soglasje="izbira"]');
   function pokaži() {
@@ -56,6 +70,7 @@
     shrani(s);
     uporabi(s);
     zapri();
+    if (!s.analitika || !s.oglasi) pobriši(s);
     if (naloženo && !s.analitika && !s.oglasi) location.reload(); // umik privolitve: ustavi že naloženi GA
   });
 
