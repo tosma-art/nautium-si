@@ -1,7 +1,7 @@
 """Gradi e-poštne predloge Nautium (slog 1, "tiho").
 
 Iz ene lupine (glava, okvir, noga) naredi tri e-pošte:
-  prijava-make.html     e-pošta za prijavo v aplikacijo (Make, scenarij 10319747)
+  prijava-make.html     e-pošta z dostopom do gradiva (Make, scenarij 10319747)
   prirocnik-sender.html e-pošta s priročnikom (Sender, workflow eg579Z)
   clanek-sender.html    predloga za pošiljanje članka (Sender, osnutek kampanje)
 
@@ -101,19 +101,19 @@ def noga_novice(razlog):
 # ---------------------------------------------------------------- 2. e-pošta za prijavo (Make)
 def prijava():
     povezava = "{{1.povezava}}"
-    v = (naslov("Prijava v aplikacijo Nautium")
-         + odstavek("Klikni gumb in prijavljen boš na tej napravi. Povezava velja do "
+    v = (naslov("Dostop do gradiva Nautium")
+         + odstavek("Klikni gumb in na tej napravi se ti odpre gradivo. Povezava velja do "
                     "<b>{{escapeHTML(1.velja_do)}}</b> in deluje samo enkrat.", spodaj=28)
-         + gumb("Prijavi se", povezava)
+         + gumb("Odpri gradivo", povezava)
          + drobno("Gumb ne deluje? Kopiraj to povezavo v brskalnik:")
          + f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 36px 0;"><tr>'
            f'<td style="background:{OZADJE};border-radius:8px;padding:12px 14px;font-family:Menlo,Consolas,monospace;font-size:13px;line-height:20px;color:#2c4a5c;word-break:break-all;">'
            f'<a href="{povezava}" style="color:#2c4a5c;text-decoration:none;">{povezava}</a></td></tr></table>'
          + crta()
-         + drobno("Če prijave nisi zahteval ti, sporočilo prezri. Brez klika se nič ne zgodi. "
-                  "Aplikacijo lahko uporabljaš na največ dveh napravah. Vprašanja? Odgovori na to sporočilo.", spodaj=18)
+         + drobno("Če povezave ne pričakuješ, sporočilo prezri. Brez klika se nič ne zgodi. "
+                  "Gradivo lahko odpreš na največ dveh napravah. Vprašanja? Odgovori na to sporočilo.", spodaj=18)
          + NOGA_OSNOVNA)
-    return lupina("Prijava v aplikacijo Nautium", "Tvoja povezava za prijavo. Velja 24 ur.", v)
+    return lupina("Dostop do gradiva Nautium", "Tvoja povezava do gradiva. Velja 24 ur.", v)
 
 
 # ---------------------------------------------------------------- 3. e-pošta s priročnikom (Sender)
