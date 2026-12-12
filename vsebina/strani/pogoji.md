@@ -57,7 +57,8 @@ Darilni bon naročiš z naročilnico na tej strani. Na voljo so boni za tečaj z
 
 - **Cena.** {{boni_ddv_stavek}}
 - **Plačilo.** Po oddani naročilnici ti na e-pošto pošljemo račun. Plačaš ga z nakazilom na transakcijski račun s sklicem z računa.
-- **Dostava.** Po prejemu plačila bon in darilno kartico natisnemo in ju pošljemo po pošti na naslov iz naročilnice, praviloma v dveh delovnih dneh. Poštnine ne zaračunamo.
+- **Dostava.** Bon in darilno kartico natisnemo in ju pošljemo po pošti na naslov iz naročilnice, praviloma naslednji delovni dan po naročilu, še pred plačilom. Poštnine ne zaračunamo.
+- **Veljavnost ob neplačilu.** Bon je veljaven šele, ko je račun plačan. Neplačanega bona ni mogoče unovčiti.
 - **Številka in veljavnost.** Vsak bon ima svojo številko in datum izdaje. Bon velja {{veljavnost}} za izbrani tečaj, na katerem koli razpisanem terminu.
 - **Unovčenje.** Obdarovanec se prijavi z obrazcem Prijava z bonom in bon prinese s seboj na tečaj.
 - **Odstop.** Od nakupa bona lahko odstopiš v 14 dneh od prejema bona, če bon še ni bil unovčen. Bon nam vrneš po pošti, kupnino ti vrnemo v 14 dneh od prejema odstopa. Stroške vračila bona nosiš sam.

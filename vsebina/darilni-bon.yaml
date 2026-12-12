@@ -41,18 +41,19 @@ koraki:
   - naslov: "Plačaš po računu"
     besedilo: "Plačilo z nakazilom na transakcijski račun, s sklicem z računa."
   - naslov: "Bon pride po pošti"
-    besedilo: "Po prejemu plačila bon in darilno kartico A4 s posvetilom natisnemo in pošljemo v dveh delovnih dneh."
+    besedilo: "Bon in darilno kartico A4 s posvetilom natisnemo in pošljemo naslednji delovni dan po naročilu."
 
 # Pogoji, izpisani na strani z bonom.
 pogoji:
   - "Bon velja {veljavnost} za izbrani tečaj, na katerem koli razpisanem terminu."
   - "Obdarovanec se prijavi na strani [Prijava z bonom](#prijava-z-bonom) s številko bona."
   - "Bon prinese s seboj na tečaj. Brez fizičnega bona udeležba ni mogoča."
+  - "Bon je veljaven, ko je račun plačan."
   - "Bon velja za tečaj. Izpitna taksa Upravi RS za pomorstvo ni vključena in se plača ob prijavi na izpit."
   - "Od nakupa lahko odstopiš v 14 dneh od prejema bona, če še ni unovčen. Potem bona ni mogoče zamenjati za denar. Podrobno v [pogojih poslovanja](/pogoji/#4-darilni-bon)."
 
 # Opozorilo ob praznikih (prazno = ne izpiše se).
-praznicno: "Za darilo pod jelko naroči do 18. decembra, da bon zagotovo prispe pravočasno."
+praznicno: "Za darilo pod jelko naroči do 21. decembra. Bon pošljemo naslednji delovni dan, da prispe do božiča."
 
 # Besedilo na strani Prijava z bonom.
 prijava:
