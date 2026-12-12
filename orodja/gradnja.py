@@ -222,7 +222,8 @@ def analitika_glava():
     return ("<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
             "analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});"
-            f"window.NAUTIUM_GA='{escape(ga)}';</script>")
+            f"window.NAUTIUM_GA='{escape(ga)}';"
+            f"window.NAUTIUM_CLARITY='{escape((NAS.get('analitika') or {}).get('clarity') or '')}';</script>")
 
 
 def pasica_piskotki():
@@ -232,10 +233,10 @@ def pasica_piskotki():
     return f"""<div class="piskotki" id="piskotki" role="dialog" aria-modal="false" aria-labelledby="piskotki-naslov" hidden>
 <div class="piskotki-okno">
 <h2 id="piskotki-naslov">Piškotki</h2>
-<p>Z <b>analitičnimi piškotki</b> merimo obisk strani, z <b>oglaševalskimi</b> pa uspešnost oglasov. Uporabimo jih samo, če se strinjaš. Več v <a href="{zas}#{slug("4. Piškotki in analitika")}">politiki zasebnosti</a>.</p>
+<p>Z <b>analitičnimi piškotki</b> merimo obisk strani in kako se stran uporablja, z <b>oglaševalskimi</b> pa uspešnost oglasov. Uporabimo jih samo, če se strinjaš. Več v <a href="{zas}#{slug("4. Piškotki in analitika")}">politiki zasebnosti</a>.</p>
 <div class="piskotki-izbira" hidden>
 <label><input type="checkbox" checked disabled> <span><b>Nujni</b> za delovanje strani</span></label>
-<label><input type="checkbox" name="analitika"> <span><b>Analitika</b> (Google Analytics)</span></label>
+<label><input type="checkbox" name="analitika"> <span><b>Analitika</b> (Google Analytics, Microsoft Clarity)</span></label>
 <label><input type="checkbox" name="oglasi"> <span><b>Oglaševanje</b> (Google Ads)</span></label>
 </div>
 <div class="piskotki-gumbi">

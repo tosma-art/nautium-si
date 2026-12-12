@@ -1,8 +1,8 @@
 /* Nautium: soglasje za piškotke (Consent Mode v2, osnovna izvedba).
-   Privzeto je vse zavrnjeno (nastavi <head>). Google Analytics se naloži šele po privolitvi.
+   Privzeto je vse zavrnjeno (nastavi <head>). Google Analytics in Microsoft Clarity se naložita šele po privolitvi.
    Izbira se shrani v localStorage "nautium_soglasje" za 6 mesecev. */
 (function () {
-  var GA = window.NAUTIUM_GA, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
+  var GA = window.NAUTIUM_GA, CL = window.NAUTIUM_CLARITY, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
   var pas = document.getElementById("piskotki");
   if (!GA || !pas) return;
 
@@ -17,7 +17,7 @@
     try { localStorage.setItem(KLJUC, JSON.stringify(s)); } catch (e) {}
   }
 
-  var naloženo = false;
+  var naloženo = false, clarityNaložen = false;
   function uporabi(s) {
     var da = function (v) { return v ? "granted" : "denied"; };
     gtag("consent", "update", {
@@ -33,14 +33,28 @@
       gtag("js", new Date());
       gtag("config", GA);
     }
+    /* Microsoft Clarity: samo s privolitvijo za analitiko. Clarity v EGP zahteva signal privolitve (consentv2). */
+    if (CL && s.analitika) {
+      if (!clarityNaložen) {
+        clarityNaložen = true;
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", CL);
+      }
+      window.clarity("consentv2", { ad_Storage: da(s.oglasi), analytics_Storage: "granted" });
+    } else if (clarityNaložen) {
+      window.clarity("consent", false); // umik: Clarity pobriše svoje piškotke in neha snemati
+    }
   }
 
-  /* Ob umiku privolitve pobriše Googlove piškotke na tej domeni. */
+  /* Ob umiku privolitve pobriše piškotke Googla in Clarityja na tej domeni. */
   function pobriši(s) {
     var dom = location.hostname.replace(/^www\./, "");
     document.cookie.split(";").forEach(function (c) {
       var ime = c.split("=")[0].trim();
-      var ga = /^_ga/.test(ime), ads = /^_gcl/.test(ime);
+      var ga = /^_(ga|clck|clsk)/.test(ime), ads = /^_gcl/.test(ime);
       if ((ga && !s.analitika) || (ads && !s.oglasi)) {
         ["", "; domain=" + dom, "; domain=." + dom].forEach(function (d) {
           document.cookie = ime + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
@@ -71,7 +85,8 @@
     uporabi(s);
     zapri();
     if (!s.analitika || !s.oglasi) pobriši(s);
-    if (naloženo && !s.analitika && !s.oglasi) location.reload(); // umik privolitve: ustavi že naloženi GA
+    // umik privolitve: ponovno naloži stran, da se ustavita že naložena GA in Clarity
+    if ((naloženo && !s.analitika && !s.oglasi) || (clarityNaložen && !s.analitika)) location.reload();
   });
 
   document.addEventListener("click", function (e) {

@@ -83,3 +83,5 @@ profili:
 # Naloži se šele po privolitvi v pasici za piškotke (Consent Mode v2, osnovna izvedba).
 analitika:
   ga4: "G-55MRE2WNS3"
+  # Microsoft Clarity (toplotne karte, posnetki obiskov); naloži se samo s privolitvijo za analitiko.
+  clarity: "zrvptj3w8r"

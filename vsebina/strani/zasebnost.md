@@ -27,6 +27,7 @@ Ko se prijaviš na tečaj z darilnim bonom, si upravljavca izmenjata številko b
 | Prijava na tečaj prek Fiente | podatki, ki jih vneseš na Fienti | izvedba tečaja, račun | pogodba, zakonska obveznost | 10 let za račune, drugo 2 leti po tečaju |
 | Gradivo na app.nautium.si (videi in VHF simulator) | ime, e-pošta, čas uporabe, naprave in zagnani scenariji; naslov IP v dnevnikih strežnika | omogočanje in zaščita dostopa, pomoč pri pripravi na izpit in izboljševanje tečaja | pogodba, zakoniti interes | dokler dostop velja in 6 mesecev zatem |
 | Analitika obiska (samo s privolitvijo) | psevdonimni identifikator brskalnika, obiskane strani, vir obiska, približna lokacija (država, mesto), vrsta naprave, dogodki na strani (npr. klik na prijavo, oddaja obrazca) | merjenje obiska in izboljševanje strani | privolitev | 14 mesecev |
+| Toplotne karte in posnetki obiskov (samo s privolitvijo) | psevdonimni identifikator brskalnika, premiki miške, kliki, drsenje in vrsta naprave; vnosi v obrazce so zakriti | odkrivanje delov strani, ki so nejasni ali ne delujejo | privolitev | posnetki do 30 dni, zbirni podatki do 13 mesecev |
 | Merjenje oglasov (samo s privolitvijo) | identifikator klika na oglas, dogodki prijave | merjenje uspešnosti oglasov Google Ads | privolitev | 90 dni |
 
 Podatkov ne prodajamo in jih ne uporabljamo za avtomatizirano odločanje. Oglaševalske piškotke uporabimo samo za merjenje uspešnosti lastnih oglasov in samo s tvojo privolitvijo.
@@ -41,6 +42,7 @@ Podatke obdelujejo zunanji izvajalci, s katerimi imamo pogodbo o obdelavi in ki 
 - **GitHub Pages** (gostovanje spletne strani; ponudnik iz ZDA, prenos temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
 - **Sender** (pošiljanje priročnika in e-novic; ponudnik iz Litve),
 - **Google Analytics in Google Ads** (Google Ireland Limited; samo s tvojo privolitvijo; morebiten prenos v ZDA temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
+- **Microsoft Clarity** (Microsoft Corporation; samo s tvojo privolitvijo; prenos v ZDA temelji na okviru EU-ZDA za zasebnost podatkov in standardnih pogodbenih določilih),
 - ponudnik gostovanja gradiva in simulatorja (Starfiniti d.o.o.),
 - Pošta Slovenije pri pošiljanju bonov ter računovodski servis za račune.
 
@@ -54,9 +56,10 @@ Podatke posredujemo državnim organom, kadar to zahteva zakon.
 - `nautium_vabnik` (do zaprtja zavihka) in `nautium_prijavljen` (dokler je ne izbrišeš): da te okno s priročnikom ne moti večkrat,
 - piškotek seje na app.nautium.si, ko odpreš gradivo (dokler velja prijava).
 
-**Analitični in oglaševalski piškotki** se naložijo **šele, ko jih sprejmeš** v pasici. Do takrat stran ne naloži nobene kode Googla.
+**Analitični in oglaševalski piškotki** se naložijo **šele, ko jih sprejmeš** v pasici. Do takrat stran ne naloži nobene kode Googla ali Microsofta.
 
 - **Google Analytics** (`_ga`, `_ga_*`, do 2 leti): merjenje obiska. Kateri deli strani so obiskani, od kod obiskovalci prihajajo in kateri koraki vodijo do prijave.
+- **Microsoft Clarity** (`_clck`, do 1 leta, in `_clsk`, 1 dan, ter piškotki na domeni clarity.ms): toplotne karte klikov in drsenja ter posnetki obiskov, iz katerih vidimo, kje je stran nejasna. Vnosi v obrazce so na posnetkih zakriti.
 - **Google Ads** (`_gcl_*`, do 90 dni): merjenje, ali je obisk z oglasa vodil do prijave na tečaj.
 
 Izbiro lahko kadar koli spremeniš ali prekličeš v nogi strani pod **Nastavitve piškotkov**.
