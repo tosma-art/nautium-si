@@ -97,10 +97,20 @@
   var s = beri();
   if (s) uporabi(s); else pokaži();
 
-  /* Dogodki za merjenje (pošljejo se samo, če je GA naložen). */
+  /* Dogodki za merjenje (pošljejo se samo v orodja, ki so naložena po privolitvi).
+     V Clarity gredo s slovenskimi imeni, da jih je lažje brati v filtrih in lijakih. */
+  var CL_IME = { begin_checkout: "klik_prijava", generate_lead: "obrazec_oddan" };
+  function dogodek(ime, param) {
+    param = param || {};
+    if (naloženo) gtag("event", ime, param);
+    if (clarityNaložen) {
+      window.clarity("event", CL_IME[ime] || ime);
+      if (param.obrazec) window.clarity("set", "obrazec", String(param.obrazec));
+    }
+  }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a.fienta-embed");
-    if (a && naloženo) gtag("event", "begin_checkout", { link_url: a.href });
+    if (a) dogodek("begin_checkout", { link_url: a.href });
   });
-  window.nautiumDogodek = function (ime, param) { if (naloženo) gtag("event", ime, param || {}); };
+  window.nautiumDogodek = dogodek;
 })();
