@@ -1,13 +1,13 @@
 ---
 naslov: "Ali za najem plovila na Hrvaškem potrebuješ VHF potrdilo?"
 povzetek: "Da. Slovensko potrdilo za voditelja čolna na Hrvaškem velja le skupaj s potrdilom VHF, VHF postajo pa ima skoraj vsako najemno plovilo."
-datum: 2026-12-09
+datum: 2026-12-13
 avtor: "Ekipa Nautium"
 kategorija: "Plovba"
 seo_naslov: "VHF potrdilo za najem plovila na Hrvaškem"
 slika: /slike/vhf-simulator.png
 slika_opis: "Spletni VHF simulator Nautium z zaslonom radijske postaje"
-osnutek: true
+osnutek: false
 ---
 
 **Kratek odgovor: da.** Če boš na Hrvaškem sam vodil najeto jadrnico ali motorni čoln, potrebuješ poleg potrdila za voditelja čolna tudi potrdilo za upravljanje pomorske radijske postaje VHF. Brez njega ti agencija plovila praviloma ne preda, razen če najameš skiperja.

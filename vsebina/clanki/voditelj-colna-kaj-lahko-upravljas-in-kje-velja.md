@@ -1,13 +1,13 @@
 ---
 naslov: "Potrdilo za voditelja čolna: kaj lahko upravljaš in ali velja na Hrvaškem"
 povzetek: "V Sloveniji z njim upravljaš čoln, krajši od 24 metrov. Na Hrvaškem ga priznajo za plovila do 18 metrov, a le skupaj s potrdilom za VHF postajo."
-datum: 2026-12-09
+datum: 2026-12-13
 avtor: "Ekipa Nautium"
 kategorija: "Izpit"
 seo_naslov: "Potrdilo za voditelja čolna: kje velja in za kaj"
 slika: /slike/lesene-jadrnice-pristanisce-otok-vis.jpg
 slika_opis: "Lesene jadrnice, privezane v pristanišču na otoku Vis na Hrvaškem"
-osnutek: true
+osnutek: false
 ---
 
 Potrdilo o usposobljenosti za voditelja čolna je osnovni dokument za vsakogar, ki želi sam voditi jadrnico ali motorni čoln po morju. Kaj točno ti dovoljuje, pa je odvisno od tega, kje pluješ.

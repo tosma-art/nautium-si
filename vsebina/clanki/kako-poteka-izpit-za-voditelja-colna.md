@@ -1,13 +1,13 @@
 ---
 naslov: "Kako poteka izpit za voditelja čolna in kje se najpogosteje zatakne"
 povzetek: "Izpit traja od pol ure do ene ure. Teoretični del je ustni, praktični obsega karto in vozle, vožnje ni. Kje kandidati padejo in kako se pripraviš."
-datum: 2026-12-02
+datum: 2026-12-13
 avtor: "Luka Zorman"
 kategorija: "Izpit"
 seo_naslov: "Izpit za voditelja čolna: potek in pogoste napake"
 slika: /slike/navticna-karta-jadranskega-morja.jpg
 slika_opis: "Roka kaže na navtično karto hrvaških otokov v Jadranskem morju"
-osnutek: true
+osnutek: false
 ---
 
 Marsikdo si izpit za voditelja čolna predstavlja enako kot izpit za avto: pisni test in morda vožnjo s čolnom. Žal ni tako. Izpit pri Upravi RS za pomorstvo traja **približno 30 do 60 minut**, teoretični del je **ustni**, praktični del pa ne poteka na vodi.
@@ -20,7 +20,7 @@ Ker je izpit ustni, ne gre za to, da obkrožiš pravilen odgovor. Komisijo mora�
 
 ## Kaj sprašujejo
 
-Izpit pokriva pet predmetov:
+Izpit pokriva šest predmetov:
 
 - pravila o izogibanju trčenju na morju,
 
