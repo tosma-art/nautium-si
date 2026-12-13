@@ -223,7 +223,8 @@ def analitika_glava():
             "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',"
             "analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});"
             f"window.NAUTIUM_GA='{escape(ga)}';"
-            f"window.NAUTIUM_CLARITY='{escape((NAS.get('analitika') or {}).get('clarity') or '')}';</script>")
+            f"window.NAUTIUM_CLARITY='{escape((NAS.get('analitika') or {}).get('clarity') or '')}';"
+            f"window.NAUTIUM_META='{escape(str((NAS.get('analitika') or {}).get('meta_pixel') or ''))}';</script>")
 
 
 def pasica_piskotki():
@@ -237,7 +238,7 @@ def pasica_piskotki():
 <div class="piskotki-izbira" hidden>
 <label><input type="checkbox" checked disabled> <span><b>Nujni</b> za delovanje strani</span></label>
 <label><input type="checkbox" name="analitika"> <span><b>Analitika</b> (Google Analytics, Microsoft Clarity)</span></label>
-<label><input type="checkbox" name="oglasi"> <span><b>Oglaševanje</b> (Google Ads)</span></label>
+<label><input type="checkbox" name="oglasi"> <span><b>Oglaševanje</b> (Google Ads, Meta)</span></label>
 </div>
 <div class="piskotki-gumbi">
 <button type="button" class="btn btn-line" data-soglasje="zavrni">Zavrni</button>

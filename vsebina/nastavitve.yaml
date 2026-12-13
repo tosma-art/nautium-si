@@ -85,3 +85,5 @@ analitika:
   ga4: "G-55MRE2WNS3"
   # Microsoft Clarity (toplotne karte, posnetki obiskov); naloži se samo s privolitvijo za analitiko.
   clarity: "zrvptj3w8r"
+  # Meta pixel (nabor podatkov nautium.si v portfelju Nautium); naloži se samo s privolitvijo za oglaševanje.
+  meta_pixel: "1673902030871895"

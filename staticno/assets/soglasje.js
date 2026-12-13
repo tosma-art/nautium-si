@@ -2,7 +2,7 @@
    Privzeto je vse zavrnjeno (nastavi <head>). Google Analytics in Microsoft Clarity se naložita šele po privolitvi.
    Izbira se shrani v localStorage "nautium_soglasje" za 6 mesecev. */
 (function () {
-  var GA = window.NAUTIUM_GA, CL = window.NAUTIUM_CLARITY, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
+  var GA = window.NAUTIUM_GA, CL = window.NAUTIUM_CLARITY, MP = window.NAUTIUM_META, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
   var pas = document.getElementById("piskotki");
   if (!GA || !pas) return;
 
@@ -17,7 +17,7 @@
     try { localStorage.setItem(KLJUC, JSON.stringify(s)); } catch (e) {}
   }
 
-  var naloženo = false, clarityNaložen = false;
+  var naloženo = false, clarityNaložen = false, metaNaložen = false;
   function uporabi(s) {
     var da = function (v) { return v ? "granted" : "denied"; };
     gtag("consent", "update", {
@@ -47,14 +47,25 @@
     } else if (clarityNaložen) {
       window.clarity("consent", false); // umik: Clarity pobriše svoje piškotke in neha snemati
     }
+    /* Meta pixel: samo s privolitvijo za oglaševanje. Brez privolitve se koda Mete sploh ne naloži. */
+    if (MP && s.oglasi && !metaNaložen) {
+      metaNaložen = true;
+      (function (f, b, e, v, n, t, s2) {
+        if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+        if (!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = "2.0"; n.queue = [];
+        t = b.createElement(e); t.async = true; t.src = v; s2 = b.getElementsByTagName(e)[0]; s2.parentNode.insertBefore(t, s2);
+      })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      window.fbq("init", MP);
+      window.fbq("track", "PageView");
+    }
   }
 
-  /* Ob umiku privolitve pobriše piškotke Googla in Clarityja na tej domeni. */
+  /* Ob umiku privolitve pobriše piškotke Googla, Clarityja in Mete na tej domeni. */
   function pobriši(s) {
     var dom = location.hostname.replace(/^www\./, "");
     document.cookie.split(";").forEach(function (c) {
       var ime = c.split("=")[0].trim();
-      var ga = /^_(ga|clck|clsk)/.test(ime), ads = /^_gcl/.test(ime);
+      var ga = /^_(ga|clck|clsk)/.test(ime), ads = /^_(gcl|fbp|fbc)/.test(ime);
       if ((ga && !s.analitika) || (ads && !s.oglasi)) {
         ["", "; domain=" + dom, "; domain=." + dom].forEach(function (d) {
           document.cookie = ime + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
@@ -86,7 +97,7 @@
     zapri();
     if (!s.analitika || !s.oglasi) pobriši(s);
     // umik privolitve: ponovno naloži stran, da se ustavita že naložena GA in Clarity
-    if ((naloženo && !s.analitika && !s.oglasi) || (clarityNaložen && !s.analitika)) location.reload();
+    if ((naloženo && !s.analitika && !s.oglasi) || (clarityNaložen && !s.analitika) || (metaNaložen && !s.oglasi)) location.reload();
   });
 
   document.addEventListener("click", function (e) {
@@ -106,6 +117,11 @@
     if (clarityNaložen) {
       window.clarity("event", CL_IME[ime] || ime);
       if (param.obrazec) window.clarity("set", "obrazec", String(param.obrazec));
+    }
+    /* Meta: naročilo bona in druge oddane obrazce kot Lead, klik na prijavo kot InitiateCheckout. */
+    if (metaNaložen) {
+      if (ime === "begin_checkout") window.fbq("track", "InitiateCheckout");
+      else if (ime === "generate_lead") window.fbq("track", "Lead", { content_name: String(param.obrazec || "obrazec") });
     }
   }
   document.addEventListener("click", function (e) {
