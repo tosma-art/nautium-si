@@ -3,7 +3,7 @@ seo_naslov: "Politika zasebnosti | Nautium"
 seo_opis: "Katere osebne podatke zbiramo prek strani nautium.si, zakaj, koliko časa jih hranimo, komu jih zaupamo in kakšne pravice imaš."
 nadnaslov: "Pravne informacije"
 naslov: "Politika zasebnosti"
-uvod: "Zbiramo samo podatke, ki jih potrebujemo za tečaj, bon ali odgovor na tvoje vprašanje. Velja od 12. decembra 2026."
+uvod: "Zbiramo samo podatke, ki jih potrebujemo za tečaj, bon ali odgovor na tvoje vprašanje. Velja od 13. decembra 2026."
 ---
 
 ## 1. Upravljavca
