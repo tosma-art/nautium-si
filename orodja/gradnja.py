@@ -337,7 +337,7 @@ def footer():
 </div></section>
 <footer class="site-foot"><div class="wrap">
 <div class="grid">
-<div>{LOGO}<p>Navtična šola za voditelja čolna in VHF GMDSS. Od znanja do občutka za morje.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+<div>{LOGO}<p>Navtična šola za voditelja čolna in VHF GMDSS. Od znanja do občutka za morje.</p><p><a href="mailto:{EMAIL}">{EMAIL}</a></p><p class="profili">{profili_html()}</p></div>
 <div><h4>Tečaji</h4><a href="/tecaj-voditelj-colna/">Voditelj čolna</a><a href="/tecaj-vhf/">VHF radijska postaja</a><a href="/tecaj-vhf/#simulator">VHF simulator</a><a href="/#termini">Termini in prijava</a>{'<a href="#darilni-bon">Darilni bon</a><a href="#prijava-z-bonom">Prijava z bonom</a>' if BON.get("vklopljen") else ''}</div>
 <div><h4>Informacije</h4>{'<a href="#" data-vabnik>Brezplačni priročnik</a>' if NAS.get("vabnik", {}).get("vklopljen") else ''}<a href="/izpit-za-voditelja-colna/">Vodnik po izpitu</a><a href="/clanki/">Članki</a><a href="/pogosta-vprasanja/">Pogosta vprašanja</a><a href="/o-nas/">O nas</a><a href="/kontakt/">Kontakt</a><a href="{pov['zasebnost']}">Zasebnost</a><a href="{pov['pogoji']}">Pogoji poslovanja</a><a href="#" data-piskotki>Nastavitve piškotkov</a></div>
 </div>
@@ -356,6 +356,16 @@ document.querySelector('.menu-btn').addEventListener('click',function(){{var n=d
 </body>
 </html>
 """
+
+
+def profili_html():
+    imena = {"instagram.com": "Instagram", "youtube.com": "YouTube", "facebook.com": "Facebook", "tiktok.com": "TikTok"}
+    out = []
+    for u in NAS.get("profili") or []:
+        ime = next((v for k, v in imena.items() if k in u), None)
+        if ime:
+            out.append(f'<a href="{u}" rel="me noopener" target="_blank">{ime}</a>')
+    return "".join(out)
 
 
 def page_hero(crumbs, eyebrow, h1, lead, cta=None, photo=None):

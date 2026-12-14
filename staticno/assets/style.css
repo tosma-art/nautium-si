@@ -150,6 +150,7 @@ td.num{font-family:var(--h);font-weight:700;white-space:nowrap}
 .site-foot h4{font:500 .78rem/1 var(--h);letter-spacing:.14em;text-transform:uppercase;color:#c9d7de;margin:0 0 14px}
 .site-foot a{color:#8fa5b0;text-decoration:none;display:block;padding:3px 0}
 .site-foot a:hover{color:#fff}
+.site-foot .profili a{display:inline-block;margin-right:16px}
 .site-foot .logo{margin-bottom:14px}
 .legal{border-top:1px solid rgba(255,255,255,.08);margin-top:40px;padding-top:22px;font-size:.82rem}
 
