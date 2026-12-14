@@ -1,6 +1,6 @@
 ---
 naslov: "Kako poteka izpit za voditelja čolna in kje se najpogosteje zatakne"
-povzetek: "Izpit traja od pol ure do ene ure. Teoretični del je ustni, praktični obsega karto in vozle, vožnje ni. Kje kandidati padejo in kako se pripraviš."
+povzetek: "Izpit za voditelja čolna traja od 30 do 60 minut in vključuje ustni teoretični del ter praktične naloge iz navigacije in vezanja vozlov. Preveri, kaj lahko pričakuješ na izpitu in kako se nanj učinkovito pripraviš."
 datum: 2026-12-13
 avtor: "Luka Zorman"
 kategorija: "Izpit"
