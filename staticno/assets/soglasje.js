@@ -2,7 +2,7 @@
    Privzeto je vse zavrnjeno (nastavi <head>). Google Analytics in Microsoft Clarity se naložita šele po privolitvi.
    Izbira se shrani v localStorage "nautium_soglasje" za 6 mesecev. */
 (function () {
-  var GA = window.NAUTIUM_GA, CL = window.NAUTIUM_CLARITY, MP = window.NAUTIUM_META, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
+  var GA = window.NAUTIUM_GA, CL = window.NAUTIUM_CLARITY, MP = window.NAUTIUM_META, AW = window.NAUTIUM_ADS, KLJUC = "nautium_soglasje", ROK = 182 * 864e5;
   var pas = document.getElementById("piskotki");
   if (!GA || !pas) return;
 
@@ -17,7 +17,7 @@
     try { localStorage.setItem(KLJUC, JSON.stringify(s)); } catch (e) {}
   }
 
-  var naloženo = false, clarityNaložen = false, metaNaložen = false;
+  var naloženo = false, clarityNaložen = false, metaNaložen = false, adsNaložen = false;
   function uporabi(s) {
     var da = function (v) { return v ? "granted" : "denied"; };
     gtag("consent", "update", {
@@ -32,6 +32,11 @@
       document.head.appendChild(sc);
       gtag("js", new Date());
       gtag("config", GA);
+    }
+    /* Google Ads: samo s privolitvijo za oglaševanje (isti gtag.js kot GA). */
+    if (AW && s.oglasi && !adsNaložen) {
+      adsNaložen = true;
+      gtag("config", AW, { allow_ad_personalization_signals: false }); // samo merjenje, brez ponovnega oglaševanja (politika zasebnosti)
     }
     /* Microsoft Clarity: samo s privolitvijo za analitiko. Clarity v EGP zahteva signal privolitve (consentv2). */
     if (CL && s.analitika) {
@@ -97,7 +102,7 @@
     zapri();
     if (!s.analitika || !s.oglasi) pobriši(s);
     // umik privolitve: ponovno naloži stran, da se ustavita že naložena GA in Clarity
-    if ((naloženo && !s.analitika && !s.oglasi) || (clarityNaložen && !s.analitika) || (metaNaložen && !s.oglasi)) location.reload();
+    if ((naloženo && !s.analitika && !s.oglasi) || (clarityNaložen && !s.analitika) || (metaNaložen && !s.oglasi) || (adsNaložen && !s.oglasi)) location.reload();
   });
 
   document.addEventListener("click", function (e) {

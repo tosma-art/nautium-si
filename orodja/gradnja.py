@@ -224,7 +224,8 @@ def analitika_glava():
             "analytics_storage:'denied',functionality_storage:'granted',security_storage:'granted'});"
             f"window.NAUTIUM_GA='{escape(ga)}';"
             f"window.NAUTIUM_CLARITY='{escape((NAS.get('analitika') or {}).get('clarity') or '')}';"
-            f"window.NAUTIUM_META='{escape(str((NAS.get('analitika') or {}).get('meta_pixel') or ''))}';</script>")
+            f"window.NAUTIUM_META='{escape(str((NAS.get('analitika') or {}).get('meta_pixel') or ''))}';"
+            f"window.NAUTIUM_ADS='{escape(str((NAS.get('analitika') or {}).get('google_ads') or ''))}';</script>")
 
 
 def pasica_piskotki():
