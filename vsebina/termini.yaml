@@ -23,3 +23,23 @@ termini:
     ura: "17.00 do 21.00"
     lokacija: "Študentski kampus, Pivovarniška ulica 6, Ljubljana"
     povezava: "https://fienta.com/sl/navticni-tecaj-nautium-januar-2"
+  - tecaj: voditelj_colna
+    datum: "9. in 10. februar 2027"
+    ura: "17.00 do 21.00"
+    lokacija: "Študentski kampus, Pivovarniška ulica 6, Ljubljana"
+    povezava: "https://fienta.com/sl/navticni-tecaj-nautium-februar-1"
+  - tecaj: vhf
+    datum: "11. februar 2027"
+    ura: "17.00 do 21.00"
+    lokacija: "Študentski kampus, Pivovarniška ulica 6, Ljubljana"
+    povezava: "https://fienta.com/sl/navticni-tecaj-nautium-februar-1"
+  - tecaj: voditelj_colna
+    datum: "2. in 3. marec 2027"
+    ura: "17.00 do 21.00"
+    lokacija: "Študentski kampus, Pivovarniška ulica 6, Ljubljana"
+    povezava: "https://fienta.com/sl/navticni-tecaj-nautium-marec-1"
+  - tecaj: vhf
+    datum: "4. marec 2027"
+    ura: "17.00 do 21.00"
+    lokacija: "Študentski kampus, Pivovarniška ulica 6, Ljubljana"
+    povezava: "https://fienta.com/sl/navticni-tecaj-nautium-marec-1"
