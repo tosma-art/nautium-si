@@ -5,8 +5,8 @@ datum: 2026-12-19
 avtor: "Ekipa Nautium"
 kategorija: "Izpit"
 seo_naslov: "Izpit za čoln brez tečaja: pogoji in priprava"
-slika: /slike/pripomocki-za-karto.jpg
-slika_opis: "Priročnik za navigacijo, pomorska karta, šestilo, trikotnika in dve vrvi za vozle na mizi v učilnici"
+slika: /slike/lesen-coln-na-pomorski-karti.jpg
+slika_opis: "Lesen model čolna z vesli na pomorski karti"
 osnutek: true
 ---
 
