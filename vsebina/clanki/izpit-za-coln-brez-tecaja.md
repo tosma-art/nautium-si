@@ -7,7 +7,7 @@ kategorija: "Izpit"
 seo_naslov: "Izpit za čoln brez tečaja: pogoji in priprava"
 slika: /slike/lesen-coln-na-pomorski-karti.jpg
 slika_opis: "Lesen model čolna z vesli na pomorski karti"
-osnutek: true
+osnutek: false
 ---
 
 Da, izpit za čoln brez tečaja lahko opravljaš popolnoma zakonito. [Pravilnik o upravljanju s čolni](https://pisrs.si/api/datoteke/integracije/351620619) v 4. členu izrecno določa, da tečaj za voditelja čolna ni obvezen. Na izpit se lahko pripraviš sam in se nanj neposredno prijaviš pri Upravi RS za pomorstvo.
