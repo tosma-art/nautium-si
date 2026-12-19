@@ -202,7 +202,10 @@ def head(p):
 <meta property="og:image" content="{p.get('og', BASE + '/assets/og.png')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1c26">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={VERZIJA["style.css"]}">
 <script type="application/ld+json">{ld}</script>
