@@ -10,13 +10,13 @@ slika_opis: "Priročnik za navigacijo, pomorska karta, šestilo, trikotnika in d
 osnutek: true
 ---
 
-Da, izpit za čoln brez tečaja lahko opravljaš popolnoma zakonito. Pravilnik o upravljanju s čolni v 4. členu izrecno določa, da tečaj za voditelja čolna ni obvezen. Na izpit se lahko pripraviš sam in se nanj neposredno prijaviš pri Upravi RS za pomorstvo.
+Da, izpit za čoln brez tečaja lahko opravljaš popolnoma zakonito. [Pravilnik o upravljanju s čolni](https://pisrs.si/api/datoteke/integracije/351620619) v 4. členu izrecno določa, da tečaj za voditelja čolna ni obvezen. Na izpit se lahko pripraviš sam in se nanj neposredno prijaviš pri Upravi RS za pomorstvo.
 
 ## Kaj pravijo predpisi in kaj potrebuješ za prijavo?
 
 Državni izpit za voditelja čolna organizira in izvaja Uprava RS za pomorstvo. Za pristop k izpitu moraš biti star najmanj 16 let. Ob tem velja starostna omejitev pri sami plovbi: do 18. leta lahko upravljaš čoln dolžine do 12 metrov, za gliser ali čoln nad 12 metrov pa moraš dopolniti 18 let.
 
-Prijavo na izpit oddaš pisno, in sicer po pošti ali osebno na Upravi RS za pomorstvo. Prijava po elektronski pošti ni mogoča. K izpolnjeni vlogi moraš priložiti naslednje priloge:
+Prijavo na izpit oddaš pisno, in sicer po pošti ali osebno na Upravi RS za pomorstvo. Prijava po elektronski pošti ni mogoča. Obrazec vloge in podatke za plačilo najdeš na [strani vloge na eUpravi](https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=293). K izpolnjeni vlogi moraš priložiti naslednje priloge:
 
 - dokazilo o poravnani upravni taksi in pristojbini (v letu 2026 znašajo uradni stroški izpita za voditelja čolna po morju 54,50 €),
 - potrdilo o zdravstveni sposobnosti (velja pisna izjava o izdanem vozniškem dovoljenju ali zdravniško potrdilo za vozniško dovoljenje),
@@ -41,7 +41,7 @@ Izpitni program za plovbo po morju obsega pet predmetov:
 
 Pri praktičnem delu komisija preveri tvoje znanje na treh konkretnih področjih. Pokazati moraš, kako se izogneš trčenju med različnimi vrstami plovil (jadrnice, motorna plovila in plovila s posebno namembnostjo), kako delaš na pomorski karti (določanje položaja, kurza in razdalje) ter kako vežeš osnovne mornarske vozle. Če želiš natančnejši vpogled v potek, preberi članek o tem, [kako poteka izpit za voditelja čolna](/clanki/kako-poteka-izpit-za-voditelja-colna/).
 
-Če izpita ne opraviš pri enem predmetu, lahko opravljaš popravni izpit v roku od 14 dni do dveh mesecev. Pristojbina za popravni izpit znaša 12,00 €.
+Če izpita ne opraviš pri enem predmetu, lahko po 10. členu pravilnika opravljaš popravni izpit v roku od 14 dni do dveh mesecev. Pristojbina za popravni izpit znaša 12,00 €.
 
 ## Kdaj je izpit za čoln brez tečaja realna izbira?
 
@@ -62,7 +62,7 @@ Tečaj ne opravi izpita namesto tebe in ti ne prinese potrdila, saj izpit vedno 
 
 Voden tečaj je smiselna izbira, če na morju še nimaš izkušenj in se s pojmi, kot so kurz, azimut, kardinalne oznake in pravila izogibanja trčenju, srečuješ prvič. Na tečaju snov pokažemo in razložimo na praktičnih primerih, delo s karto in vozle pa preizkusiš v živo. Nato doma vadiš s priročnikom in pripomočki, ki so vključeni v ceno.
 
-Tečaj skrajša čas priprave, ker dobiš učno snov in pripomočke na enem mestu, brez samostojnega iskanja literature. Pri Nautiumu tečaj poteka v živo v Ljubljani, dva večera po štiri ure (od 17.00 do 21.00). Cena znaša 100 €, za študente 75 €. Pri tem velja garancija: če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar po [pogojih garancije](/pogoji/#9-garancija-za-izpit).
+Tečaj skrajša čas priprave, ker dobiš učno snov in pripomočke na enem mestu, brez samostojnega iskanja literature. Pri Nautiumu tečaj poteka v živo v Ljubljani, v dveh delih. Cena znaša 100 €, za študente 75 €. Pri tem velja garancija: če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar po [pogojih garancije](/pogoji/#9-garancija-za-izpit).
 
 ## Na kratko
 

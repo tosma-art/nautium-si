@@ -1,6 +1,6 @@
 ---
 naslov: "Kako poteka izpit za voditelja čolna in kje se najpogosteje zatakne"
-povzetek: "Izpit za voditelja čolna traja od 30 do 60 minut in vključuje ustni teoretični del ter praktične naloge iz navigacije in vezanja vozlov. Preveri, kaj lahko pričakuješ na izpitu in kako se nanj učinkovito pripraviš."
+povzetek: "Izpit za voditelja čolna traja največ 30 minut in vključuje ustni teoretični del ter praktične naloge iz navigacije in vezanja vozlov. Preveri, kaj lahko pričakuješ na izpitu in kako se nanj učinkovito pripraviš."
 datum: 2026-12-13
 avtor: "Luka Zorman"
 kategorija: "Izpit"
@@ -10,7 +10,7 @@ slika_opis: "Roka kaže na navtično karto hrvaških otokov v Jadranskem morju"
 osnutek: false
 ---
 
-Marsikdo si izpit za voditelja čolna predstavlja enako kot izpit za avto: pisni test in morda vožnjo s čolnom. Žal ni tako. Izpit pri Upravi RS za pomorstvo traja **približno 30 do 60 minut**, teoretični del je **ustni**, praktični del pa ne poteka na vodi.
+Marsikdo si izpit za voditelja čolna predstavlja enako kot izpit za avto: pisni test in morda vožnjo s čolnom. Žal ni tako. Izpit pri Upravi RS za pomorstvo po pravilniku traja **največ 30 minut**, z vsem čakanjem na vrsto pa računaj na več časa. Teoretični del je **ustni**, praktični del pa ne poteka na vodi.
 
 ## Kdo sprašuje in kako dolgo
 
@@ -20,7 +20,7 @@ Ker je izpit ustni, ne gre za to, da obkrožiš pravilen odgovor. Komisijo mora�
 
 ## Kaj sprašujejo
 
-Izpit pokriva šest predmetov:
+Izpit po morju pokriva pet predmetov:
 
 - pravila o izogibanju trčenju na morju,
 
@@ -30,9 +30,9 @@ Izpit pokriva šest predmetov:
 
 - osnove motoroznanstva,
 
-- meteorologijo in oceanografijo,
+- mornarska dela in veščine, kamor spada tudi meteorologija.
 
-- mornarska dela in veščine.
+Šole meteorologijo pogosto predavajo kot ločeno poglavje, po pravilniku pa je del mornarskih del in veščin.
 
 Nabori vprašanj, ki krožijo med kandidati, so gradiva šol. Ker je izpit ustni in komisija vprašanja postavlja sama, se jih ne splača učiti na pamet, vendar ne bo škodilo, če si jih pogledaš kot primere vprašanj. Bolje je seveda snov dejansko razumeti, saj ti na morju „piflanje“ ne bo rešilo situacij, v katerih se znajdeš.
 
