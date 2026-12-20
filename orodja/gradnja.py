@@ -53,6 +53,7 @@ VERZIJA = {n: _hashlib.sha256((KOREN / "staticno" / "assets" / n).read_bytes()).
            for n in ("style.css", "obrazci.js", "soglasje.js")}
 
 DOM = yml("domaca-stran.yaml")
+OC = yml("ocene.yaml") if (VS / "ocene.yaml").exists() else {}
 TERMINI = (yml("termini.yaml") or {}).get("termini") or []
 FAQ = (yml("pogosta-vprasanja.yaml") or {}).get("vprasanja") or []
 BON = yml("darilni-bon.yaml") or {}
@@ -455,6 +456,36 @@ def garancija_pas():
 <div><span class="eyebrow">{escape(g["nadnaslov"])}</span><h2>{escape(g["naslov"])}</h2>
 <p class="lead">{mdi(g["besedilo"])}</p>
 <div class="btns"><a class="btn btn-primary" href="#termini">Izberi termin</a><a class="btn btn-ghost" href="{g["povezava"]}">Pogoji garancije</a></div></div>
+</div></section>"""
+
+
+ZVEZDA = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8z"/></svg>'
+
+
+def zvezdice(n):
+    return f'<span class="zvezdice" role="img" aria-label="{n} od 5">' + "".join(
+        f'<span class="{"" if i < n else "prazna"}">{ZVEZDA}</span>' for i in range(5)) + "</span>"
+
+
+def ocene_povzetek(temno=False):
+    if not OC:
+        return ""
+    return (f'<a class="ocene-povzetek{" temno" if temno else ""}" href="{escape(OC["povezava"])}" target="_blank" rel="noopener">'
+            f'{zvezdice(5)}<b>{escape(str(OC["povprecje"]))}</b><span>{OC["stevilo"]} ocen na Googlu</span></a>')
+
+
+def ocene_sekcija(alt=False):
+    if not OC or not OC.get("ocene"):
+        return ""
+    kartice = "".join(
+        f'<figure class="ocena card">{zvezdice(int(o.get("ocena", 5)))}'
+        f'<blockquote>{mdi(o["besedilo"])}</blockquote>'
+        f'<figcaption><b>{escape(o["ime"])}</b><span>{escape(str(o.get("datum", "")))}, Google</span></figcaption></figure>'
+        for o in OC["ocene"])
+    return f"""<section class="{'alt ' if alt else ''}ocene-sec" id="ocene"><div class="wrap">
+<div class="sec-head row-head"><div><span class="eyebrow">Ocene udeležencev</span><h2>Kaj pravijo udeleženci</h2></div>{ocene_povzetek()}</div>
+<div class="grid g3">{kartice}</div>
+<p style="margin-top:22px"><a href="{escape(OC["povezava"])}" target="_blank" rel="noopener">Preberi vse ocene na Googlu</a></p>
 </div></section>"""
 
 
@@ -889,9 +920,9 @@ add("index.html", dict(
 ))
 
 # Strani iz vsebina/strani
-def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
+def stran(file, kind=None, faq_key=None, aside=None, form=False, extra="", ocene=False, izhod=None):
     meta, body = frontmatter(VS / "strani" / file)
-    path = "/" + Path(file).stem + "/"
+    path = "/" + (izhod or Path(file).stem) + "/"
     crumbs = [(meta["naslov"] if not kind else TECAJI[kind][0], path)]
     cta = ("Termini in prijava", "#termini") if kind else None
     faq = faq_za(faq_key) if faq_key else []
@@ -910,6 +941,7 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
 <p class="src">Z {ime_drugi} skupaj {oba['redna']} € oziroma {oba['studentska']} € za študente.</p>
 {termini_html(kind)}
 {garancija_opomba()}
+{ocene_povzetek() if ocene else ""}
 </aside>"""
     if form:
         layout = f'<section><div class="wrap two"><div><div class="prose">{mdh(body)}</div>{kontakt_obrazec()}</div>{aside}</div></section>'
@@ -918,15 +950,18 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra=""):
     else:
         layout = f'<section><div class="wrap prose">{mdh(body)}</div></section>'
     faq_sec = f'<section class="alt"><div class="wrap"><div class="sec-head"><h2>Pogosta vprašanja</h2></div>{faq_html(faq)}</div></section>' if faq else ""
-    add(Path(file).stem + "/index.html", dict(
+    add((izhod or Path(file).stem) + "/index.html", dict(
         path=path, crumbs=crumbs, title=meta["seo_naslov"], desc=meta["seo_opis"], schema=schema,
-        og=og_slika(meta.get("slika")),
+        og=og_slika(meta.get("slika")), noindex=bool(izhod),
         body=page_hero(crumbs, meta["nadnaslov"], meta["naslov"], meta["uvod"], cta,
-                       (meta.get("slika"), meta.get("slika_opis", ""))) + layout + extra + faq_sec,
+                       (meta.get("slika"), meta.get("slika_opis", ""))) + layout
+             + (ocene_sekcija(alt=False) if ocene else "") + extra + faq_sec,
     ))
 
 
 stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna")
+# Testna stran z ocenami (noindex, ni v zemljevidu strani)
+stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna", ocene=True, izhod="test/tecaj-voditelj-colna")
 stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark sim-sec" id="simulator"><div class="el-mreza" aria-hidden="true"></div><div class="wrap">
 <div class="sec-head"><span class="eyebrow">{escape(SIM.get("nadnaslov", ""))}, vključen v tečaj</span><h2>{escape(SIM.get("naslov", ""))}</h2>
 <p class="lead">{mdi(SIM.get("uvod", ""))}</p></div>
@@ -1044,26 +1079,32 @@ nf = dict(path="/404", title="Stran ne obstaja | Nautium", desc="Stran ne obstaj
 (OUT / "robots.txt").write_text(f"""User-agent: *
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 User-agent: Claude-User
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /prirocnik/
+Disallow: /test/
 
 Sitemap: {BASE}/sitemap.xml
 """, encoding="utf-8")

@@ -1,0 +1,17 @@
+# Ocene z Google profila Nautium. Povprečje in število prepiši z Googla ob vsaki posodobitvi.
+povprecje: "4,9"
+stevilo: 9
+povezava: "https://maps.google.com/?cid=15058350944636881775"
+ocene:
+  - ime: "Patrik G."
+    ocena: 5
+    datum: "december 2026"
+    besedilo: "Luka si je vzel čas za vsako vprašanje in po potrebi snov razložil še enkrat. Njegov potrpežljiv pristop mi je zelo olajšal razumevanje."
+  - ime: "Patricija C."
+    ocena: 5
+    datum: "december 2026"
+    besedilo: "Zelo dobra izkušnja s tečajem. Prijeten predavatelj, ki ni odnehal, dokler nismo vsi znali zavezati pašnjaka."
+  - ime: "Maja P."
+    ocena: 5
+    datum: "december 2026"
+    besedilo: "Priročnik je jasno strukturiran in napisan v razumljivem strokovnem jeziku. Pri pripravi na izpit sem se v večini opiral predvsem nanj."

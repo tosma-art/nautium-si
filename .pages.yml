@@ -156,6 +156,24 @@ content:
       - { name: seo_opis, label: Opis za Google, type: text }
       - { name: body, label: Besedilo, type: rich-text }
 
+  - name: ocene
+    label: Ocene z Googla
+    type: file
+    path: vsebina/ocene.yaml
+    fields:
+      - { name: povprecje, label: "Povprečna ocena na Googlu (npr. 4,9)", type: string }
+      - { name: stevilo, label: Število ocen na Googlu, type: number }
+      - { name: povezava, label: Povezava na ocene na Googlu, type: string }
+      - name: ocene
+        label: "Izbrane ocene (3 so prikazane v vrsti)"
+        type: object
+        list: true
+        fields:
+          - { name: ime, label: "Ime in začetnica priimka (npr. Maja P.)", type: string }
+          - { name: ocena, label: "Število zvezdic (1 do 5)", type: number }
+          - { name: datum, label: "Mesec (npr. december 2026)", type: string }
+          - { name: besedilo, label: "Besedilo ocene (dobesedno z Googla)", type: text }
+
   - name: domaca
     label: Domača stran
     type: file
