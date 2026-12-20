@@ -486,3 +486,6 @@ td.num{color:var(--coral-d)}
 .ocena figcaption{display:flex;flex-direction:column;font-size:.9rem;border-top:1px solid var(--line);padding-top:12px}
 .ocena figcaption span{color:var(--muted);font-size:.85rem}
 .ocene-sec .row-head{align-items:flex-end}
+.ocene-povzetek.temno{color:#fff;margin:6px 0 4px}
+.ocene-povzetek.temno span:last-child{color:#cfe0e6}
+.hero .ocene-povzetek.temno{font-size:1rem}

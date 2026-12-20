@@ -843,6 +843,7 @@ add("index.html", dict(
 <p class="tag">{escape(H["slogan"])}</p>
 <p class="lead">{mdi(H["uvod"])}</p>
 {garancija_opomba()}
+{ocene_povzetek(temno=True)}
 <div class="btns"><a class="btn btn-primary" href="#termini">Preveri termine in se prijavi</a><a class="btn btn-ghost" href="/izpit-za-voditelja-colna/">Kako do izpita</a></div>
 <div class="facts" style="--n:{len(NAS['statistike'])}">{stats}</div>
 </div></section>
@@ -853,6 +854,8 @@ add("index.html", dict(
 <div class="grid g2">{course_card("voditelj_colna")}{course_card("vhf")}</div>
 <p class="src" style="margin-top:18px">{skupaj}</p>
 </div></section>
+
+{ocene_sekcija(alt=False)}
 
 <section class="alt deco-route" id="termini"><img class="el-pot" src="/elementi/pot.svg" alt="" aria-hidden="true"><img class="el-flag" src="/elementi/zastavica.svg" alt="" aria-hidden="true"><div class="wrap">
 <div class="sec-head"><span class="eyebrow">Termini</span><h2>Razpisani termini</h2></div>
@@ -959,10 +962,8 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra="", ocene
     ))
 
 
-stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna")
-# Testna stran z ocenami (noindex, ni v zemljevidu strani)
-stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna", ocene=True, izhod="test/tecaj-voditelj-colna")
-stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", extra=f"""<section class="dark sim-sec" id="simulator"><div class="el-mreza" aria-hidden="true"></div><div class="wrap">
+stran("tecaj-voditelj-colna.md", kind="voditelj_colna", faq_key="voditelj_colna", ocene=True)
+stran("tecaj-vhf.md", kind="vhf", faq_key="vhf", ocene=True, extra=f"""<section class="dark sim-sec" id="simulator"><div class="el-mreza" aria-hidden="true"></div><div class="wrap">
 <div class="sec-head"><span class="eyebrow">{escape(SIM.get("nadnaslov", ""))}, vključen v tečaj</span><h2>{escape(SIM.get("naslov", ""))}</h2>
 <p class="lead">{mdi(SIM.get("uvod", ""))}</p></div>
 {sim_slika()}
