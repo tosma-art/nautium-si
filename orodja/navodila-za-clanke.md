@@ -44,18 +44,31 @@ Dolžina: 700 do 1.200 besed. Raje krajše in točno kot dolgo in napihnjeno.
 - Fraz **»tečaj za voditelja čolna«** in **»tečaj VHF«** ne uporabi kot glavne teme članka. To sta temi prodajnih strani; nanju samo poveži.
 - Članek ne sme odgovarjati na isto vprašanje kot že objavljen članek (seznam spodaj). Če se tema prekriva, pojdi v globino ali na objavljeni članek poveži.
 
-## Dejstva (najpomembnejše pravilo)
+## Dejstva in viri (najpomembnejše pravilo)
 
-- Vsako dejstvo o predpisih, pogojih, starosti, dokumentih, cenah in poteku izpita preveri na **uradnem viru**:
+**Piši samo to, kar lahko podpreš z virom.** Ne izmišljuj, ne sklepaj po lastni presoji in ne dopolnjuj vrzeli z domnevami. Če česa ne najdeš, tega ne napiši in to zapiši v opombo zame.
+
+Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
+
+**1. Uradni viri: za predpise, pogoje, starost, dokumente, cene, roke in potek izpita.** Samo ti so dovolj za trditev, kako nekaj *je*.
   - Pravilnik o upravljanju s čolni (PISRS): https://pisrs.si/api/datoteke/integracije/351620619
   - Izpit za voditelja čolna (eUprava): https://e-uprava.gov.si/podrocja/promet/pomorski-promet/izpit-za-voditelja-colna.html
   - Vloga za izpit, priloge, stroški in kraj izpita (eUprava): https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=293
   - SPOT: https://spot.gov.si/sl/dejavnosti-in-poklici/dovoljenja/izpit-za-voditelja-colna
   - Uprava RS za pomorstvo (gov.si); za Hrvaško Ministrstvo za morje, promet in infrastrukturo RH.
-- Ko v besedilu omeniš pravilnik, člen ali obrazec, **dodaj povezavo neposredno v besedilo**, ne samo med vire.
-- Vsak uporabljeni vir navedi v razdelku **Viri** s točno povezavo.
-- **Ne izmišljuj** statistik, deležev uspešnosti, izjav, zgodb ali vedenja kandidatov. Tudi stavki, kot je »veliko kandidatov se odloči …«, so trditve brez vira, zato jih ne piši. Če podatka ne najdeš na uradnem viru, ga izpusti in to zapiši v opombo zame.
-- Podatkov konkurenčnih šol ne uporabljaj kot vir in konkurence ne omenjaj.
+
+**2. Izkušnje posameznikov: za to, kako je bilo v praksi** (na primer kaj je komisija spraševala, kje se kandidati zataknejo, koliko časa so se učili). Vir so javni forumi in razprave (na primer forum.over.net, Reddit, navtični forumi).
+  - Takšno izkušnjo vedno predstavi kot izkušnjo, ne kot pravilo: »kandidati na forumih poročajo, da …«, nikoli »komisija vedno vpraša …«.
+  - Uporabi jo le, če jo omenja več ljudi, ne en sam zapis.
+  - Navedi jo v razdelku Viri s povezavo na razpravo.
+  - Če se izkušnja razlikuje od uradnega vira, velja uradni vir; razliko lahko omeniš.
+
+**Povezave v besedilu:** ko se v besedilu nanašaš na pravilnik, člen, obrazec, uradno stran ali razpravo, **dodaj povezavo neposredno v besedilo**, ne samo med vire. Vsak uporabljeni vir navedi še v razdelku **Viri**.
+
+**Prepovedano:**
+- izmišljene statistike, deleži uspešnosti, izjave in zgodbe;
+- posplošitve o kandidatih brez vira, na primer »veliko kandidatov se odloči …«, »večina ljudi …«;
+- **kakršna koli omemba konkurence**: drugih šol, tečajev, njihovih cen, ur ali načina izvedbe, tudi brez imena (na primer »za razliko od spletnih tečajev drugih šol«). Gradiv drugih šol ne uporabljaj kot vir.
 
 ### Že preverjena dejstva (izpit za voditelja čolna, december 2026)
 
