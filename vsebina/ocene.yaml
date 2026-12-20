@@ -6,12 +6,15 @@ ocene:
   - ime: "Patrik G."
     ocena: 5
     datum: "december 2026"
+    tecaj: "voditelj_colna"
     besedilo: "Luka si je vzel čas za vsako vprašanje in po potrebi snov razložil še enkrat. Njegov potrpežljiv pristop mi je zelo olajšal razumevanje."
   - ime: "Patricija C."
     ocena: 5
     datum: "december 2026"
+    tecaj: "voditelj_colna"
     besedilo: "Zelo dobra izkušnja s tečajem. Prijeten predavatelj, ki ni odnehal, dokler nismo vsi znali zavezati pašnjaka."
   - ime: "Maja P."
     ocena: 5
     datum: "december 2026"
+    tecaj: "voditelj_colna"
     besedilo: "Priročnik je jasno strukturiran in napisan v razumljivem strokovnem jeziku. Pri pripravi na izpit sem se v večini opiral predvsem nanj."

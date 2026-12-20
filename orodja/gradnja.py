@@ -474,14 +474,26 @@ def ocene_povzetek(temno=False):
             f'{zvezdice(5)}<b>{escape(str(OC["povprecje"]))}</b><span>{OC["stevilo"]} ocen na Googlu</span></a>')
 
 
-def ocene_sekcija(alt=False):
+TECAJ_IME = {"voditelj_colna": "Voditelj čolna", "vhf": "VHF"}
+
+
+def ocene_sekcija(alt=False, tecaj=None):
+    """Prikaže 3 ocene. Na strani tečaja imajo prednost ocene tega tečaja, preostala mesta zapolnijo druge."""
     if not OC or not OC.get("ocene"):
         return ""
+    vse = [o for o in OC["ocene"] if o.get("prikazi", True) is not False]
+    if tecaj:
+        vse = sorted(vse, key=lambda o: o.get("tecaj") != tecaj)  # stabilno: znotraj skupin ostane vrstni red iz CMS
+    izbor = vse[:3]
+
+    def podpis(o):
+        t = TECAJ_IME.get(o.get("tecaj"))
+        return f'Tečaj {t}, {escape(str(o.get("datum", "")))}' if t else escape(str(o.get("datum", "")))
     kartice = "".join(
         f'<figure class="ocena card">{zvezdice(int(o.get("ocena", 5)))}'
         f'<blockquote>{mdi(o["besedilo"])}</blockquote>'
-        f'<figcaption><b>{escape(o["ime"])}</b><span>{escape(str(o.get("datum", "")))}, Google</span></figcaption></figure>'
-        for o in OC["ocene"])
+        f'<figcaption><b>{escape(o["ime"])}</b><span>{podpis(o)}, Google</span></figcaption></figure>'
+        for o in izbor)
     return f"""<section class="{'alt ' if alt else ''}ocene-sec" id="ocene"><div class="wrap">
 <div class="sec-head row-head"><div><span class="eyebrow">Ocene udeležencev</span><h2>Kaj pravijo udeleženci</h2></div>{ocene_povzetek()}</div>
 <div class="grid g3">{kartice}</div>
@@ -958,7 +970,7 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra="", ocene
         og=og_slika(meta.get("slika")), noindex=bool(izhod),
         body=page_hero(crumbs, meta["nadnaslov"], meta["naslov"], meta["uvod"], cta,
                        (meta.get("slika"), meta.get("slika_opis", ""))) + layout
-             + (ocene_sekcija(alt=False) if ocene else "") + extra + faq_sec,
+             + (ocene_sekcija(alt=False, tecaj=kind) if ocene else "") + extra + faq_sec,
     ))
 
 
