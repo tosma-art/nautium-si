@@ -1,50 +1,58 @@
-# Besedila domače strani.
-
-seo_naslov: "Tečaj za voditelja čolna in VHF v Ljubljani | Nautium"
-seo_opis: "Tečaj za voditelja čolna in VHF GMDSS v živo v Ljubljani, od osnov do izpita. Več kot 1.000 pripravljenih kandidatov in 100+ izvedenih tečajev."
-
+seo_naslov: Tečaj za voditelja čolna in VHF v Ljubljani | Nautium
+seo_opis: >-
+  Tečaj za voditelja čolna in VHF GMDSS v živo v Ljubljani, od osnov do izpita.
+  Več kot 1.000 pripravljenih kandidatov in 100+ izvedenih tečajev.
 naslovni_del:
-  nadnaslov: "Navtična šola Nautium"
-  naslov: "Tečaj za voditelja čolna in VHF"
-  slogan: "Od znanja do občutka za morje."
-  uvod: "V živo, z inštruktorjem, te pripravimo na izpit pri Upravi RS za pomorstvo. Začnemo pri osnovah, zato predznanja ne potrebuješ."
-
+  nadnaslov: Navtična šola Nautium
+  naslov: Tečaj za voditelja čolna in VHF radijsko postajo
+  slogan: Od znanja do občutka za morje.
+  uvod: >-
+    V živo, z inštruktorjem, te pripravimo na izpit pri Upravi RS za pomorstvo.
+    Začnemo pri osnovah, zato predznanja ne potrebuješ.
 tecaji:
-  naslov: "Dva tečaja. Izbereš enega ali oba."
-  uvod: "Tečaja sta ločena. Kdor bo na čolnu uporabljal pomorsko radijsko postajo, potrebuje tudi potrdilo VHF GMDSS."
+  naslov: Dva tečaja. Izbereš enega ali oba.
+  uvod: >-
+    Tečaja sta ločena. Kdor bo na čolnu uporabljal pomorsko radijsko postajo,
+    potrebuje tudi potrdilo VHF GMDSS.
   voditelj_colna:
     ikona: sailboat-waves
-    opis: "Priprava na izpit za voditelja čolna po morju pri Upravi RS za pomorstvo."
+    opis: Priprava na izpit za voditelja čolna po morju pri Upravi RS za pomorstvo.
     alineje:
-      - "Navigacija in delo s pomorsko karto"
-      - "Pomorski predpisi in pravila o izogibanju trčenju"
-      - "Motoroznanstvo, pomorska dela, meteorologija"
-      - "Gradivo in pripomočki, ki ostanejo tvoji"
+      - Navigacija in delo s pomorsko karto
+      - Pomorski predpisi in pravila o izogibanju trčenju
+      - Motoroznanstvo, pomorska dela, meteorologija
+      - Gradivo in pripomočki, ki ostanejo tvoji
   vhf:
     ikona: lifebuoy
-    opis: "Priprava na VHF GMDSS izpit, ki ga potrebuješ za uporabo pomorske radijske postaje."
+    opis: >-
+      Priprava na VHF GMDSS izpit, ki ga potrebuješ za uporabo pomorske radijske
+      postaje.
     alineje:
-      - "Radijska komunikacija in sistem GMDSS"
-      - "Pravila VHF, običajni in nujni postopki"
-      - "Vaje na našem VHF simulatorju"
-      - "Priročnik za pripravo na izpit"
-
+      - Radijska komunikacija in sistem GMDSS
+      - Pravila VHF, običajni in nujni postopki
+      - Vaje na našem VHF simulatorju
+      - Priročnik za pripravo na izpit
 program:
-  naslov: "Kaj se naučiš"
+  naslov: Kaj se naučiš
   sklopi:
-    - naslov: "Voditelj čolna, 1. del"
+    - naslov: Voditelj čolna, 1. del
       ikona: compass-rose
-      opis: "Navigacija, motoroznanstvo in pomorska dela."
-    - naslov: "Voditelj čolna, 2. del"
+      opis: Navigacija, motoroznanstvo in pomorska dela.
+    - naslov: Voditelj čolna, 2. del
       ikona: lighthouse
-      opis: "Pravna razdelitev morja, meteorologija in pravila o izogibanju trčenju na morju."
-    - naslov: "VHF GMDSS"
+      opis: >-
+        Pravna razdelitev morja, meteorologija in pravila o izogibanju trčenju
+        na morju.
+    - naslov: VHF GMDSS
       ikona: lifebuoy
-      opis: "Radijska komunikacija, GMDSS, osnove radiotelefonije in vaje na simulatorju."
-
+      opis: >-
+        Radijska komunikacija, GMDSS, osnove radiotelefonije in vaje na
+        simulatorju.
 kaj_dobis:
-  naslov: "Gradivo in pripomočki ostanejo tvoji."
-  uvod: "Ne le predavanja. Domov odneseš vse, kar potrebuješ za učenje do izpita in pozneje na barki."
+  naslov: Gradivo in pripomočki ostanejo tvoji.
+  uvod: >-
+    Ne le predavanja. Domov odneseš vse, kar potrebuješ za učenje do izpita in
+    pozneje na barki.
   alineje:
     - ikona: marine-compass
       besedilo: "**Gradivo za izpit** za voditelja čolna in priročnik za VHF GMDSS."
@@ -57,29 +65,35 @@ kaj_dobis:
     - ikona: binoculars
       besedilo: "**Odgovore na vprašanja** med tečajem in po njem."
     - ikona: lifebuoy
-      besedilo: "**Garancijo:** če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar. [Pogoji garancije](/pogoji/#9-garancija-za-izpit)"
-
+      besedilo: >-
+        **Garancijo:** če izpita ne opraviš, greš na tečaj še enkrat brezplačno
+        ali ti vrnemo denar. [Pogoji garancije](/pogoji/#9-garancija-za-izpit)
 instruktor:
-  ime: "Luka Zorman"
-  # Opis fotografije v razdelku z inštruktorjem (fotografija je pod slike: instruktor).
-  # Ko naložiš portret, sem napiši na primer: "Luka Zorman, inštruktor Nautium"
-  slika_opis: "Vezanje pašnjaka na palubi jadrnice"
-  opis: "Strasten navtik, ki varnega upravljanja čolna uči vse ravni, od začetnikov do izkušenih. Jadranje in motorni čolni sta njegovo glavno področje."
-  opis_2: "Na tečaju razlaga na primerih iz prakse, zato snov ne ostane samo na papirju. Na vprašanja odgovarja tudi po tečaju, po e-pošti ali telefonu."
-  podpora_naslov: "Podpora tudi po tečaju"
+  ime: Luka Zorman
+  slika_opis: Vezanje pašnjaka na palubi jadrnice
+  opis: >-
+    Strasten navtik, ki varnega upravljanja čolna uči vse ravni, od začetnikov
+    do izkušenih. Jadranje in motorni čolni sta njegovo glavno področje.
+  opis_2: >-
+    Na tečaju razlaga na primerih iz prakse, zato snov ne ostane samo na
+    papirju. Na vprašanja odgovarja tudi po tečaju, po e-pošti ali telefonu.
+  podpora_naslov: Podpora tudi po tečaju
   podpora:
     - ikona: klepet
-      naslov: "WhatsApp skupina"
-      besedilo: "Ob prijavi na tečaj te dodamo v našo WhatsApp skupino. Ko se ti pri učenju kaj zatakne, vprašaš tam in dobiš odgovor."
+      naslov: WhatsApp skupina
+      besedilo: >-
+        Ob prijavi na tečaj te dodamo v našo WhatsApp skupino. Ko se ti pri
+        učenju kaj zatakne, vprašaš tam in dobiš odgovor.
     - ikona: posta
-      naslov: "E-pošta"
-      besedilo: "Za vse ostalo nam piši na {{email}} ali prek [kontaktnega obrazca](/kontakt/)."
-
+      naslov: E-pošta
+      besedilo: >-
+        Za vse ostalo nam piši na {{email}} ali prek [kontaktnega
+        obrazca](/kontakt/).
 zakljucek:
-  naslov: "Izberi termin in se prijavi."
-  besedilo: "Tečaj v živo z inštruktorjem, vse od osnov naprej. Na izpit greš pripravljen."
-
-# Fotografije na domači strani (naložene v vsebina/slike)
+  naslov: Izberi termin in se prijavi.
+  besedilo: >-
+    Tečaj v živo z inštruktorjem, vse od osnov naprej. Na izpit greš
+    pripravljen.
 slike:
   naslovna: /slike/hero-krmilo.jpg
   voditelj_colna: /slike/motorni-coln.jpg
@@ -88,12 +102,3 @@ slike:
   gradivo: /slike/pripomocki-za-karto.jpg
   instruktor: /slike/pasnjak-na-palubi.jpg
   zakljucek: /slike/jadrnica-zrak.jpg
-
-# Garancija: izpiše se na domači strani (pas pod termini in vrstica v naslovnem delu)
-# ter na straneh tečajev ob terminih. Podrobni pogoji so v vsebina/strani/pogoji.md, poglavje 9.
-garancija:
-  nadnaslov: "Garancija"
-  naslov: "Če izpita ne opraviš, greš na tečaj še enkrat. Brezplačno."
-  besedilo: "Ali pa ti vrnemo denar, izbereš sam. Pogoj je, da si bil na vseh srečanjih tečaja in da greš na izpit v 60 dneh po tečaju."
-  kratko: "Garancija: če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar."
-  povezava: "/pogoji/#9-garancija-za-izpit"
