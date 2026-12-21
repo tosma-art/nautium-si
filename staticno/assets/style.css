@@ -14,7 +14,7 @@
   --teal:#12a6bf; --teal-d:#0e7f93; --teal-s:#e2f1f4;
   --lagoon:#8ac7b8; --horizon:#adccd4; --sand:#d1bda3; --horizon-s:#eef5f7;
   --navy:#03263d; --navy-2:#0a3350;
-  --coral:#f57d69; --coral-d:#c94c2a;
+  --coral:#f57d69; --coral-d:var(--coral); /* Signal Coral iz CGP; edina koralna barva */
   --ink:#03263d; --muted:#4a6272; --line:#d6e5ea; --bg:var(--horizon-s); --white:#fff;
   --r:14px; --max:1120px;
   --h:"Space Grotesk",system-ui,sans-serif; --b:"Inter",system-ui,sans-serif;
@@ -57,12 +57,13 @@ p{margin:0 0 1em}
 /* Gumbi */
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 1rem/1 var(--b);padding:15px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:var(--coral-d);color:#fff}
-.btn-primary:hover{background:#b5432a;color:#fff}
+.btn-primary{background:var(--coral);color:var(--navy)}
+.btn-primary:hover{background:var(--coral);color:var(--navy);box-shadow:0 6px 18px rgba(245,125,105,.35)}
 .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
 .btn-ghost:hover{border-color:#fff;color:#fff}
 .btn-line{border-color:var(--teal);color:var(--teal-d)}
-.nav .btn{padding:10px 16px;font-size:.9rem;color:#fff}
+.nav .btn{padding:10px 16px;font-size:.9rem}
+.nav .btn-primary{color:var(--navy)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 /* Temne sekcije s plastnicami */
@@ -396,7 +397,7 @@ figure{margin:0}
 .feature p{margin:0;font-size:.95rem;color:var(--muted)}
 .dark .feature p{color:#a9bcc6}
 .ftag{position:absolute;right:20px;top:22px;font:700 .68rem/1 var(--h);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--teal-s);color:var(--teal-d)}
-.ftag.soon{background:rgba(245,125,105,.15);color:#c4513d}
+.ftag.soon{background:rgba(245,125,105,.15);color:var(--navy)}
 .dark .ftag{background:rgba(18,166,191,.18);color:#7fd6e6}
 .dark .ftag.soon{background:rgba(245,125,105,.18);color:var(--coral)}
 @media(max-width:760px){.sim-sec .el-mreza{display:none}.voucher{transform:none}}
@@ -475,7 +476,7 @@ td.num{color:var(--coral-d)}
 
 /* Ocene z Googla */
 .zvezdice{display:inline-flex;gap:2px;vertical-align:middle}
-.zvezdice svg{width:18px;height:18px;fill:#f4b400;display:block}
+.zvezdice svg{width:18px;height:18px;fill:var(--coral);display:block}
 .zvezdice .prazna svg{fill:var(--line)}
 .ocene-povzetek{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;text-decoration:none;color:var(--ink);font-size:.95rem}
 .ocene-povzetek b{font:600 1.05rem/1 var(--h)}
