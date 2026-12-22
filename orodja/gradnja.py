@@ -799,6 +799,7 @@ for f in sorted((VS / "clanki").glob("*.md")):
         "kat_slug": slug(meta.get("kategorija", "clanek")), "slika": meta.get("slika"),
         "slika_opis": meta.get("slika_opis", ""), "osnutek": bool(meta.get("osnutek")),
         "seo_naslov": meta.get("seo_naslov"), "html": html,
+        "na_kratko": [str(x) for x in (meta.get("na_kratko") or [])],
         "toc": [(t["id"], t["name"]) for t in toc], "minute": max(1, math.ceil(words / 200)),
     })
 CLANKI.sort(key=lambda a: a["datum"], reverse=True)
@@ -1034,19 +1035,23 @@ add("clanki/index.html", dict(
 ))
 
 # Posamezni članki
-for a in CLANKI:
+def clanek_stran(a, izhod=None):
     sorodni = [b for b in CLANKI if b is not a and b["kat_slug"] == a["kat_slug"]]
     sorodni += [b for b in CLANKI if b is not a and b not in sorodni]
     toc = "".join(f'<a href="#{i}">{escape(n)}</a>' for i, n in a["toc"])
     toc_box = f'<nav class="toc" aria-label="V članku"><span class="eyebrow">V članku</span>{toc}</nav>' if toc else ""
     osn = '<p class="note">To je osnutek. Na objavljeni strani ga ni, dokler v članku ne izklopiš možnosti osnutek.</p>' if a["osnutek"] else ""
     cover = f'<figure class="cover">{img(a["slika"], a["slika_opis"], "(max-width:1120px) 100vw, 1072px", eager=True)}</figure>' if a["slika"] else ""
+    kratko = ""
+    if a["na_kratko"]:
+        li = "".join(f"<li>{mdi(t)}</li>" for t in a["na_kratko"])
+        kratko = f'<div class="na-kratko"><span class="eyebrow">Na kratko</span><ul>{li}</ul></div>'
     rel = f"""<section class="alt"><div class="wrap"><div class="sec-head"><h2>Sorodni članki</h2></div>
 <div class="grid g3">{''.join(article_card(b) for b in sorodni[:3])}</div></div></section>""" if sorodni else ""
-    add(f"clanki/{a['slug']}/index.html", dict(
-        path=a["url"], crumbs=[("Članki", "/clanki/"), (a["naslov"], a["url"])],
+    add(izhod or f"clanki/{a['slug']}/index.html", dict(
+        path=("/" + izhod.removesuffix("index.html")) if izhod else a["url"], crumbs=[("Članki", "/clanki/"), (a["naslov"], a["url"])],
         title=(a["seo_naslov"] or a["naslov"]) + " | Nautium", desc=a["povzetek"], og_type="article",
-        og=og_slika(a["slika"]), noindex=a["osnutek"],
+        og=og_slika(a["slika"]), noindex=a["osnutek"] or bool(izhod),
         schema=[{"@type": "BlogPosting", "headline": a["naslov"], "description": a["povzetek"],
                  "datePublished": a["datum"], "dateModified": a["datum"], "inLanguage": "sl",
                  "author": {"@type": "Person", "name": a["avtor"], "jobTitle": "Inštruktor", "url": f"{BASE}/o-nas/", "worksFor": {"@id": f"{BASE}/#org"}}, "publisher": {"@id": f"{BASE}/#org"},
@@ -1061,13 +1066,29 @@ for a in CLANKI:
 </div></section>
 <div class="wrap">{cover}</div>
 <section class="article"><div class="wrap article-grid">
-<article class="prose">{osn}{a['html']}</article>
+<article class="prose">{osn}{kratko}{a['html']}</article>
 <aside class="article-side">{toc_box}
 <div class="card side-cta"><span class="eyebrow">Tečaj v živo</span><h3>Pripravi se na izpit z nami</h3>
 <p>Tečaj za voditelja čolna in VHF, od osnov do izpita.</p><a class="btn btn-primary" href="/#termini">Termini in prijava</a></div>
 </aside></div></section>
 {rel}""",
     ))
+
+
+for a in CLANKI:
+    clanek_stran(a)
+
+# Testna stran: okvir »Na kratko« (noindex, ni v zemljevidu strani)
+_t = next((c for c in CLANKI if c["slug"] == "izpit-za-coln-brez-tecaja"), None)
+if _t:
+    clanek_stran(dict(_t,
+        html=_t["html"].replace('id="na-kratko">Na kratko<', 'id="zakljucek">Zaključek<'),
+        toc=[("zakljucek", "Zaključek") if i == "na-kratko" else (i, n) for i, n in _t["toc"]],
+        na_kratko=[
+        "Tečaj po pravilniku **ni obvezen**, na izpit se lahko prijaviš sam.",
+        "Izpit traja **največ 30 minut** in obsega pet predmetov.",
+        "Vlogo oddaš **po pošti ali osebno**, taksa je **54,50 €**.",
+    ]), izhod="test/clanki/izpit-za-coln-brez-tecaja/index.html")
 
 # --------------------------------------------------------------- 6. zapis
 if OUT.exists():

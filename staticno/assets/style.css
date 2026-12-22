@@ -490,3 +490,10 @@ td.num{color:var(--coral-d)}
 .ocene-povzetek.temno{color:#fff;margin:6px 0 4px}
 .ocene-povzetek.temno span:last-child{color:#cfe0e6}
 .hero .ocene-povzetek.temno{font-size:1rem}
+
+/* Okvir »Na kratko« na začetku članka */
+.prose .na-kratko{background:var(--horizon-s);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 var(--r) var(--r) 0;padding:20px 24px 14px;margin:0 0 32px}
+.prose .na-kratko .eyebrow{display:block;margin-bottom:10px;color:var(--teal-d)}
+.prose .na-kratko ul{list-style:none;padding:0;margin:0}
+.prose .na-kratko li{position:relative;padding-left:22px;margin-bottom:.55em;line-height:1.55}
+.prose .na-kratko li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--coral)}
