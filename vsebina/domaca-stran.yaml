@@ -70,7 +70,7 @@ kaj_dobis:
         ali ti vrnemo denar. [Pogoji garancije](/pogoji/#9-garancija-za-izpit)
 instruktor:
   ime: Luka Zorman
-  slika_opis: Vezanje pašnjaka na palubi jadrnice
+  slika_opis: Inštruktor na tečaju pokaže vezanje vrvi na bitvo
   opis: >-
     Strasten navtik, ki varnega upravljanja čolna uči vse ravni, od začetnikov
     do izkušenih. Jadranje in motorni čolni sta njegovo glavno področje.
@@ -98,7 +98,7 @@ slike:
   naslovna: /slike/hero-krmilo.jpg
   voditelj_colna: /slike/motorni-coln.jpg
   vhf: /slike/vhf-postaja.jpg
-  program: /slike/predavanje-navigacija.jpg
-  gradivo: /slike/pripomocki-za-karto.jpg
-  instruktor: /slike/pasnjak-na-palubi.jpg
+  program: /slike/tecaj-predavanje-v-ucilnici.jpg
+  gradivo: /slike/tecaj-prirocnik-vozli.jpg
+  instruktor: /slike/tecaj-vozel-na-bitvi.jpg
   zakljucek: /slike/jadrnica-zrak.jpg

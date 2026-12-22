@@ -892,7 +892,7 @@ add("index.html", dict(
 <h2>{escape(kd["naslov"])}</h2>
 <p class="lead">{mdi(kd["uvod"])}</p>
 <ul class="icon-list">{''.join(f"<li>{ikona(a.get('ikona'))}<span>{mdi(a['besedilo'])}</span></li>" for a in kd["alineje"])}</ul>
-<figure class="frame dots">{img(S["gradivo"], "Priročnik, pomorska karta, vrvi za vozle, šestilo in geotrikotnika", "(max-width:860px) 100vw, 600px")}</figure>
+<figure class="frame dots">{img(S["gradivo"], "Udeleženka tečaja lista priročnik z vozli", "(max-width:860px) 100vw, 600px")}</figure>
 </div>
 <div class="card">
 <span class="eyebrow">Brez presenečenj</span>
