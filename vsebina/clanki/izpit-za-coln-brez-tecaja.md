@@ -7,6 +7,10 @@ kategorija: "Izpit"
 seo_naslov: "Izpit za čoln brez tečaja: pogoji in priprava"
 slika: /slike/lesen-coln-na-pomorski-karti.jpg
 slika_opis: "Lesen model čolna z vesli na pomorski karti"
+na_kratko:
+  - "Tečaj po pravilniku **ni obvezen**, na izpit se lahko prijaviš sam."
+  - "Izpit traja **največ 30 minut** in obsega pet predmetov."
+  - "Vlogo oddaš **po pošti ali osebno**, uradni stroški so **54,50 €** (2026)."
 osnutek: false
 ---
 
@@ -64,7 +68,7 @@ Voden tečaj je smiselna izbira, če na morju še nimaš izkušenj in se s pojmi
 
 Tečaj skrajša čas priprave, ker dobiš učno snov in pripomočke na enem mestu, brez samostojnega iskanja literature. Pri Nautiumu tečaj poteka v živo v Ljubljani, v dveh delih. Cena znaša 100 €, za študente 75 €. Pri tem velja garancija: če izpita ne opraviš, greš na tečaj še enkrat brezplačno ali ti vrnemo denar po [pogojih garancije](/pogoji/#9-garancija-za-izpit).
 
-## Na kratko
+## Zaključek
 
 - Tečaj za voditelja čolna po slovenski zakonodaji ni obvezen, zato lahko izpit za čoln brez tečaja opravljaš neposredno pri Upravi RS za pomorstvo.
 - Za prijavo potrebuješ izpolnjeno vlogo, dokazilo o plačilu takse in pristojbine (54,50 € v letu 2026), fotografijo ter dokazili o zdravstveni sposobnosti in prvi pomoči.

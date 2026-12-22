@@ -7,6 +7,10 @@ kategorija: "Izpit"
 seo_naslov: "Izpit za voditelja čolna: potek in pogoste napake"
 slika: /slike/navticna-karta-jadranskega-morja.jpg
 slika_opis: "Roka kaže na navtično karto hrvaških otokov v Jadranskem morju"
+na_kratko:
+  - "Izpit traja **največ 30 minut**, teoretični del je **ustni**, praktični ne poteka na vodi."
+  - "Praktični del obsega **izogibanje trčenju, delo na karti in vozle**."
+  - "Če ne opraviš **enega** predmeta, ga popraviš najprej po **14 dneh**, najkasneje v dveh mesecih."
 osnutek: false
 ---
 
@@ -66,7 +70,7 @@ Obsežen sklop, ki ga rad podceni, kdor motorja še ni imel v rokah. Nauči se, 
 
 Če ne opraviš zgolj **enega** od predmetov, lahko opravljaš **popravni izpit** samo iz tega predmeta, najprej po 14 dneh in najkasneje v dveh mesecih. Če pri popravnem izpitu ne uspeš ali izpita ne opraviš, ga lahko ponovno opravljaš **po 30 dneh**. Pri učenju zato temeljito predelaj vse predmete, velik poudarek daj na vozle, vreme, dnevne in nočne oznake ter navigacijo.
 
-## Na kratko
+## Zaključek
 
 Izpit je dokaj kratek in enostaven, vendar se lahko za vsakogar, ki se ne pripravi dovolj dobro, sprevrže v nočno moro. Izpit moraš vzeti enako resno kot npr. izpit za CPP pri avtomobilu. Teoretični del izpita je ustni, praktični pa ne poteka v obliki vožnje na vodi. Najbolj se splača vaditi tisto, kar moraš pokazati pred komisijo: vezenje vozlov na neznani vrvi, delo na karti in prepoznavanje luči. Na tečaju zato vsak prejme vse gradivo za vajo, na tečaju in doma.
 

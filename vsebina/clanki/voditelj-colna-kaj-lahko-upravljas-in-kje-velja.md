@@ -7,6 +7,10 @@ kategorija: "Izpit"
 seo_naslov: "Potrdilo za voditelja čolna: kje velja in za kaj"
 slika: /slike/lesene-jadrnice-pristanisce-otok-vis.jpg
 slika_opis: "Lesene jadrnice, privezane v pristanišču na otoku Vis na Hrvaškem"
+na_kratko:
+  - "V Sloveniji upravljaš čoln, **krajši od 24 metrov**: do 12 metrov od **16. leta**, večjega ali gliser od **18. leta**."
+  - "Hrvaška potrdilo prizna za plovila **do 18 metrov**, tudi za najeta plovila brez posadke."
+  - "Na Hrvaškem velja le skupaj s **potrdilom VHF**, kadar ima plovilo VHF postajo."
 osnutek: false
 ---
 

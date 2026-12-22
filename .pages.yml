@@ -15,6 +15,7 @@ content:
     fields:
       - { name: naslov, label: Naslov, type: string, required: true }
       - { name: povzetek, label: "Povzetek (1 do 2 stavka, izpiše se pod naslovom in v Googlu)", type: text, required: true }
+      - { name: na_kratko, label: "Na kratko (3 alineje, samo dejstva iz članka, vsaka do 15 besed; **krepko** za poudarek)", type: string, list: true }
       - { name: datum, label: Datum objave, type: date, required: true }
       - { name: avtor, label: Avtor, type: string, default: "Luka Zorman" }
       - name: kategorija

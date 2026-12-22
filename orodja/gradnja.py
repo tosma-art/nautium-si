@@ -1078,18 +1078,6 @@ def clanek_stran(a, izhod=None):
 for a in CLANKI:
     clanek_stran(a)
 
-# Testna stran: okvir »Na kratko« (noindex, ni v zemljevidu strani)
-_t = next((c for c in CLANKI if c["slug"] == "izpit-za-coln-brez-tecaja"), None)
-if _t:
-    clanek_stran(dict(_t,
-        html=_t["html"].replace('id="na-kratko">Na kratko<', 'id="zakljucek">Zaključek<'),
-        toc=[("zakljucek", "Zaključek") if i == "na-kratko" else (i, n) for i, n in _t["toc"]],
-        na_kratko=[
-        "Tečaj po pravilniku **ni obvezen**, na izpit se lahko prijaviš sam.",
-        "Izpit traja **največ 30 minut** in obsega pet predmetov.",
-        "Vlogo oddaš **po pošti ali osebno**, taksa je **54,50 €**.",
-    ]), izhod="test/clanki/izpit-za-coln-brez-tecaja/index.html")
-
 # --------------------------------------------------------------- 6. zapis
 if OUT.exists():
     for x in OUT.iterdir():

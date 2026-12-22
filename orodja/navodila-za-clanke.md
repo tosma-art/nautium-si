@@ -31,7 +31,7 @@ Preden pišeš, **poišči in preberi vire na spletu**: uradne vire za pravila i
 1. **Uvod (2 do 3 stavki): neposreden odgovor** na vprašanje iz naslova. Mora stati sam zase, ker ga AI iskalniki citirajo.
 2. **3 do 5 podnaslovov (H2)**, napisanih kot vprašanje ali jasna trditev.
 3. Seznami samo tam, kjer bralec res primerja ali sledi korakom.
-4. **»Na kratko«**: 3 do 4 alineje s ključnimi točkami.
+4. **»Zaključek«**: kratek povzetek s ključnimi točkami (odstavek ali 3 do 4 alineje).
 5. **En poziv k dejanju** na koncu, miren in koristen.
 6. **Viri**: seznam vseh uporabljenih virov s povezavami (uradni viri in razprave).
 
@@ -109,6 +109,10 @@ Vrni članek v tej obliki (Markdown):
 ---
 naslov: "..."
 povzetek: "..."            (120 do 155 znakov, odgovor + korist za bralca)
+na_kratko:                 (natanko 3 alineje, izpišejo se v okvirju na vrhu članka)
+  - "..."
+  - "..."
+  - "..."
 seo_naslov: "..."          (do 50 znakov)
 slika_opis: "..."          (kaj je na fotografiji)
 slika_iskanje: "..."       (2 do 3 angleške iskalne besede za Pixabay ali Unsplash)
@@ -116,6 +120,12 @@ slika_iskanje: "..."       (2 do 3 angleške iskalne besede za Pixabay ali Unspl
 
 (besedilo članka)
 ```
+
+Pravila za **na_kratko**:
+- Vsaka alineja je eno konkretno dejstvo, ki odgovori na vprašanje iz naslova, do 15 besed.
+- **Samo dejstva, ki so napisana v tem članku.** Nič iz drugih virov, nič novega, nič sklepanja.
+- Ključni podatek v alineji označi krepko (**...**), največ dva na alinejo.
+- Brez omembe Nautiuma, tečaja ali poziva k dejanju.
 
 Fotografija mora biti prava fotografija s Pixabaya ali Unsplasha, ne generirana z AI.
 

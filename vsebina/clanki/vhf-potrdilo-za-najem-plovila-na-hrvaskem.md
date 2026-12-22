@@ -7,6 +7,10 @@ kategorija: "Plovba"
 seo_naslov: "VHF potrdilo za najem plovila na Hrvaškem"
 slika: /slike/vhf-simulator.png
 slika_opis: "Spletni VHF simulator Nautium z zaslonom radijske postaje"
+na_kratko:
+  - "Za samostojen najem na Hrvaškem rabiš poleg potrdila za voditelja čolna tudi **potrdilo VHF**."
+  - "Hrvaška slovensko potrdilo prizna le s potrdilom VHF, kadar ima plovilo **VHF postajo**."
+  - "Brez potrdila ostane najem s **plačanim skiperjem**, zato pogoje agencije preveri pred rezervacijo."
 osnutek: false
 ---
 
