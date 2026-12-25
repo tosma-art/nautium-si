@@ -18,7 +18,7 @@ osnutek: false
 
 ## Kaj pravi hrvaški predpis
 
-Hrvaško ministrstvo za morje objavlja seznam tujih potrdil, ki jih priznava za upravljanje plovil pod hrvaško zastavo. Slovensko **potrdilo o usposobljenosti za voditelja čolna** je na tem seznamu. Pri vsakem tujem potrdilu pa je dopisan isti pogoj: veljavno je, če ima voditelj tudi ustrezno potrdilo za upravljanje radijske postaje, kadar je na plovilu vgrajena VHF ali GMDSS-VHF postaja.
+Hrvaško ministrstvo za morje objavlja seznam tujih potrdil, ki jih priznava za upravljanje plovil pod hrvaško zastavo. Slovensko **potrdilo o usposobljenosti za voditelja čolna** je na tem seznamu ([kaj lahko z njim upravljaš](/clanki/voditelj-colna-kaj-lahko-upravljas-in-kje-velja/)). Pri vsakem tujem potrdilu pa je dopisan isti pogoj: veljavno je, če ima voditelj tudi ustrezno potrdilo za upravljanje radijske postaje, kadar je na plovilu vgrajena VHF ali GMDSS-VHF postaja.
 
 V praksi to pomeni, da samo potrdilo za voditelja čolna za najem ni dovolj. Večja najemna plovila so skoraj brez izjeme opremljena z VHF postajo, zato pogoj velja skoraj vedno.
 
@@ -48,7 +48,7 @@ Na morju je VHF postaja glavni način, da pokličeš pomoč, slišiš opozorila 
 
 Potrdilo VHF GMDSS izda Uprava Republike Slovenije za pomorstvo po opravljenem izpitu. Izpit lahko opravljaš, ko dopolniš 16 let. Ima teoretični in praktični del, pri katerem na radijski postaji izvedeš simulacijo zahtevanih klicev.
 
-Na tečaju Nautium ti v enem terminu pokažemo in razložimo vse, kar potrebuješ za izpit. Za vajo doma dobiš priročnik in 30-dnevni dostop do **spletnega simulatorja radijske postaje**, ki ti pokaže tudi pravilno izvedbo vsakega klica. Če potrdila za voditelja čolna še nimaš, lahko oba tečaja opraviš v istem terminu.
+Na [tečaju za VHF radijsko postajo](/tecaj-vhf/) ti v enem terminu pokažemo in razložimo vse, kar potrebuješ za izpit. Za vajo doma dobiš priročnik in 30-dnevni dostop do **spletnega simulatorja radijske postaje**, ki ti pokaže tudi pravilno izvedbo vsakega klica. Če potrdila za voditelja čolna še nimaš, lahko v istem terminu opraviš tudi [tečaj za voditelja čolna](/tecaj-voditelj-colna/).
 
 [Oglej si razpisane termine](https://nautium.si/#termini)
 

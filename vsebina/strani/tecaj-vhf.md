@@ -10,7 +10,7 @@ slika_opis: "Vaja na pomorski VHF radijski postaji"
 
 ## Zakaj VHF
 
-VHF radijska postaja je na morju glavno sredstvo za klic v sili ter za stik z marino in drugimi plovili. Za uporabo potrebuješ potrdilo o usposobljenosti VHF GMDSS, ki ga pridobiš z izpitom pri Upravi RS za pomorstvo.
+VHF radijska postaja je na morju glavno sredstvo za klic v sili ter za stik z marino in drugimi plovili. Za uporabo potrebuješ potrdilo o usposobljenosti VHF GMDSS, ki ga pridobiš z izpitom pri Upravi RS za pomorstvo. Kdaj ga potrebuješ pri najemu, piše v članku [Ali za najem plovila na Hrvaškem potrebuješ VHF potrdilo?](/clanki/vhf-potrdilo-za-najem-plovila-na-hrvaskem/)
 
 ## Program
 
@@ -27,3 +27,5 @@ Simulator smo razvili sami po vzoru simulatorja, ki ga uporabljajo na uradnem iz
 ## Izpit
 
 VHF GMDSS izpit stane {{izpitnina_vhf}} in se plača Upravi RS za pomorstvo ob prijavi. Na izpit lahko greš, ko dopolniš 16 let. Več v [vodniku po izpitu](/izpit-za-voditelja-colna/).
+
+Če potrdila za voditelja čolna še nimaš, si oglej tudi [tečaj za voditelja čolna](/tecaj-voditelj-colna/). Prijaviš se lahko na enega ali na oba.

@@ -9,7 +9,10 @@ vprasanja:
   - vprasanje: "Ali po tečaju dobim izpit ali licenco?"
     odgovor: "Ne. Tečaj te pripravi na izpit, potrdilo o usposobljenosti pa izda Uprava RS za pomorstvo, ko izpit opraviš pri njih. Izpit se plača posebej."
     strani: [domaca, voditelj_colna, vhf, vprasanja]
-  - vprasanje: "Koliko stane izpit za voditelja čolna?"
+  - vprasanje: "Ali je izpit za čoln isto kot izpit za voditelja čolna?"
+    odgovor: "Da. Izpit za čoln je pogovorno ime za izpit za voditelja čolna, ki ga opravljaš pri Upravi RS za pomorstvo. Postopek je opisan v [vodniku po izpitu](/izpit-za-voditelja-colna/)."
+    strani: [voditelj_colna, vodnik, vprasanja]
+  - vprasanje: "Koliko stane izpit za čoln (voditelj čolna)?"
     odgovor: "Uradni stroški izpita za voditelja čolna po morju so {{izpitnina_voditelj_colna}}, za VHF GMDSS izpit {{izpitnina_vhf}}. Plačaš jih Upravi RS za pomorstvo ob prijavi na izpit, ne nam. Podrobno v [vodniku po izpitu](/izpit-za-voditelja-colna/)."
     strani: [domaca, vodnik, vprasanja]
   - vprasanje: "Kako poteka tečaj?"
@@ -22,7 +25,7 @@ vprasanja:
     odgovor: "Za izpit za voditelja čolna in za VHF GMDSS izpit moraš imeti najmanj 16 let."
     strani: [vhf, vprasanja]
   - vprasanje: "Ali moram opraviti oba tečaja?"
-    odgovor: "Ne, tečaja sta ločena. Prijaviš se lahko samo na voditelja čolna, samo na VHF ali na oba. Kdor bo na čolnu uporabljal pomorsko radijsko postajo, potrebuje tudi potrdilo VHF GMDSS."
+    odgovor: "Ne, tečaja sta ločena. Prijaviš se lahko samo na voditelja čolna, samo na VHF ali na oba. Kdor bo na čolnu uporabljal pomorsko radijsko postajo, potrebuje tudi potrdilo VHF GMDSS. Kdaj ga potrebuješ pri najemu, piše v članku [Ali za najem plovila na Hrvaškem potrebuješ VHF potrdilo?](/clanki/vhf-potrdilo-za-najem-plovila-na-hrvaskem/)"
     strani: [vhf, vprasanja]
   - vprasanje: "Kaj če se mi pri učenju doma kaj zatakne?"
     odgovor: "Ob prijavi na tečaj te dodamo v našo WhatsApp skupino za podporo. Tam vprašaš, ko se ti kaj zatakne, in dobiš odgovor. Pišeš nam lahko tudi na {{email}}."
@@ -43,13 +46,13 @@ vprasanja:
     odgovor: "Izpite izvaja Uprava RS za pomorstvo. Roki so v Kopru, Ljubljani in Mariboru, julija in avgusta pa samo v Kopru."
     strani: [vodnik, vprasanja]
   - vprasanje: "Ali je tečaj obvezen za izpit?"
-    odgovor: "Ne. Na izpit se lahko prijaviš tudi brez tečaja. Tečaj ti prihrani čas in razloži snov, ki je iz vprašanj samih težko razumeti."
+    odgovor: "Ne. Na izpit se lahko prijaviš tudi brez tečaja. Tečaj ti prihrani čas in razloži snov, ki je iz vprašanj samih težko razumeti. Več v članku [Ali lahko izpit za čoln opravljaš brez tečaja?](/clanki/izpit-za-coln-brez-tecaja/)"
     strani: [vodnik, vprasanja]
   - vprasanje: "Ali se lahko na izpit prijavim po e-pošti?"
     odgovor: "Ne. Vlogo oddaš po pošti ali osebno na Upravi RS za pomorstvo."
     strani: [vodnik]
   - vprasanje: "Kaj če pri izpitu padem?"
-    odgovor: "Če ne opraviš enega predmeta, ponavljaš samo tega. Če ne opraviš dveh ali več, ponavljaš celoten izpit, in sicer najprej po 30 dneh."
+    odgovor: "Če ne opraviš enega predmeta, ponavljaš samo tega. Če ne opraviš dveh ali več, ponavljaš celoten izpit, in sicer najprej po 30 dneh. Več v članku [Kako poteka izpit za voditelja čolna](/clanki/kako-poteka-izpit-za-voditelja-colna/)."
     strani: [vodnik, vprasanja]
 
   - vprasanje: "Kako deluje darilni bon?"

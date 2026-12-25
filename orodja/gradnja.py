@@ -999,8 +999,8 @@ stran("kontakt.md", form=True, aside=f"""<aside class="card sticky contact-card"
 vsa = faq_za("vprasanja")
 add("pogosta-vprasanja/index.html", dict(
     path="/pogosta-vprasanja/", crumbs=[("Pogosta vprašanja", "/pogosta-vprasanja/")],
-    title="Pogosta vprašanja o tečaju in izpitu za voditelja čolna | Nautium",
-    desc="Odgovori na vprašanja o tečaju za voditelja čolna in VHF: cena, potek, starost, predznanje, stroški izpita in prijava.",
+    title="Izpit za čoln: pogosta vprašanja o tečaju in izpitu | Nautium",
+    desc="Odgovori na vprašanja o izpitu za čoln (voditelj čolna), tečaju in VHF: cena, potek, starost, predznanje, stroški izpita in prijava.",
     schema=[faq_schema(vsa)],
     body=page_hero([("Pogosta vprašanja", "")], "Vprašanja in odgovori", "Pogosta vprašanja",
                    f"Če odgovora ne najdeš, nam piši na [{EMAIL}](mailto:{EMAIL}).")
@@ -1139,7 +1139,7 @@ urls = "".join(
 # llms.txt: kratek povzetek strani za AI iskalnike (ChatGPT, Claude, Perplexity). Gradi se iz istih podatkov kot stran.
 def _llms():
     vrstice = [f"# Nautium", "",
-               "> Navtična šola v Ljubljani. Tečaja v živo za izpit za voditelja čolna in za VHF GMDSS radijsko postajo "
+               "> Navtična šola v Ljubljani. Tečaja v živo za izpit za čoln (uradno izpit za voditelja čolna) in za VHF GMDSS radijsko postajo "
                "pri Upravi RS za pomorstvo.", "",
                "## Ključna dejstva", "",
                f"- Tečaj za voditelja čolna: {CENE['voditelj_colna']['redna']} € (študenti {CENE['voditelj_colna']['studentska']} €).",

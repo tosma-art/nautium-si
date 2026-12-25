@@ -1,13 +1,14 @@
-seo_naslov: Tečaj za voditelja čolna in VHF v Ljubljani | Nautium
+seo_naslov: Tečaj za izpit za čoln in VHF v Ljubljani | Nautium
 seo_opis: >-
-  Tečaj za voditelja čolna in VHF GMDSS v živo v Ljubljani, od osnov do izpita.
+  Tečaj za izpit za čoln (voditelj čolna) in VHF GMDSS v živo v Ljubljani.
   Več kot 1.000 pripravljenih kandidatov in 100+ izvedenih tečajev.
 naslovni_del:
   nadnaslov: Navtična šola Nautium
   naslov: Tečaj za voditelja čolna in VHF radijsko postajo
   slogan: Od znanja do občutka za morje.
   uvod: >-
-    V živo, z inštruktorjem, te pripravimo na izpit pri Upravi RS za pomorstvo.
+    V živo, z inštruktorjem, te pripravimo na izpit za čoln pri Upravi RS za
+    pomorstvo, uradno izpit za voditelja čolna.
     Začnemo pri osnovah, zato predznanja ne potrebuješ.
 tecaji:
   naslov: Dva tečaja. Izbereš enega ali oba.
@@ -16,7 +17,7 @@ tecaji:
     potrebuje tudi potrdilo VHF GMDSS.
   voditelj_colna:
     ikona: sailboat-waves
-    opis: Priprava na izpit za voditelja čolna po morju pri Upravi RS za pomorstvo.
+    opis: Priprava na izpit za čoln, uradno izpit za voditelja čolna po morju, pri Upravi RS za pomorstvo.
     alineje:
       - Navigacija in delo s pomorsko karto
       - Pomorski predpisi in pravila o izogibanju trčenju

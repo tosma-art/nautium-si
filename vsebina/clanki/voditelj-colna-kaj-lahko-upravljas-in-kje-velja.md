@@ -24,7 +24,7 @@ Potrdilo za voditelja čolna ti dovoljuje upravljanje čolna. Po slovenskem pred
 
 - gliser ali čoln, daljši od 12 metrov, lahko upravljaš od **18. leta**.
 
-Potrdila ne potrebuješ za čoln na vesla ali jadra do 7 metrov. Za majhen motorni čoln do 7 metrov in moči do 7,35 kW ter za vodni skuter zadošča tudi preizkus znanja za upravljanje čolna. To je krajši izpit z manj snovi kot izpit za voditelja čolna in velja samo za manjše čolne. Na Hrvaškem velja le za plovila do 7 metrov in 7,35 kW ter za plovbo do 6 navtičnih milj od obale.
+Potrdila ne potrebuješ za čoln na vesla ali jadra do 7 metrov. Za majhen motorni čoln do 7 metrov in moči do 7,35 kW ter za vodni skuter zadošča tudi preizkus znanja za upravljanje čolna. To je krajši izpit z manj snovi kot [izpit za voditelja čolna](/izpit-za-voditelja-colna/) in velja samo za manjše čolne. Na Hrvaškem velja le za plovila do 7 metrov in 7,35 kW ter za plovbo do 6 navtičnih milj od obale.
 
 ![Motorna jahta v vožnji po morju](/slike/motorna-jahta-v-voznji-po-morju.jpg)
 
@@ -44,9 +44,9 @@ Pri tem veljata dve omejitvi:
 
 ## Ali je tečaj obvezen?
 
-Ne. Tečaj za voditelja čolna po predpisu ni pogoj za izpit, izpit lahko opraviš tudi s samostojnim učenjem. Tečaj ti prihrani čas pri tistem, kar se iz knjige težko naučiš: navigacijo na karti, nočne in dnevne oznake ter vozle, ki jih moraš na izpitu narediti pred komisijo.
+Ne. Tečaj za voditelja čolna po predpisu ni pogoj za izpit, izpit lahko opraviš tudi [s samostojnim učenjem](/clanki/izpit-za-coln-brez-tecaja/). Tečaj ti prihrani čas pri tistem, kar se iz knjige težko naučiš: navigacijo na karti, nočne in dnevne oznake ter vozle, ki jih moraš na izpitu narediti pred komisijo.
 
-Na tečaju Nautium dobiš priročnik, pomorski karti, šestilo, geotrikotnika in vrvi za vajo vozlov. Vse ostane tvoje, zato lahko doma vadiš do izpita. Tečaj za VHF postajo lahko opraviš v istem terminu in se tako hkrati pripraviš na obe potrdili, ki ju potrebuješ za plovbo s čolnom z VHF postajo, doma ali na Hrvaškem. Na tečaju VHF dobiš tudi **30-dnevni dostop do spletnega [simulatorja radijske postaje](https://nautium.si/tecaj-vhf/#simulator)**, na katerem doma vadiš klice in postopke do izpita.
+Na [tečaju za voditelja čolna](/tecaj-voditelj-colna/) dobiš priročnik, pomorski karti, šestilo, geotrikotnika in vrvi za vajo vozlov. Vse ostane tvoje, zato lahko doma vadiš do izpita. Tečaj za VHF postajo lahko opraviš v istem terminu in se tako hkrati pripraviš na obe potrdili, ki ju potrebuješ za plovbo s čolnom z VHF postajo, doma ali na Hrvaškem. Na tečaju VHF dobiš tudi **30-dnevni dostop do spletnega [simulatorja radijske postaje](https://nautium.si/tecaj-vhf/#simulator)**, na katerem doma vadiš klice in postopke do izpita.
 
 [Oglej si razpisane termine](https://nautium.si/#termini)
 
