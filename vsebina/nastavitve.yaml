@@ -80,6 +80,11 @@ profili:
   - "https://www.facebook.com/nautium"
   - "https://www.youtube.com/@nautium"
 
+# Potrditev lastništva strani (meta oznake v glavi domače strani). Ne odstranjuj, sicer profil izgubi potrditev.
+potrditve:
+  # ChatGPT Business Hub (račun matej@nautium.si), dodano 28. 12. 2026
+  business-profile-verification: "1ugi-p5Ih2P0-vj5K_AxjeDimftIcmhIjl89TtChzlM"
+
 # Analitika: Google Analytics 4 (lastnost nautium.si, račun matej@nautium.si).
 # Naloži se šele po privolitvi v pasici za piškotke (Consent Mode v2, osnovna izvedba).
 analitika:

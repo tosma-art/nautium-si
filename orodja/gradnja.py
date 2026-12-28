@@ -184,6 +184,9 @@ def head(p):
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
     robots = "noindex" if p.get("noindex") else "index,follow,max-image-preview:large"
     t, d = escape(p["title"]), escape(p["desc"])
+    # Oznake za potrditev lastništva (nastavitve.yaml: potrditve) gredo samo na domačo stran.
+    potrditve = "".join(f'<meta name="{escape(str(k))}" content="{escape(str(v))}">\n'
+                        for k, v in (NAS.get("potrditve") or {}).items()) if p["path"] == "/" else ""
     return f"""<!doctype html>
 <html lang="sl">
 <head>
@@ -194,7 +197,7 @@ def head(p):
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/rss+xml" title="Članki Nautium" href="{BASE}/clanki/feed.xml">
 <meta name="robots" content="{robots}">
-<meta property="og:type" content="{p.get('og_type', 'website')}">
+{potrditve}<meta property="og:type" content="{p.get('og_type', 'website')}">
 <meta property="og:locale" content="sl_SI">
 <meta property="og:site_name" content="Nautium">
 <meta property="og:title" content="{t}">
