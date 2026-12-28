@@ -55,6 +55,8 @@ Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
   - Izpit za voditelja čolna (eUprava): https://e-uprava.gov.si/podrocja/promet/pomorski-promet/izpit-za-voditelja-colna.html
   - Vloga za izpit, priloge, stroški in kraj izpita (eUprava): https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=293
   - SPOT: https://spot.gov.si/sl/dejavnosti-in-poklici/dovoljenja/izpit-za-voditelja-colna
+  - SPOT, VHF GMDSS: https://spot.gov.si/sl/dejavnosti-in-poklici/dovoljenja/potrdilo-o-usposobljenosti-za-upravljanje-s-postajo-vhf-gmdss
+  - Vloga »Prijava za pristop k VHF GMDSS izpitu« na eUpravi (Uprava RS za pomorstvo).
   - Uprava RS za pomorstvo (gov.si); za Hrvaško Ministrstvo za morje, promet in infrastrukturo RH.
 
 **2. Izkušnje posameznikov: za to, kako je bilo v praksi** (na primer kaj je komisija spraševala, kje se kandidati zataknejo, koliko časa so se učili). Vir so javni forumi in razprave (na primer forum.over.net, Reddit, navtični forumi).
@@ -80,6 +82,18 @@ Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
 - Izpit je ustni s praktičnim delom, traja **največ 30 minut**, opravlja se pred izpitno komisijo. Praktični del ne poteka na vodi: izogibanje trčenju med vrstami plovil, delo na karti (položaj, kurz, razdalja), vozli.
 - Kraji izpita: Koper, Ljubljana, Maribor.
 - Popravni izpit: pri enem nepravilno opravljenem predmetu, v roku od 14 dni do dveh mesecev (pravilnik, 10. člen), pristojbina 12 €.
+
+### Že preverjena dejstva (izpit VHF GMDSS, december 2026)
+
+- Na čolnu, ki ima postajo VHF GMDSS (radijska postaja z digitalnim selektivnim klicem, DSC), mora biti oseba s potrdilom o usposobljenosti za upravljanje s postajo VHF GMDSS (SPOT).
+- Kandidat mora biti star najmanj 16 let (SPOT).
+- Izpitni program ima tri dele: pravila o radijski službi, osnove radiotelefonije, delo na postaji VHF GMDSS ali simulatorju (SPOT).
+- Teoretični del je ustni, praktični del je delo na postaji VHF GMDSS ali simulatorju (SPOT).
+- Prijava je pisna, na Upravo RS za pomorstvo, ki določi izpitni rok. Priloge: fotografija 3,5 x 4,5 cm (SPOT). Za izpit VHF zdravniško potrdilo in prva pomoč nista navedena kot prilogi.
+- Po opravljenem izpitu kandidat prejme potrdilo o usposobljenosti za upravljanje z radijsko postajo (SPOT).
+- Uradni stroški (2026): 49,50 €.
+- Za VHF ni preverjeno: trajanje izpita, popravni izpit in kraji izpita. Teh podatkov ne piši, razen če jih najdeš na uradnem viru, in jih navedi v opombi zame.
+- O potrdilu VHF za najem plovila na Hrvaškem že obstaja članek. Ne ponavljaj ga, nanj samo poveži.
 
 ## Podatki o Nautiumu (uporabi samo te, ne dodajaj drugih)
 
