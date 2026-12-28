@@ -89,7 +89,7 @@ Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
 - Kandidat mora biti star najmanj 16 let (SPOT).
 - Izpitni program ima tri dele: pravila o radijski službi, osnove radiotelefonije, delo na postaji VHF GMDSS ali simulatorju (SPOT).
 - Teoretični del je ustni, praktični del je delo na postaji VHF GMDSS ali simulatorju (SPOT).
-- Prijava je pisna, na Upravo RS za pomorstvo, ki določi izpitni rok. Priloge: fotografija 3,5 x 4,5 cm (SPOT). Za izpit VHF zdravniško potrdilo in prva pomoč nista navedena kot prilogi.
+- Prijava je pisna, na Upravo RS za pomorstvo, ki določi izpitni rok. Priloge: fotografija 3,5 x 4,5 cm (SPOT).
 - Po opravljenem izpitu kandidat prejme potrdilo o usposobljenosti za upravljanje z radijsko postajo (SPOT).
 - Uradni stroški (2026): 49,50 €.
 - Za VHF ni preverjeno: trajanje izpita, popravni izpit in kraji izpita. Teh podatkov ne piši, razen če jih najdeš na uradnem viru, in jih navedi v opombi zame.
