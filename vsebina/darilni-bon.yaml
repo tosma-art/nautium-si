@@ -14,8 +14,8 @@ slika_opis: "Darilni bon Nautium za tečaj za voditelja čolna in tečaj za VHF 
 slika_spredaj: "/slike/darilni-bon-spredaj.png"
 
 nadnaslov: "Darilni bon"
-naslov: "Podari morje"
-uvod: "Darilni bon za tečaj voditelja čolna, tečaj VHF ali oba. Za rojstni dan, praznike ali kot zahvalo. Bon natisnemo in ti ga pošljemo po pošti, obdarovanec pa si sam izbere termin."
+naslov: "Podari izkušnjo, ne stvari"
+uvod: "Darilni bon za tečaj voditelja čolna, tečaj VHF ali oba. Praktično darilo, ki ne obleži v omari, ampak obdarovanca pripelje do izpita za čoln. Za rojstni dan, obletnico ali kot zahvalo. Bon natisnemo in ti ga pošljemo po pošti, obdarovanec pa si sam izbere termin."
 
 # Ponudba in cene bona v evrih. Predpostavka: bon velja po redni ceni tečaja.
 moznosti:
@@ -53,7 +53,7 @@ pogoji:
   - "Od nakupa lahko odstopiš v 14 dneh od prejema bona, če še ni unovčen. Potem bona ni mogoče zamenjati za denar. Podrobno v [pogojih poslovanja](/pogoji/#4-darilni-bon)."
 
 # Opozorilo ob praznikih (prazno = ne izpiše se).
-praznicno: "Za darilo pod jelko naroči do 21. decembra. Bon pošljemo naslednji delovni dan, da prispe do božiča."
+praznicno: "Bon velja eno leto od izdaje, zato obdarovanec izbere termin, ki mu ustreza, tudi za poletno sezono. Pošljemo ga naslednji delovni dan po naročilu."
 
 # Besedilo na strani Prijava z bonom.
 prijava:
