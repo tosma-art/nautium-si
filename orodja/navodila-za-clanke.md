@@ -91,8 +91,10 @@ Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
 - Teoretični del je ustni, praktični del je delo na postaji VHF GMDSS ali simulatorju (SPOT).
 - Prijava je pisna, na Upravo RS za pomorstvo, ki določi izpitni rok. Priloge: fotografija 3,5 x 4,5 cm (SPOT).
 - Po opravljenem izpitu kandidat prejme potrdilo o usposobljenosti za upravljanje z radijsko postajo (SPOT).
-- Uradni stroški (2026): 49,50 €.
-- Za VHF ni preverjeno: trajanje izpita, popravni izpit in kraji izpita. Teh podatkov ne piši, razen če jih najdeš na uradnem viru, in jih navedi v opombi zame.
+- Uradni stroški: 49,50 €, in sicer pristojbina 30 € (Pravilnik o pristojbinah za opravljanje izpitov, https://pisrs.si/api/datoteke/integracije/434960723) in upravna taksa 19,50 € (taksna tarifa ZUT, tarifni številki 1 in 28: 4,50 € + 15,00 €). Zneska na portalu SPOT (18,14 € in 22,00 €) sta zastarela, ne uporabljaj ju.
+- Popravni izpit: pri enem predmetu, v roku od 14 dni do dveh mesecev (pravilnik, 26. in 10. člen), pristojbina 12 € za predmet.
+- Članek »VHF izpit: kako poteka in kaj te sprašujejo« je objavljen: /clanki/vhf-izpit-kako-poteka/
+- Za VHF ni preverjeno: trajanje izpita in kraji izpita. Teh podatkov ne piši, razen če jih najdeš na uradnem viru, in jih navedi v opombi zame.
 - O potrdilu VHF za najem plovila na Hrvaškem že obstaja članek. Ne ponavljaj ga, nanj samo poveži.
 
 ## Podatki o Nautiumu (uporabi samo te, ne dodajaj drugih)
@@ -113,6 +115,7 @@ Uporabljaš dve vrsti virov, ki ju jasno ločuješ:
 - Članek: Potrdilo za voditelja čolna, kaj lahko upravljaš in ali velja na Hrvaškem: /clanki/voditelj-colna-kaj-lahko-upravljas-in-kje-velja/
 - Članek: Ali za najem plovila na Hrvaškem potrebuješ VHF potrdilo: /clanki/vhf-potrdilo-za-najem-plovila-na-hrvaskem/
 - Članek: Ali lahko izpit za čoln opravljaš brez tečaja: /clanki/izpit-za-coln-brez-tecaja/
+- Članek: VHF izpit, kako poteka in kaj te sprašujejo: /clanki/vhf-izpit-kako-poteka/
 - Pogoji garancije: /pogoji/#9-garancija-za-izpit
 
 ## Oddaja

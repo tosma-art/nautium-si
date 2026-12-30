@@ -1,16 +1,17 @@
 ---
 naslov: "VHF izpit: kako poteka in kaj te sprašujejo"
 povzetek: "VHF izpit pri Upravi RS za pomorstvo ima ustni teoretični del in praktični del na postaji ali simulatorju. Preveri pogoje, prijavo in program izpita."
-datum: 2026-12-29
+datum: 2026-12-31
 avtor: "Ekipa Nautium"
 kategorija: "Izpit"
 seo_naslov: "VHF izpit: potek, vprašanja in prijava"
-slika_opis: "Pomorska VHF radijska postaja z mikrofonom na krmilni konzoli plovila"
+slika: /slike/rocna-vhf-postaja-na-plovilu.jpg
+slika_opis: "Ročna pomorska VHF radijska postaja na krmilni mizi plovila"
 na_kratko:
   - "VHF izpit ima **ustni teoretični del** in **praktični del na postaji ali simulatorju**."
   - "Za pristop moraš biti star najmanj **16 let**, tečaj **ni obvezen**."
-  - "Prijavo oddaš **po pošti ali osebno**, stroški so **18,14 € takse in 22,00 € pristojbine**."
-osnutek: true
+  - "Prijavo oddaš **po pošti ali osebno**, uradni stroški so **49,50 €**."
+osnutek: false
 ---
 
 VHF izpit opravljaš pri Upravi RS za pomorstvo. Sestavljen je iz ustnega teoretičnega dela in praktičnega dela na radijski postaji ali simulatorju, kjer pokažeš oddajanje in sprejemanje klica v sili ter splošno radijsko komunikacijo. Po opravljenem izpitu prejmeš potrdilo o usposobljenosti za upravljanje s postajo VHF GMDSS.
@@ -28,7 +29,9 @@ Po [23. členu pravilnika](https://pisrs.si/api/datoteke/integracije/351620619) 
 Prijavo oddaš na Upravi RS za pomorstvo, po pošti ali osebno. Kot navaja [portal eUprava](https://e-uprava.gov.si/si/podrocja/promet/pomorski-promet/izpit-za-vhf-gmdss-postajo.html), prijava po elektronski pošti ni mogoča. K izpolnjeni [vlogi za pristop k VHF GMDSS izpitu](https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=200) priložiš:
 
 - fotografijo velikosti 3,5 x 4,5 cm,
-- dokazilo o plačani upravni taksi in pristojbini. Po podatkih [portala SPOT](https://spot.gov.si/sl/dejavnosti-in-poklici/dovoljenja/potrdilo-o-usposobljenosti-za-upravljanje-s-postajo-vhf-gmdss) je upravna taksa 18,14 €, pristojbina za izpit pa 22,00 €.
+- dokazilo o plačani upravni taksi in pristojbini, skupaj 49,50 €.
+
+Pristojbina za VHF GMDSS izpit je po [Pravilniku o pristojbinah za opravljanje izpitov](https://pisrs.si/api/datoteke/integracije/434960723) 30 €. Upravna taksa je 19,50 €: 4,50 € za vlogo in 15,00 € za pristop k izpitu in izdajo potrdila po [taksni tarifi Zakona o upravnih taksah](https://www.gov.si/assets/ministrstva/MJU/ZUP/Taksna-tarifa-priloga-Zakona-o-upravnih-taksah.pdf) (tarifni številki 1 in 28).
 
 Ko Uprava prejme popolno vlogo, ti določi izpitni rok in te o njem obvesti na način, ki si ga izbral na vlogi. Na vlogi lahko navedeš želeni termin, vendar Uprava nanj ni vezana.
 
@@ -40,9 +43,9 @@ Po 24. členu pravilnika in podatkih [portala SPOT](https://spot.gov.si/sl/dejav
 2. **osnove radiotelefonije,**
 3. **delo na postaji VHF GMDSS ali simulatorju.**
 
-Teoretični del opravljaš ustno in pokriva celoten izpitni program. Praktični del opravljaš na postaji VHF GMDSS ali na simulatorju.
+Teoretični del opravljaš ustno. Praktični del opravljaš na postaji VHF GMDSS ali na simulatorju.
 
-Če ne opraviš enega predmeta, ga lahko po 26. in 10. členu pravilnika ponovno opravljaš na popravnem izpitu, v roku od 14 dni do dveh mesecev.
+Če ne opraviš enega predmeta, ga lahko po 26. in 10. členu pravilnika ponovno opravljaš na popravnem izpitu, v roku od 14 dni do dveh mesecev. Pristojbina za popravni izpit je 12 € za predmet.
 
 ## Kaj se dogaja na praktičnem delu in kaj te sprašujejo?
 
@@ -56,7 +59,7 @@ Kandidati na [forumu Slo-Tech](https://slo-tech.com/forum/t768882/p7135826) opis
 - prikazno vajo **klica PAN PAN** na postaji GMDSS,
 - izvedbo postopka na postaji, na primer **klic postaje z določeno številko MMSI**.
 
-Eden od kandidatov dodaja, da bi zadnjo nalogo težko opravil brez predhodne vaje na simulatorju, ker so meniji postaje na začetku nekoliko neintuitivni.
+Eden od kandidatov dodaja, da bi zadnjo nalogo težko opravil brez predhodne vaje na simulatorju, ker so meniji postaje na začetku nekoliko neintuitivni. Kandidat na [forumu Morjeplovec](https://www.morjeplovec.net/forum/viewtopic.php?t=15617) pa piše, da sta mu pri pripravi pomagala predelava navodil za postajo RT4822 ter ponavljanje postopkov klicev in fonetične abecede.
 
 ## Kako se pripraviti na izpit za VHF postajo?
 
@@ -69,7 +72,7 @@ Ker praktični del poteka na konkretni napravi, je smiselno predelati [navodila 
 - Potrdilo VHF GMDSS mora imeti oseba na čolnu, ki je opremljen z radijsko postajo VHF GMDSS.
 - Za pristop k izpitu moraš biti star najmanj 16 let, tečaj ni obvezen, prijavo oddaš po pošti ali osebno.
 - Izpit obsega ustni teoretični del in praktični del na postaji ali simulatorju.
-- Kandidati na forumu omenjajo črkovanje s fonetično abecedo, klic PAN PAN in postopke na postaji.
+- Kandidati na forumih omenjajo črkovanje s fonetično abecedo, postopke klicev in delo z meniji postaje.
 
 Če želiš pripravo z vodenjem in vajo na simulatorju, si oglej [tečaj VHF](/tecaj-vhf/) in razpisane termine.
 
@@ -80,4 +83,7 @@ Ker praktični del poteka na konkretni napravi, je smiselno predelati [navodila 
 - Prijava za pristop k VHF GMDSS izpitu (eUprava): https://e-uprava.gov.si/si/podrocja/vloge/vloga.html?id=200
 - Potrdilo o usposobljenosti za upravljanje s postajo VHF GMDSS (SPOT): https://spot.gov.si/sl/dejavnosti-in-poklici/dovoljenja/potrdilo-o-usposobljenosti-za-upravljanje-s-postajo-vhf-gmdss
 - Navodila za postajo Sailor RT4822 (Uprava RS za pomorstvo): http://up.arhiv-spletisc.gov.si/fileadmin/up.gov.si/pageuploads/Izpiti/Sailor_RT4822.pdf
+- Pravilnik o pristojbinah za opravljanje izpitov (PISRS): https://pisrs.si/api/datoteke/integracije/434960723
+- Taksna tarifa, priloga Zakona o upravnih taksah (gov.si): https://www.gov.si/assets/ministrstva/MJU/ZUP/Taksna-tarifa-priloga-Zakona-o-upravnih-taksah.pdf
 - Razprava o izpitu VHF GMDSS (Slo-Tech): https://slo-tech.com/forum/t768882/p7135826
+- Razprava o pripravi na izpit VHF (Morjeplovec): https://www.morjeplovec.net/forum/viewtopic.php?t=15617
