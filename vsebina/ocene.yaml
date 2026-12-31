@@ -1,25 +1,30 @@
 # Ocene z Google profila Nautium. Povprečje in število prepiši z Googla ob vsaki posodobitvi.
 povprecje: "4,9"
-stevilo: 9
+stevilo: 11
 povezava: "https://maps.google.com/?cid=15058350944636881775"
 ocene:
+  - ime: "Urban B."
+    ocena: 5
+    datum: "december 2026"
+    tecaj: "voditelj_colna"
+    besedilo: "Luka je razlagal na način, da mi je precej ostalo v spominu, zato doma nisem potreboval veliko ponavljati. Še enkrat sem preletel priročnik in rešil naloge. Na izpitu ni bilo nekih presenečenj."
   - ime: "Patrik G."
     ocena: 5
     datum: "december 2026"
     tecaj: "voditelj_colna"
     besedilo: "Luka si je vzel čas za vsako vprašanje in po potrebi snov razložil še enkrat. Njegov potrpežljiv pristop mi je zelo olajšal razumevanje."
+  - ime: "Jan M."
+    ocena: 5
+    datum: "december 2026"
+    tecaj: "voditelj_colna"
+    besedilo: "Pripomočki za navigacijo in video razlage so life saver. Naloge sem lahko za vajo reševal sam ter nato preveril postopek in rezultat. Čeprav naj bi bil to najtežji del na izpitu, nisem imel nobenih težav."
   - ime: "Patricija C."
     ocena: 5
     datum: "december 2026"
     tecaj: "voditelj_colna"
     besedilo: "Zelo dobra izkušnja s tečajem. Prijeten predavatelj, ki ni odnehal, dokler nismo vsi znali zavezati pašnjaka."
-  - ime: "Maja P."
-    ocena: 5
-    datum: "december 2026"
-    tecaj: "voditelj_colna"
-    besedilo: "Priročnik je jasno strukturiran in napisan v razumljivem strokovnem jeziku. Pri pripravi na izpit sem se v večini opiral predvsem nanj."
   - ime: "Miha S."
     ocena: 5
     datum: "december 2026"
     tecaj: ""
-    besedilo: "Odlična predavanja, prav tako tudi učbenik po katerem smo snov predelovali :)"
+    besedilo: "Odlična predavanja, prav tako tudi učbenik, po katerem smo snov predelovali."
