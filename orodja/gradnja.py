@@ -15,6 +15,7 @@ import json
 import math
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 from datetime import date
@@ -32,6 +33,21 @@ BASE = "https://nautium.si"
 OSNUTKI = "--osnutki" in sys.argv
 PREDOGLED = "--predogled" in sys.argv  # obrazci samo simulirajo oddajo
 DANES = date.today().isoformat()
+
+
+def spremenjeno(*viri):
+    """Datum zadnje spremembe vsebine (zadnji commit, ki je spremenil katero od poti v vsebina/).
+
+    Uporablja se za lastmod v sitemap.xml in dateModified pri člankih, da datuma kažeta
+    dejansko spremembo vsebine in ne dneva gradnje. Če zgodovina gita ni na voljo, vrne None.
+    V GitHub Actions mora biti checkout s fetch-depth: 0, sicer imajo vse poti datum zadnjega commita.
+    """
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *[str(VS / v) for v in viri]],
+                           cwd=KOREN, capture_output=True, text=True, timeout=30)
+        return r.stdout.strip() or None
+    except (OSError, subprocess.SubprocessError):
+        return None
 
 # --------------------------------------------------------------- 1. nalaganje vsebine
 def yml(name):
@@ -798,6 +814,7 @@ for f in sorted((VS / "clanki").glob("*.md")):
     CLANKI.append({
         "slug": f.stem, "url": f"/clanki/{f.stem}/", "naslov": meta["naslov"],
         "povzetek": meta.get("povzetek", ""), "datum": str(meta.get("datum", DANES)),
+        "posodobljeno": spremenjeno(f"clanki/{f.name}"),
         "avtor": meta.get("avtor", "Nautium"), "kategorija": meta.get("kategorija", "Članek"),
         "kat_slug": slug(meta.get("kategorija", "clanek")), "slika": meta.get("slika"),
         "slika_opis": meta.get("slika_opis", ""), "osnutek": bool(meta.get("osnutek")),
@@ -805,6 +822,8 @@ for f in sorted((VS / "clanki").glob("*.md")):
         "na_kratko": [str(x) for x in (meta.get("na_kratko") or [])],
         "toc": [(t["id"], t["name"]) for t in toc], "minute": max(1, math.ceil(words / 200)),
     })
+for a in CLANKI:  # posodobitev ne more biti starejša od objave
+    a["posodobljeno"] = max(a["posodobljeno"] or a["datum"], a["datum"])
 CLANKI.sort(key=lambda a: a["datum"], reverse=True)
 
 # Domača stran
@@ -850,6 +869,8 @@ if CLANKI:
 
 add("index.html", dict(
     path="/", title=DOM["seo_naslov"], desc=DOM["seo_opis"],
+    viri=["domaca-stran.yaml", "nastavitve.yaml", "termini.yaml", "ocene.yaml", "pogosta-vprasanja.yaml",
+          "darilni-bon.yaml", "simulator.yaml", "clanki"],
     schema=[course_schema("voditelj_colna", DOM["tecaji"]["voditelj_colna"]["opis"]),
             course_schema("vhf", DOM["tecaji"]["vhf"]["opis"]),
             {"@type": "WebSite", "@id": f"{BASE}/#web", "url": f"{BASE}/", "name": "Nautium", "inLanguage": "sl", "publisher": {"@id": f"{BASE}/#org"}}],
@@ -969,9 +990,12 @@ def stran(file, kind=None, faq_key=None, aside=None, form=False, extra="", ocene
     else:
         layout = f'<section><div class="wrap prose">{mdh(body)}</div></section>'
     faq_sec = f'<section class="alt"><div class="wrap"><div class="sec-head"><h2>Pogosta vprašanja</h2></div>{faq_html(faq)}</div></section>' if faq else ""
+    viri = [f"strani/{file}"] + (["nastavitve.yaml", "termini.yaml"] if kind else []) \
+        + (["pogosta-vprasanja.yaml"] if faq_key else []) + (["ocene.yaml"] if ocene else []) \
+        + (["simulator.yaml"] if kind == "vhf" else [])
     add((izhod or Path(file).stem) + "/index.html", dict(
         path=path, crumbs=crumbs, title=meta["seo_naslov"], desc=meta["seo_opis"], schema=schema,
-        og=og_slika(meta.get("slika")), noindex=bool(izhod),
+        og=og_slika(meta.get("slika")), noindex=bool(izhod), viri=viri,
         body=page_hero(crumbs, meta["nadnaslov"], meta["naslov"], meta["uvod"], cta,
                        (meta.get("slika"), meta.get("slika_opis", ""))) + layout
              + (ocene_sekcija(alt=False, tecaj=kind) if ocene else "") + extra + faq_sec,
@@ -1001,7 +1025,7 @@ stran("kontakt.md", form=True, aside=f"""<aside class="card sticky contact-card"
 # Pogosta vprašanja
 vsa = faq_za("vprasanja")
 add("pogosta-vprasanja/index.html", dict(
-    path="/pogosta-vprasanja/", crumbs=[("Pogosta vprašanja", "/pogosta-vprasanja/")],
+    path="/pogosta-vprasanja/", crumbs=[("Pogosta vprašanja", "/pogosta-vprasanja/")], viri=["pogosta-vprasanja.yaml"],
     title="Izpit za čoln: pogosta vprašanja o tečaju in izpitu | Nautium",
     desc="Odgovori na vprašanja o izpitu za čoln (voditelj čolna), tečaju in VHF: cena, potek, starost, predznanje, stroški izpita in prijava.",
     schema=[faq_schema(vsa)],
@@ -1026,7 +1050,7 @@ var k=b.dataset.k;document.querySelectorAll('[data-kat]').forEach(function(a){{a
 else:
     seznam = '<p class="lead">Prvi članki so v pripravi.</p>'
 add("clanki/index.html", dict(
-    path="/clanki/", crumbs=[("Članki", "/clanki/")],
+    path="/clanki/", crumbs=[("Članki", "/clanki/")], viri=["clanki"],
     title="Članki o navtiki, izpitu za voditelja čolna in VHF | Nautium",
     desc="Članki Nautium: kako poteka izpit za voditelja čolna, navigacija, vozli, predpisi, vreme in nasveti za prve dni na morju.",
     schema=[{"@type": "Blog", "name": "Članki Nautium", "url": f"{BASE}/clanki/", "inLanguage": "sl",
@@ -1054,9 +1078,9 @@ def clanek_stran(a, izhod=None):
     add(izhod or f"clanki/{a['slug']}/index.html", dict(
         path=("/" + izhod.removesuffix("index.html")) if izhod else a["url"], crumbs=[("Članki", "/clanki/"), (a["naslov"], a["url"])],
         title=(a["seo_naslov"] or a["naslov"]) + " | Nautium", desc=a["povzetek"], og_type="article",
-        og=og_slika(a["slika"]), noindex=a["osnutek"] or bool(izhod),
+        og=og_slika(a["slika"]), noindex=a["osnutek"] or bool(izhod), lastmod=a["posodobljeno"],
         schema=[{"@type": "BlogPosting", "headline": a["naslov"], "description": a["povzetek"],
-                 "datePublished": a["datum"], "dateModified": a["datum"], "inLanguage": "sl",
+                 "datePublished": a["datum"], "dateModified": a["posodobljeno"], "inLanguage": "sl",
                  "author": {"@type": "Person", "name": a["avtor"], "jobTitle": "Inštruktor", "url": f"{BASE}/o-nas/", "worksFor": {"@id": f"{BASE}/#org"}}, "publisher": {"@id": f"{BASE}/#org"},
                  "image": og_slika(a["slika"]), "mainEntityOfPage": BASE + a["url"],
                  "articleSection": a["kategorija"]}],
@@ -1065,7 +1089,7 @@ def clanek_stran(a, izhod=None):
 <span class="eyebrow">{escape(a['kategorija'])}</span>
 <h1>{escape(a['naslov'])}</h1>
 <p class="lead">{escape(a['povzetek'])}</p>
-<p class="post-meta">{escape(a['avtor'])} · {datum_sl(a['datum'])} · {a['minute']} min branja</p>
+<p class="post-meta">{escape(a['avtor'])} · {datum_sl(a['datum'])}{", posodobljeno " + datum_sl(a['posodobljeno']) if a['posodobljeno'] != a['datum'] else ""} · {a['minute']} min branja</p>
 </div></section>
 <div class="wrap">{cover}</div>
 <section class="article"><div class="wrap article-grid">
@@ -1134,8 +1158,10 @@ Disallow: /test/
 Sitemap: {BASE}/sitemap.xml
 """, encoding="utf-8")
 
+# lastmod je datum zadnje spremembe vsebine strani (ne dan gradnje); brez zgodovine gita ostane današnji dan.
 urls = "".join(
-    f"<url><loc>{BASE}{p['path']}</loc><lastmod>{DANES}</lastmod></url>" for _, p in PAGES if not p.get("noindex"))
+    f"<url><loc>{BASE}{p['path']}</loc><lastmod>{p.get('lastmod') or spremenjeno(*p.get('viri', ['.'])) or DANES}</lastmod></url>"
+    for _, p in PAGES if not p.get("noindex"))
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n', encoding="utf-8")
 (OUT / "CNAME").write_text("nautium.si\n")
 
